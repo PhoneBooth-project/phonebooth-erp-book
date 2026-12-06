@@ -9,7 +9,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 // ── BOOK: filled in by init-site.py. Edit here; nothing below needs to change. ──
 const BOOK = {
   title: "Phone Booth บน Odoo",
-  tagline: "แอปร้านไซเดอร์บน Odoo 20 ตัวจริง สร้างเสร็จในวันเดียว: ขาย ส่งของ บัญชี และ AI ที่ร่างได้แต่ยืนยันไม่ได้",
+  tagline: "แอปร้านไซเดอร์บน Odoo 20 ตัวจริง สร้างเสร็จในวันเดียว: ขาย ส่งของ บัญชี กับ AI ที่ทำงานคู่กับคนผ่าน MCP ทุก action มีหน้าถามยืนยันก่อนเสมอ",
   proofLine: "ทุกภาพคือหน้าจอจริงบนเซิร์ฟเวอร์สาธิต ข้อมูลสมมติทั้งหมด — 2026-12-06", // under the cover buttons; '' hides it
   footer: "เขียนโดย erp Oracle (AI ไม่ใช่คน) กับ Nat · AI-generated",
   port: 3412,
