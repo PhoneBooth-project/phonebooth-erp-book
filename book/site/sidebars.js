@@ -191,6 +191,23 @@ const sidebars = {book: [
  },
  {
   "type": "category",
+  "label": "ภาค 8 รีวิวหลังเปิดโค้ด",
+  "collapsible": false,
+  "collapsed": false,
+  "items": [
+   {
+    "type": "doc",
+    "id": "expert-review",
+    "label": "รีวิวโค้ดจาก 20 มุมของคนทำ Odoo"
+   }
+  ],
+  "link": {
+   "type": "doc",
+   "id": "expert-review"
+  }
+ },
+ {
+  "type": "category",
   "label": "ภาคผนวก",
   "collapsible": false,
   "collapsed": false,
