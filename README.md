@@ -2,7 +2,7 @@
 
 The shop app of Phone Booth Cider Bar on Odoo 20 Community, and the book that explains every line of it.
 
-- `book/`: the full book "Phone Booth บน Odoo" (343 pages, `book/book.pdf`), its chapters (`NN-*.md`),
+- `book/`: the full book "Phone Booth บน Odoo" (338 pages, `book/book.pdf`), its chapters (`NN-*.md`),
   images, the travel guide and maps (chapter 20), and the Docusaurus site (`book/site/`).
 - `book/visual.pdf`: the picture edition (221 pages): one real app screen per page with a short caption.
 - `app/cat-lab-ltd/`: the shop app (`ui-kit/`), the Odoo addons `pb_ai_native`, `pb_shipping`, `pb_ledger`,
