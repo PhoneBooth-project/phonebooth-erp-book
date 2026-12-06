@@ -32,10 +32,11 @@ const config = {
     v4: true, // as the 3.10 classic template; needs @docusaurus/faster
   },
 
-  // Local only. Served on 127.0.0.1; nothing here is published.
-  url: `http://127.0.0.1:${BOOK.port}`,
-  baseUrl: '/',
-  noIndex: true,
+  // Served on 127.0.0.1 locally, or on GitHub Pages by .github/workflows/pages.yml.
+  // Local by default; the GitHub Pages workflow sets SITE_URL and BASE_URL (and then the site may be indexed).
+  url: process.env.SITE_URL || `http://127.0.0.1:${BOOK.port}`,
+  baseUrl: process.env.BASE_URL || '/',
+  noIndex: !process.env.SITE_URL,
 
   onBrokenLinks: 'throw',
 
@@ -95,7 +96,7 @@ const config = {
   // chapters and served by the main docs instance (in no sidebar). CSS: html.docs-doc-id-read-all.
 
   headTags: [
-    ...(BOOK.hasLogo ? [{tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'}}] : []),
+    ...(BOOK.hasLogo ? [{tagName: 'link', attributes: {rel: 'apple-touch-icon', href: `${process.env.BASE_URL || '/'}img/apple-touch-icon.png`}}] : []),
   ],
   clientModules: ['./src/clientModules/tocFollow.js'],
 
