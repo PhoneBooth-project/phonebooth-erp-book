@@ -1,0 +1,14 @@
+{
+ "chapter": "14",
+ "title": "โค้ด pb_ai_native และ pb_shipping ทีละบรรทัด",
+ "pages": [
+  {
+   "img": "images/G14c-two-modules-size.png",
+   "cap": "สอง module วัดจากโค้ดจริง ดูเลข 541 กับ 96 เทียบกัน"
+  },
+  {
+   "img": "images/G14a-oauth-three-steps.png",
+   "cap": "OAuth สามขั้น ดูว่าขั้นไหนคนต้องกดเอง ขั้นไหนโปรแกรมแลกเอง"
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+[
+ {
+  "id": "V03a-layer-roles",
+  "kind": "flow",
+  "title": "สามชั้นทำอะไร",
+  "steps": [
+   {
+    "t": "หน้าจอ",
+    "s": "HTML กับ JavaScript ล้วน 3 ไฟล์"
+   },
+   {
+    "t": "ประตูหน้า",
+    "s": "nginx service ชื่อ ui"
+   },
+   {
+    "t": "Odoo 20",
+    "s": "กฎ ข้อมูล และ module ทั้งหมด"
+   }
+  ],
+  "note": "ชั้นหน้าจอไม่มีฐานข้อมูลและไม่มี server ของตัวเอง"
+ },
+ {
+  "id": "V03b-no-cors",
+  "kind": "compare",
+  "title": "ทำไมไม่มี CORS",
+  "left": {
+   "h": "ถ้าแยกโดเมน",
+   "items": [
+    "เบราว์เซอร์กั้นด้วย CORS",
+    "ต้องตั้งหัวข้อความพิเศษ",
+    "ต้องจัดการ token เอง",
+    "ยุ่งและเปิดช่องผิดพลาด"
+   ]
+  },
+  "right": {
+   "h": "nginx ที่เดียว",
+   "items": [
+    "เสิร์ฟแอปและ Odoo จาก origin เดียว",
+    "cookie session ไปเองทุกคำขอ",
+    "ไม่มีการข้ามโดเมน",
+    "ไม่มี CORS ให้ต้องแก้"
+   ]
+  },
+  "note": "กฎของ Odoo ยังเป็นคนตัดสินสิทธิ์ nginx แค่ส่งต่อ"
+ },
+ {
+  "id": "V03c-nginx-numbers",
+  "kind": "proof",
+  "title": "ตัวเลขใน nginx",
+  "cmd": "ui.nginx.conf",
+  "metrics": [
+   {
+    "v": "7",
+    "k": "กลุ่มเส้นทางที่ส่งต่อ"
+   },
+   {
+    "v": "4",
+    "k": "ชนิด PDF ที่ตอบ 200"
+   },
+   {
+    "v": "2",
+    "k": "ชั้นที่ปิดฐานข้อมูล"
+   },
+   {
+    "v": "300",
+    "k": "วินาทีที่รอ Odoo ได้"
+   }
+  ],
+  "note": "เส้นทางจัดการฐานข้อมูลตอบ 404 และปิด list_db ใน odoo.conf อีกชั้น",
+  "src": "บทที่ 3"
+ },
+ {
+  "id": "V03d-report-forgot",
+  "kind": "flow",
+  "title": "กลุ่ม report ที่เคยถูกลืม",
+  "steps": [
+   {
+    "t": "ลืมส่งต่อ",
+    "s": "กดพิมพ์ PDF แล้วได้หน้า 404"
+   },
+   {
+    "t": "เพิ่มคำ report",
+    "s": "ในรายการเส้นทางของ nginx"
+   },
+   {
+    "t": "PDF ตอบ 200",
+    "s": "ใบแจ้งหนี้ ใบกำกับ ใบเสร็จ 50 ทวิ"
+   }
+  ],
+  "note": "เล่าเต็มในบทที่ 17"
+ },
+ {
+  "id": "V03e-six-core",
+  "kind": "compare",
+  "title": "module หัวแถวของ Odoo 6 ตัว",
+  "left": {
+   "h": "บัญชีและภาษี",
+   "items": [
+    "account บัญชีและใบแจ้งหนี้",
+    "l10n_th ผังบัญชีไทย VAT 7%",
+    "l10n_account_withholding_tax"
+   ]
+  },
+  "right": {
+   "h": "ขาย ซื้อ คลัง",
+   "items": [
+    "sale_management ใบเสนอราคา",
+    "stock คลังและใบส่งของ",
+    "purchase ใบสั่งซื้อ"
+   ]
+  },
+  "note": "ตัวที่ 83 ที่เหลือ Odoo ติดตั้งตามให้เอง"
+ },
+ {
+  "id": "V03f-borrowed-rules",
+  "kind": "flow",
+  "title": "ยืมกฎบัญชีจากใคร",
+  "steps": [
+   {
+    "t": "ลงบัญชี",
+    "s": "l10n_th ออกใบกำกับภาษี"
+   },
+   {
+    "t": "รับเงิน",
+    "s": "หัก ณ ที่จ่าย และพิมพ์ใบ 50 ทวิ"
+   },
+   {
+    "t": "แบ่งงวดมัดจำ",
+    "s": "wizard sale.advance.payment.inv"
+   }
+  ],
+  "note": "module ของเราไม่เขียนกฎบัญชีเอง"
+ },
+ {
+  "id": "V03g-wht-rows",
+  "kind": "proof",
+  "title": "ภาษีหัก ณ ที่จ่ายขายกับซื้อ",
+  "cmd": "select * from account_tax",
+  "metrics": [
+   {
+    "v": "44",
+    "k": "แถวใน account_tax"
+   },
+   {
+    "v": "11",
+    "k": "หัก ณ ที่จ่ายฝั่งขาย"
+   },
+   {
+    "v": "27",
+    "k": "หัก ณ ที่จ่ายฝั่งซื้อ"
+   },
+   {
+    "v": "38",
+    "k": "หัก ณ ที่จ่ายรวม"
+   }
+  ],
+  "note": "ส่วนที่เหลือเป็นภาษีอื่น รวม VAT",
+  "src": "ตารางภาษีตอนวัด"
+ },
+ {
+  "id": "V03h-our-three",
+  "kind": "flow",
+  "title": "module ของเรา 3 ตัว",
+  "steps": [
+   {
+    "t": "pb_ai_native",
+    "s": "ประตู MCP รั้ว AI บันทึกการเรียก"
+   },
+   {
+    "t": "pb_shipping",
+    "s": "ขนส่ง เลขพัสดุ เส้นทางพัสดุ"
+   },
+   {
+    "t": "pb_ledger",
+    "s": "ช่องว่างระหว่าง Ledger Loom กับ Odoo"
+   }
+  ],
+  "note": "ทุกตัวเป็น LGPL-3 ลงชื่อ erp oracle (AI)"
+ },
+ {
+  "id": "V03i-depends-count",
+  "kind": "proof",
+  "title": "depends ของ module ทั้งสาม",
+  "cmd": "__manifest__.py ของ pb_*",
+  "metrics": [
+   {
+    "v": "5",
+    "k": "depends pb_ai_native"
+   },
+   {
+    "v": "5",
+    "k": "depends pb_ledger"
+   },
+   {
+    "v": "3",
+    "k": "depends pb_shipping"
+   },
+   {
+    "v": "1",
+    "k": "ตัวที่พึ่ง module เรา"
+   }
+  ],
+  "note": "pb_shipping ติดตั้งตัวเดียวได้ ไม่พึ่ง module ของเรา",
+  "src": "บทที่ 3"
+ },
+ {
+  "id": "V03j-docker-parts",
+  "kind": "proof",
+  "title": "ส่วนประกอบใน Docker",
+  "cmd": "docker-compose.yml",
+  "metrics": [
+   {
+    "v": "4",
+    "k": "service ใน compose"
+   },
+   {
+    "v": "2",
+    "k": "volume ที่ตั้งชื่อ"
+   },
+   {
+    "v": "17",
+    "k": "PostgreSQL รุ่น"
+   },
+   {
+    "v": "1.29",
+    "k": "nginx รุ่น"
+   }
+  ],
+  "note": "service ui กับ kong เปิดด้วย profile ของ compose",
+  "src": "บทที่ 3"
+ }
+]

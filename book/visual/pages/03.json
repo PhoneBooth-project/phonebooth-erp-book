@@ -1,0 +1,46 @@
+{
+ "chapter": "03",
+ "title": "แอปของเราประกอบด้วย module อะไร",
+ "pages": [
+  {
+   "img": "images/06-t-app-sidebar.png",
+   "cap": "แอปรุ่นแรกที่เมนูอยู่ด้านซ้าย ชั้นข้างใต้ไม่เปลี่ยน เพราะทุกอย่างพึ่ง Odoo อยู่ดี"
+  },
+  {
+   "img": "images/S03-guide.png",
+   "cap": "คู่มือดีไซน์ของแอป หน้าแรก"
+  },
+  {
+   "img": "images/G03b-depends-chain.png",
+   "cap": "ลำดับติดตั้ง pb_ai_native ต้องมาก่อน pb_ledger ส่วน pb_shipping ไม่ต้องรอใคร"
+  },
+  {
+   "img": "images/S03-guide-lower.png",
+   "cap": "คู่มือดีไซน์ของแอป ท้ายหน้า"
+  },
+  {
+   "img": "images/S03-guide-25.png",
+   "cap": "คู่มือดีไซน์ ช่วง: โลโก้หลัก / มาสคอต / ไอคอนแอป / สี / สีของแบรนด์ / สีตามหน้าที่ (เทียบกับพื้น bg-page)"
+  },
+  {
+   "img": "images/S03-guide-50.png",
+   "cap": "คู่มือดีไซน์ ช่วง: ระยะ มุม และเงา / ส่วนประกอบ"
+  },
+  {
+   "img": "images/S03-guide-75.png",
+   "cap": "คู่มือดีไซน์ ช่วง: ตาราง / แท็บ / ยังไม่มีใบเสนอราคา"
+  },
+  {
+   "img": "images/S03-odoo-apps-pb.png",
+   "cap": "Odoo หน้าแอปค้นด้วย pb_ พบ 3 โมดูล: Phone Booth AI native, Phone Booth invoices receipts and tax, Phone Booth shipping trail"
+  },
+  {
+   "img": "images/S03-odoo-apps-pb-list.png",
+   "cap": "Odoo โมดูลที่ค้นด้วย pb_ 3 รายการ"
+  },
+  {
+   "img": "images/G03a-frontend-size.png",
+   "cap": "ฝั่งหน้าจอ app.js ยาว 1,202 บรรทัด ส่วนที่เป็นกฎของเรายาวแค่ 756 บรรทัด"
+  }
+ ]
+}

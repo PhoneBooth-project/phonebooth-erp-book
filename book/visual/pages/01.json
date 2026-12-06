@@ -1,0 +1,34 @@
+{
+ "chapter": "01",
+ "title": "Odoo คืออะไร",
+ "pages": [
+  {
+   "img": "images/91-odoo-invoice.png",
+   "cap": "ใบแจ้งหนี้ใบเดียวกันเมื่อเปิดใน Odoo ดูภาษี 7% กับ 3% WH SERV และแถบเขียว ชำระแล้ว"
+  },
+  {
+   "img": "images/04-t-odoo-login.png",
+   "cap": "หน้าเข้าสู่ระบบของ Odoo เอง ดูโลโก้แมวสยามของ Cat Lab Ltd บริษัทสมมติ"
+  },
+  {
+   "img": "images/G01a-one-database.png",
+   "cap": "สามขั้นบนฐานข้อมูลเดียว ลงบัญชี ใบกำกับภาษีเกิดเอง แล้วรับเงินพร้อมหักภาษี"
+  },
+  {
+   "img": "images/S01-odoo-sales-home.png",
+   "cap": "Odoo ฝั่งหลังบ้าน แอปการขาย: ใบเสนอราคา To Confirm 3 To Deliver 2 และ Sales Revenue 45,475.00 ฿"
+  },
+  {
+   "img": "images/S01-odoo-sales-orders.png",
+   "cap": "Odoo รายการคำสั่งขาย 5 ใบ: วันที่สั่งซื้อ ลูกค้า ยอดรวม สถานะ และสถานะใบแจ้งหนี้"
+  },
+  {
+   "img": "images/S01-odoo-taxes.png",
+   "cap": "Odoo รายการภาษี 48 รายการ: ภาษีซื้อ ภาษีขาย 7% และภาษีบริการ"
+  },
+  {
+   "img": "images/G01c-thai-tax-rows.png",
+   "cap": "ตัวเลขชุดภาษีไทยจากตารางจริง แถวทั้งหมด แถวหัก ณ ที่จ่าย และใบกำกับภาษี"
+  }
+ ]
+}

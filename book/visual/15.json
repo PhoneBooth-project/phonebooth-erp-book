@@ -1,0 +1,82 @@
+{
+ "chapter": "15",
+ "title": "โค้ดแอป: app.js, topbar.js และ nginx",
+ "pages": [
+  {
+   "img": "images/G15a-frontend-size.png",
+   "cap": "ทั้งแอปอยู่ในไฟล์ JavaScript ไฟล์เดียวกับไฟล์เล็กอีกไฟล์ ไม่มี build"
+  },
+  {
+   "img": "images/V15a-no-framework.png",
+   "cap": "ไม่มี framework ไม่มี node_modules เบราว์เซอร์โหลดไฟล์ .js ตรงๆ"
+  },
+  {
+   "img": "images/40-invoices.png",
+   "cap": "แถบเมนูบนสุดกับแถวแท็บของส่วนบัญชี สร้างจากโค้ดทั้งหมด ไม่ได้เขียนไว้ใน HTML"
+  },
+  {
+   "img": "images/V15c-esc-rule.png",
+   "cap": "ข้อความจาก Odoo ทุกชิ้นต้องผ่าน esc ก่อนเข้าหน้า กฎนี้ไม่มีข้อยกเว้น"
+  },
+  {
+   "img": "images/V15d-rpc-flow.png",
+   "cap": "แอปคุยกับ Odoo ผ่านฟังก์ชันเดียว cookie ของ session ไปกับคำขอเอง"
+  },
+  {
+   "img": "images/V15f-login.png",
+   "cap": "หน้า login ใช้บัญชี Odoo จริง รหัสผ่านถูกล้างทันทีหลังส่ง ไม่ถูกเก็บในแอป"
+  },
+  {
+   "img": "images/V15h-confirmbox.png",
+   "cap": "confirmBox คืนคำสัญญา แอปหยุดรอคนตัดสินใจ แล้วค่อยเขียนลง Odoo"
+  },
+  {
+   "img": "images/60-confirm-post.png",
+   "cap": "กล่องยืนยันก่อนออกใบแจ้งหนี้ หัวเรื่อง ข้อความ และตารางข้อเท็จจริงมาจากสามอาร์กิวเมนต์"
+  },
+  {
+   "img": "images/V15i-confirm-design.png",
+   "cap": "กล่องของเราโฟกัสที่ปุ่มยกเลิกเสมอ กดผิดจึงไม่เกิดอะไรขึ้น"
+  },
+  {
+   "img": "images/V15k-plain-error.png",
+   "cap": "ข้อความปฏิเสธยาวๆ ของ Odoo ถูกแปลเป็นประโยคเดียวที่บอกว่าต้องทำอะไรต่อ"
+  },
+  {
+   "img": "images/V15l-router.png",
+   "cap": "หน้าต่างๆ สลับด้วย hash ใน URL เซิร์ฟเวอร์ไม่ต้องรู้จักทุกหน้า"
+  },
+  {
+   "img": "images/G15b-request-path.png",
+   "cap": "ทุกคำขอเดินสามขั้น ดูว่าแอปไม่มีเซิร์ฟเวอร์ของตัวเองคั่นกลาง"
+  },
+  {
+   "img": "images/V15n-read-write.png",
+   "cap": "หน้าสต๊อกเป็นตัวแทนของหน้าอ่าน หน้าส่งของเป็นตัวแทนของหน้าที่เขียนลง Odoo"
+  },
+  {
+   "img": "images/V15o-ai-badge.png",
+   "cap": "แอปถาม Odoo ว่าบัญชีไหนอยู่ในกลุ่ม AI แล้วติดป้ายบอทในหน้าบันทึก"
+  },
+  {
+   "img": "images/G15c-app-vs-odoo.png",
+   "cap": "ซ้ายคือสิ่งที่ app.js ทำ ขวาคือสิ่งที่ปล่อยให้ Odoo ตัดสิน ใช้เป็นกฎก่อนเพิ่มโค้ด"
+  },
+  {
+   "img": "images/V15q-topbar-build.png",
+   "cap": "เพิ่มเมนูใหม่แก้ที่รายการเดียว ทั้งหน้าแอปและหน้าคู่มือตามทันที"
+  },
+  {
+   "img": "images/V15r-two-rows.png",
+   "cap": "แถวบนตอบว่าแอปไหน แถวสองตอบว่าส่วนไหนของแอปนั้น"
+  },
+  {
+   "img": "images/V15t-nginx-two.png",
+   "cap": "nginx เสิร์ฟไฟล์ของแอปเอง และส่งต่อเส้นทางของ Odoo กับประตู AI ให้ Odoo"
+  },
+  {
+   "img": "images/V15u-db-closed.png",
+   "cap": "หน้าจัดการฐานข้อมูลของ Odoo ถูกปิดสองชั้น ทั้งที่ nginx และใน odoo.conf"
+  }
+ ]
+}

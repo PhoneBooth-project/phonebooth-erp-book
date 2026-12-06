@@ -1,0 +1,78 @@
+{
+ "chapter": "03",
+ "title": "แอปของเราประกอบด้วย module อะไร",
+ "pages": [
+  {
+   "img": "images/H06-layers.png",
+   "cap": "แอปมีสามชั้นซ้อนกัน หน้าจอ ประตูหน้า nginx และ Odoo 20 ที่เก็บทั้งข้อมูลและ module"
+  },
+  {
+   "img": "images/V03a-layer-roles.png",
+   "cap": "แต่ละชั้นมีหน้าที่ของตัวเอง กฎทั้งหมดอยู่ที่ชั้น Odoo"
+  },
+  {
+   "img": "images/06-t-app-sidebar.png",
+   "cap": "แอปรุ่นแรกที่เมนูอยู่ด้านซ้าย ชั้นข้างใต้ไม่เปลี่ยน เพราะทุกอย่างพึ่ง Odoo อยู่ดี"
+  },
+  {
+   "img": "images/V03b-no-cors.png",
+   "cap": "nginx เสิร์ฟทั้งแอปและ Odoo จากที่เดียว เบราว์เซอร์จึงไม่มี CORS มากั้น"
+  },
+  {
+   "img": "images/V03c-nginx-numbers.png",
+   "cap": "ตัวเลขในไฟล์ตั้งค่า nginx เจ็ดกลุ่มเส้นทางที่ส่งต่อ และประตูฐานข้อมูลที่ปิดไว้"
+  },
+  {
+   "img": "images/V03d-report-forgot.png",
+   "cap": "เรื่องจริงที่เจอ ลืมส่งต่อ report แล้วกดพิมพ์ PDF ได้หน้า 404"
+  },
+  {
+   "img": "images/H07-modules.png",
+   "cap": "ซ้ายคือ module ของ Odoo ที่ทำงานหนักเกือบทั้งหมด ขวาคือของเราที่เขียนเอง"
+  },
+  {
+   "img": "images/V03e-six-core.png",
+   "cap": "module หัวแถวของ Odoo หกตัวที่จะเจอบ่อยในเล่มนี้"
+  },
+  {
+   "img": "images/V03f-borrowed-rules.png",
+   "cap": "module ของเรายืมกฎบัญชีจาก Odoo ทั้งหมด ไม่เขียนเอง"
+  },
+  {
+   "img": "images/V03g-wht-rows.png",
+   "cap": "ตารางภาษีมี 44 แถว แยกเป็นหัก ณ ที่จ่ายฝั่งขาย 11 ฝั่งซื้อ 27"
+  },
+  {
+   "img": "images/V03h-our-three.png",
+   "cap": "module ของเราสามตัว และงานของแต่ละตัว"
+  },
+  {
+   "img": "images/H09-ledger-split.png",
+   "cap": "ซ้ายคืองานบัญชีที่ Odoo ทำให้แล้ว ขวาคือสิ่งที่ pb_ledger เติมให้"
+  },
+  {
+   "img": "images/V03i-depends-count.png",
+   "cap": "จำนวน depends ของแต่ละ module ดูว่า pb_shipping ไม่พึ่งของเราเลย"
+  },
+  {
+   "img": "images/G03b-depends-chain.png",
+   "cap": "ลำดับติดตั้ง pb_ai_native ต้องมาก่อน pb_ledger ส่วน pb_shipping ไม่ต้องรอใคร"
+  },
+  {
+   "img": "images/H08-lines.png",
+   "cap": "ขนาดโค้ด Python ของแต่ละ module ตัวที่ยาวที่สุดคือประตู AI"
+  },
+  {
+   "img": "images/G03a-frontend-size.png",
+   "cap": "ฝั่งหน้าจอ app.js ยาว 1,202 บรรทัด ส่วนที่เป็นกฎของเรายาวแค่ 756 บรรทัด"
+  },
+  {
+   "img": "images/V03j-docker-parts.png",
+   "cap": "ส่วนประกอบใน Docker สี่ service กับสอง volume ที่ต้องคิดตอนสำรองข้อมูล"
+  },
+  {
+   "img": "images/G03c-where-data.png",
+   "cap": "ข้อมูลอยู่สามกอง ฐานข้อมูล filestore และไฟล์ของแอปนอก Odoo"
+  }
+ ]
+}
