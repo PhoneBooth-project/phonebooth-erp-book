@@ -1,0 +1,41 @@
+[
+  {
+    "id": "G11a-ten-rows",
+    "kind": "proof",
+    "title": "บันทึกการเรียก MCP ของร้านตัวอย่าง",
+    "cmd": "select * from pb_mcp_call",
+    "metrics": [
+      {"v": "10", "k": "แถวในบันทึก"},
+      {"v": "4", "k": "ลงทะเบียน client"},
+      {"v": "1", "k": "PKCE check failed"},
+      {"v": "273", "k": "ms ร่างใบ S00006"}
+    ],
+    "note": "ทุกการเรียก ทุกการลงทะเบียน ทุกการปฏิเสธ มีหนึ่งแถว เวลาใน DB เป็น UTC",
+    "src": "capture 03"
+  },
+  {
+    "id": "G11b-oauth-flow",
+    "kind": "flow",
+    "title": "OAuth 2.1 กับ PKCE ทีละช่วง",
+    "steps": [
+      {"t": "ลงทะเบียน", "s": "redirect ต้องเป็น https หรือ loopback"},
+      {"t": "คนกดอนุญาต", "s": "code ใช้ครั้งเดียว อายุ 300 วินาที"},
+      {"t": "แลก token", "s": "ตรวจ PKCE ได้ key 30 วัน"}
+    ],
+    "note": "token คือ API key ของ Odoo เจ้าของบัญชีถอนได้เอง"
+  },
+  {
+    "id": "G11c-tools-read-write",
+    "kind": "compare",
+    "title": "เครื่องมืออ่านกับเครื่องมือเขียน",
+    "left": {
+      "h": "อ่านอย่างเดียว",
+      "items": ["stock_levels", "sales_summary", "order_lookup", "pending_approvals"]
+    },
+    "right": {
+      "h": "เขียนได้แค่ร่าง",
+      "items": ["draft_quotation", "ได้ใบสถานะ draft", "คนต้องยืนยันเอง", "จดลง record_ref"]
+    },
+    "note": "ฝั่งอ่านรันใน savepoint ที่ย้อนกลับเสมอ ต่อให้โค้ดเผลอเขียนก็ไม่ติดฐานข้อมูล"
+  }
+]

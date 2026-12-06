@@ -1,0 +1,162 @@
+{
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "กลับขึ้นด้านบน",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "คัดลอกแล้ว",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "คัดลอก",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "คัดลอกโค้ด",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "สลับการตัดบรรทัด",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "ลองอีกครั้ง",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.NotFound.p1": {
+    "message": "ไม่เจอหน้าที่กำลังหา",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "ลิงก์ที่พามาที่นี่อาจผิด ลองเริ่มจากหน้าแรก",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.NotFound.title": {
+    "message": "ไม่พบหน้านี้",
+    "description": "The title of the 404 page"
+  },
+  "theme.SearchBar.label": {
+    "message": "ค้นหาในเล่ม",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "ไม่พบผลลัพธ์",
+    "description": "The text for no results in the search bar"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "ดูผลทั้งหมดใน \"{context}\"",
+    "description": "The text for search in context"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "ดูผลทั้งหมด",
+    "description": "The text for see all results"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "ดูผลทั้งหมดนอก \"{context}\"",
+    "description": "The text for search outside context"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "พบ {count} หน้า",
+    "description": "Thai has one plural form"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "ค้นหาในเล่ม",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "ผลการค้นหา \"{query}\"",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "ไม่พบหน้าที่ตรงกับคำค้น",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "ทุกที่",
+    "description": "The search context label for everywhere"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "ในหน้านี้",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "หน้าถัดไปและก่อนหน้า",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "สลับโหมดสว่างและมืด (ตอนนี้: {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "โหมดมืด",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "โหมดสว่าง",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "ตามระบบ",
+    "description": "The name for the system color mode"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "ลิงก์ตรงไปที่ {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "ข้ามไปที่เนื้อหา",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "หน้าแรก",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "เส้นทางของหน้า",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "หน้าถัดไปและก่อนหน้า",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.next": {
+    "message": "ถัดไป",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "ก่อนหน้า",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ปิดเมนู",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "ซ่อนแถบข้าง",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "ซ่อนแถบข้าง",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "แสดงแถบข้าง",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "แสดงแถบข้าง",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "สารบัญของเล่ม",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "เปิดเมนู",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← กลับเมนูหลัก",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  }
+}

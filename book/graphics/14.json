@@ -1,0 +1,41 @@
+[
+ {
+  "id": "G14a-oauth-three-steps",
+  "kind": "flow",
+  "title": "OAuth 2.1 ของ pb_ai_native ทีละขั้น",
+  "steps": [
+   {"t": "คนกดอนุญาต", "s": "login ด้วยหน้าของ Odoo แล้วกดบนหน้า consent เก็บเฉพาะ hash ของ code และอายุสั้น"},
+   {"t": "แลก code ด้วย PKCE", "s": "code ใช้ได้ครั้งเดียว ผิด PKCE ถูกจดเป็นแถว ok = f"},
+   {"t": "ถือ API key เรียก /mcp", "s": "key ของคนนั้น มีวันหมดอายุ ทุกการเรียกมีแถวบันทึก"}
+  ],
+  "note": "ตารางบันทึกจริงมี 10 แถว หนึ่งแถวคือ PKCE check failed"
+ },
+ {
+  "id": "G14b-ai-vs-person",
+  "kind": "compare",
+  "title": "AI ทำได้ กับขั้นที่ต้องเป็นคน",
+  "left": {
+   "h": "ARRA Oracle ทำได้",
+   "items": ["อ่านสต๊อกและยอดขาย", "ดูออเดอร์หนึ่งใบ", "ดูงานที่รอคนอนุมัติ", "ร่างใบเสนอราคา"]
+  },
+  "right": {
+   "h": "refuse_ai กั้นไว้",
+   "items": ["ยืนยันการขาย", "อนุมัติการซื้อ", "ลงบัญชี", "ตัดสต๊อกตอนส่งของ"]
+  },
+  "note": "รั้วอยู่ที่เมธอดของ model ใน ai_fence.py จึงกั้นทุกทางเข้า ไม่ใช่แค่ประตู MCP"
+ },
+ {
+  "id": "G14c-two-modules-size",
+  "kind": "proof",
+  "title": "สอง module เล็กแค่ไหน",
+  "cmd": "git ls-files addons/pb_ai_native pb_shipping",
+  "metrics": [
+   {"v": "541", "k": "บรรทัด Python ของ pb_ai_native"},
+   {"v": "12", "k": "ไฟล์ของ pb_ai_native"},
+   {"v": "96", "k": "บรรทัด Python ของ pb_shipping"},
+   {"v": "6", "k": "ไฟล์ของ pb_shipping"}
+  ],
+  "note": "ที่เล็กได้เพราะเขียนเฉพาะสิ่งที่ Odoo ยังไม่มี",
+  "src": "capture 02"
+ }
+]

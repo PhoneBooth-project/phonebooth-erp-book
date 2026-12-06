@@ -1,0 +1,69 @@
+[
+ {
+  "id": "G03a-frontend-size",
+  "kind": "proof",
+  "title": "ขนาดโค้ดฝั่งหน้าจอ",
+  "cmd": "wc -l app.js topbar.js",
+  "metrics": [
+   {
+    "v": "1,202",
+    "k": "บรรทัดของ app.js"
+   },
+   {
+    "v": "90",
+    "k": "บรรทัดของ topbar.js"
+   },
+   {
+    "v": "13",
+    "k": "จุดที่เรียกกล่องยืนยัน"
+   }
+  ],
+  "note": "หน้าจอไม่มีฐานข้อมูลและไม่มี server ของตัวเอง กฎทั้งหมดอยู่ที่ Odoo",
+  "src": "capture 02 · commit 49539a5"
+ },
+ {
+  "id": "G03b-depends-chain",
+  "kind": "flow",
+  "title": "ลำดับการติดตั้ง module ของเรา",
+  "steps": [
+   {
+    "t": "pb_ai_native",
+    "s": "สร้างรั้วและกลุ่ม ARRA Oracle"
+   },
+   {
+    "t": "pb_ledger",
+    "s": "depends พึ่ง pb_ai_native"
+   },
+   {
+    "t": "pb_shipping",
+    "s": "แยกเดี่ยว พึ่งแค่ของ Odoo"
+   }
+  ],
+  "note": "pb_ledger เรียก refuse_ai จาก pb_ai_native จึงต้องเขียนไว้ใน depends ส่วน pb_shipping ติดตั้งตัวเดียวได้"
+ },
+ {
+  "id": "G03c-where-data",
+  "kind": "compare",
+  "title": "ข้อมูลของร้านอยู่ที่ไหนบ้าง",
+  "left": {
+   "h": "ในฐานข้อมูล PostgreSQL",
+   "items": [
+    "ใบเสนอราคา ใบแจ้งหนี้ รับเงิน",
+    "ลูกค้า สินค้า บัญชีผู้ใช้",
+    "pb_shipment_event 7 แถว",
+    "pb_mcp_call 10 แถว"
+   ]
+  },
+  "right": {
+   "h": "นอกฐานข้อมูล",
+   "items": [
+    "รูปแนบใน filestore",
+    "กุญแจ API ของ ARRA Oracle",
+    "ไฟล์แอป index.html app.js",
+    "kit.config.json ไม่ลง git"
+   ]
+  },
+  "note": "เวลาสำรองข้อมูลต้องเก็บทั้งสองฝั่ง ไม่ใช่แค่ฐานข้อมูล",
+  "src": "capture 01, 03"
+ }
+]

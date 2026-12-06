@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Marks an account as an AI agent. It grants nothing; the fences in models/ai_fence.py read it. -->
+    <record id="group_ai_agent" model="res.groups">
+        <field name="name">AI agent (drafts only)</field>
+    </record>
+</odoo>

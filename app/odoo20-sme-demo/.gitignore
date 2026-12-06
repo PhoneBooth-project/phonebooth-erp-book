@@ -1,0 +1,5 @@
+.env
+odoo/odoo.local.conf
+backups/
+__pycache__/
+*.pyc

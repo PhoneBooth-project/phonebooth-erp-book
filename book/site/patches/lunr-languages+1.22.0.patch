@@ -1,0 +1,59 @@
+diff --git a/node_modules/lunr-languages/lunr.th.js b/node_modules/lunr-languages/lunr.th.js
+index d21d177..aa898ca 100644
+--- a/node_modules/lunr-languages/lunr.th.js
++++ b/node_modules/lunr-languages/lunr.th.js
+@@ -66,6 +66,13 @@
+         lunr.th.trimmer
+       );
+ 
++      // The other locales reset the search pipeline too; without this, queries keep lunr's
++      // English stemmer while the index is unstemmed ("expectedversion" -> "expectedvers").
++      if (this.searchPipeline) {
++        this.searchPipeline.reset();
++        this.searchPipeline.add(lunr.th.trimmer);
++      }
++
+       if (isLunr2) { // for lunr version 2.0.0
+         this.tokenizer = lunr.th.tokenizer;
+       } else {
+@@ -85,15 +92,35 @@
+ 
+     var segmenter = lunr.wordcut;
+     segmenter.init();
+-    lunr.th.tokenizer = function(obj) {
++    lunr.th.tokenizer = function(obj, metadata) {
+       //console.log(obj);
+       if (!arguments.length || obj == null || obj == undefined) return []
+       if (Array.isArray(obj)) return obj.map(function(t) {
+-        return isLunr2 ? new lunr.Token(t) : t
++        return isLunr2 ? new lunr.Token(lunr.utils.asString(t).toLowerCase(), lunr.utils.clone(metadata)) : t
+       })
+ 
+-      var str = obj.toString().replace(/^\s+/, '');
+-      return segmenter.cut(str).split('|');
++      if (!isLunr2) {
++        return segmenter.cut(obj.toString().replace(/^\s+/, '')).split('|');
++      }
++      // lunr 2: lunr.Builder#add reads token.metadata (e.g. a "position" whitelist), so return
++      // lunr.Token objects with position metadata, lowercased like lunr.tokenizer, and drop
++      // whitespace-only segments. wordcut joins segments with "|", so a literal "|" is masked
++      // first with a same-length character to keep every offset exact.
++      var str = obj.toString();
++      var segments = segmenter.cut(str.replace(/\|/g, '│')).split('|');
++      var tokens = [], start = 0;
++      for (var i = 0; i < segments.length; i++) {
++        var segment = segments[i], word = segment.trim();
++        if (word) {
++          var offset = start + segment.indexOf(word);
++          var tokenMetadata = lunr.utils.clone(metadata) || {};
++          tokenMetadata.position = [offset, word.length];
++          tokenMetadata.index = tokens.length;
++          tokens.push(new lunr.Token(str.slice(offset, offset + word.length).toLowerCase(), tokenMetadata));
++        }
++        start += segment.length;
++      }
++      return tokens;
+     }
+   };
+ }))
+\ No newline at end of file

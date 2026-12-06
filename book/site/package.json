@@ -1,0 +1,48 @@
+{
+  "name": "doc-book-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Docusaurus doc book made by /oracle-write-doc-book. Reads the chapters in ../ directly.",
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "start": "docusaurus start --host 127.0.0.1 --port 3412",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve --host 127.0.0.1 --port 3412",
+    "clear": "docusaurus clear",
+    "write-translations": "docusaurus write-translations",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@fontsource/ibm-plex-sans-thai": "5.3.0",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "patch-package": "8.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}

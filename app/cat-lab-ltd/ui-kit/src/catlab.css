@@ -1,0 +1,481 @@
+/* Phone Booth Cider Bar x Laris Labs Limited UI kit (v3 of the Cat Lab kit): a Tailwind CSS v4 theme
+   plus a few component classes. Colours match Phone Booth's Odoo app: white ground, crimson, graphite.
+   The mascot stays the Cat Lab Siamese, so its sapphire eyes are the accent and its lab flask's
+   teal is success. Every text pair passes WCAG AA (DESIGN.md).
+
+   Use it one of three ways (DESIGN.md has the details):
+   1. Bundle, no build on your side: <link rel="stylesheet" href="dist/kit.css">
+   2. Your own Tailwind v4 build:     import "tailwindcss", then this file (src/kit.css shows how)
+   3. Prototype on the Tailwind CDN:   starter-cdn.html carries this file inline.
+
+   Never write the at-rule names import or source in this file, not even in a comment: the
+   CDN compiler adds Tailwind itself only when the text it reads has no "@" + "import" in it
+   anywhere, and build.sh refuses a theme that has one.
+   Dark theme: <html data-theme="dark">. The dark: variant follows that attribute. */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Only brand colours exist: Tailwind's default palette is switched off, so bg-blue-500
+   and friends produce nothing. `static` keeps every token as a CSS variable even when no
+   utility uses it, so plain CSS and scripts can read var(--color-...) too. */
+@theme static {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* palette: Phone Booth Cider Bar, as its Odoo app wears it (crimson mark #B7162D, crimson
+     #F66B71 on dark, graphite #0E0F12), plus the Cat Lab cat: seal-brown mask, sapphire eyes, flask teal */
+  --color-seal-950: #160C0A;
+  --color-seal-900: #24130F;
+  --color-seal-800: #2E1914;
+  --color-seal-700: #43251C;
+  --color-seal-600: #583228;
+  --color-seal-500: #6E4436;
+  --color-seal-400: #8B6253;
+  --color-crimson-900: #5C0B18;
+  --color-crimson-800: #941424;
+  --color-crimson-700: #B7162D;
+  --color-crimson-500: #E0414B;
+  --color-crimson-400: #F66B71;
+  --color-crimson-300: #FBA9AD;
+  --color-crimson-100: #FBE7EA;
+  --color-graphite-950: #0E0F12;
+  --color-graphite-900: #181A1D;
+  --color-graphite-800: #202328;
+  --color-graphite-700: #33363D;
+  --color-graphite-500: #5E6068;
+  --color-graphite-400: #8A8A92;
+  --color-graphite-100: #F5F5F6;
+  --color-sapphire-300: #6CC2FA;
+  --color-sapphire-400: #28A8F8;
+  --color-sapphire-600: #1070C0;
+  --color-sapphire-700: #0B5A9C;
+  --color-teal-300: #3FD1B0;
+  --color-teal-500: #0A9F84;
+  --color-teal-700: #05634F;
+
+  /* roles, light theme; [data-theme="dark"] below swaps them */
+  --color-page: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F5F5F6;
+  --color-surface-3: #ECECEE;
+  --color-line: #E2E2E5;
+  --color-line-strong: #8A8A92;
+  --color-ink: #0E0F12;
+  --color-ink-2: #44464D;
+  --color-ink-3: #5E6068;
+  --color-link: #0B5A9C;
+  --color-primary: #B7162D;
+  --color-primary-hover: #941424;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #1070C0;
+  --color-accent-hover: #0B5A9C;
+  --color-on-accent: #FFFFFF;
+  --color-focus: #1070C0;
+  --color-success: #17703A;
+  --color-warning: #8A5300;
+  --color-danger: #B23A00;
+  --color-on-danger: #FFFFFF;
+
+  /* soft pairs for chips and alerts: bg-*-soft with text-*-ink */
+  --color-neutral-soft: #F0F0F2;
+  --color-neutral-ink: #2E3036;
+  --color-primary-soft: #FBE7EA;
+  --color-primary-ink: #941424;
+  --color-accent-soft: #E4F1FB;
+  --color-accent-ink: #0B5A9C;
+  --color-success-soft: #E0F4E6;
+  --color-success-ink: #145F31;
+  --color-warning-soft: #FBEBD3;
+  --color-warning-ink: #7A4800;
+  --color-danger-soft: #FDEAE0;
+  --color-danger-ink: #953000;
+
+  /* type: Thai stacks tone marks and vowels above and below the line, so lines are taller
+     than Tailwind's defaults. The size scale itself is Tailwind's (xs 12 ... 5xl 48). */
+  --font-sans: "IBM Plex Sans Thai", "IBM Plex Sans", "Sukhumvit Set", "Thonburi", "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.65;
+  --text-base--line-height: 1.65;
+  --text-lg--line-height: 1.65;
+  --text-xl--line-height: 1.45;
+  --text-2xl--line-height: 1.35;
+  --text-3xl--line-height: 1.3;
+  --text-4xl--line-height: 1.25;
+  --text-5xl--line-height: 1.2;
+
+  /* shape: controls 10 px, cards 16 px (the app icon's curve) */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+
+  /* shadows are tinted graphite */
+  --shadow-xs: 0 1px 2px rgb(14 15 18 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(14 15 18 / 0.06), 0 2px 8px rgb(14 15 18 / 0.05);
+  --shadow-md: 0 1px 2px rgb(14 15 18 / 0.06), 0 8px 24px rgb(14 15 18 / 0.08);
+  --shadow-lg: 0 2px 4px rgb(14 15 18 / 0.08), 0 20px 48px rgb(14 15 18 / 0.14);
+  --drop-shadow-brand: 0 18px 30px rgb(14 15 18 / 0.18);
+
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+
+  /* dark theme: same token names, new values. In the dark, depth comes from lighter
+     surfaces and borders; the brown shadows fade into the page. */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #0E0F12;
+    --color-surface: #181A1D;
+    --color-surface-2: #202328;
+    --color-surface-3: #2A2D33;
+    --color-line: #33363D;
+    --color-line-strong: #7D818B;
+    --color-ink: #F4F4F5;
+    --color-ink-2: #C9CBD1;
+    --color-ink-3: #A2A5AE;
+    --color-link: #6CC2FA;
+    --color-primary: #F66B71;
+    --color-primary-hover: #F88A8F;
+    --color-on-primary: #0E0F12;
+    --color-accent: #6CC2FA;
+    --color-accent-hover: #8FD0FB;
+    --color-on-accent: #0B1B2A;
+    --color-focus: #6CC2FA;
+    --color-success: #7CD591;
+    --color-warning: #F2B657;
+    --color-danger: #FF9A5C;
+    --color-on-danger: #1F0D03;
+    --color-neutral-soft: #23262B;
+    --color-neutral-ink: #DADCE0;
+    --color-primary-soft: #3A1218;
+    --color-primary-ink: #FBA9AD;
+    --color-accent-soft: #0F2A40;
+    --color-accent-ink: #8FD0FB;
+    --color-success-soft: #10301A;
+    --color-success-ink: #8EE0A2;
+    --color-warning-soft: #33240C;
+    --color-warning-ink: #F5C77A;
+    --color-danger-soft: #3A1E0E;
+    --color-danger-ink: #FFB98E;
+  }
+
+  /* a bare `border` draws the brand line colour, not the text colour */
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-line, currentcolor); }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  /* a link with no classes looks like a link; give it classes and you style it yourself */
+  a:not([class]) { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
+  a:not([class]):hover { text-decoration-thickness: 2px; }
+  code, kbd { font-family: var(--font-mono); font-size: 0.92em; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  ::selection { background-color: var(--color-accent-soft); color: var(--color-ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      transition-duration: 0.01ms !important; animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Component classes, all prefixed cl-. They sit in the components layer, so a utility on
+   the same element wins: <button class="cl-btn cl-btn--primary w-full">. */
+@layer components {
+  /* icons: <svg class="cl-icon"><use href="#i-search"/></svg> */
+  .cl-icon {
+    width: 1.25rem; height: 1.25rem; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .cl-icon--sm { width: 1rem; height: 1rem; }
+
+  /* buttons: one primary per screen; busy state is aria-busy="true" plus a cl-spinner */
+  .cl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.5rem; padding: 0 1rem;
+    border: 1px solid transparent; border-radius: var(--radius-control);
+    font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; line-height: 1;
+    white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: 120ms; transition-timing-function: var(--ease-brand);
+  }
+  .cl-btn:active:not(:disabled) { transform: translateY(1px); }
+  .cl-btn:disabled, .cl-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+  .cl-btn--primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .cl-btn--primary:hover:not(:disabled) { background-color: var(--color-primary-hover); }
+  .cl-btn--accent { background-color: var(--color-accent); color: var(--color-on-accent); }
+  .cl-btn--accent:hover:not(:disabled) { background-color: var(--color-accent-hover); }
+  .cl-btn--secondary { background-color: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+  .cl-btn--secondary:hover:not(:disabled) { background-color: var(--color-surface-2); }
+  .cl-btn--ghost { background-color: transparent; color: var(--color-ink); }
+  .cl-btn--ghost:hover:not(:disabled) { background-color: var(--color-surface-2); }
+  .cl-btn--danger { background-color: var(--color-danger); color: var(--color-on-danger); }
+  .cl-btn--danger:hover:not(:disabled) { filter: brightness(0.92); }
+  .cl-btn--sm { min-height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; border-radius: 0.375rem; }
+  .cl-btn--lg { min-height: 3rem; padding: 0 1.5rem; font-size: 1rem; }
+  .cl-btn--icon { padding: 0; width: 2.5rem; }
+  .cl-btn--block { width: 100%; }
+  /* touch screens: controls grow to 44 px */
+  @media (pointer: coarse) {
+    .cl-btn, .cl-btn--sm, .cl-input, .cl-select { min-height: 2.75rem; }
+    .cl-btn--icon { width: 2.75rem; }
+  }
+
+  .cl-spinner {
+    width: 1rem; height: 1rem; flex: none;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 9999px;
+    animation: cl-spin 0.8s linear infinite;
+  }
+  @keyframes cl-spin { to { transform: rotate(360deg); } }
+
+  /* form fields: an error sets aria-invalid="true" and says what is wrong and what is expected */
+  .cl-field { display: grid; gap: 0.375rem; }
+  .cl-label { font-size: 0.875rem; font-weight: 600; color: var(--color-ink); }
+  .cl-help { font-size: 0.75rem; line-height: 1.5; color: var(--color-ink-3); }
+  .cl-error { font-size: 0.75rem; line-height: 1.5; font-weight: 500; color: var(--color-danger-ink); }
+  .cl-input, .cl-select, .cl-textarea {
+    width: 100%; min-height: 2.5rem; padding: 0.5rem 0.75rem;
+    background-color: var(--color-surface); color: var(--color-ink);
+    border: 1px solid var(--color-line-strong); border-radius: var(--radius-control);
+    font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5;
+    outline: 2px solid transparent; outline-offset: 1px;
+    transition-property: border-color; transition-duration: 120ms; transition-timing-function: var(--ease-brand);
+  }
+  .cl-input::placeholder, .cl-textarea::placeholder { color: var(--color-ink-3); }
+  .cl-input:hover, .cl-select:hover, .cl-textarea:hover { border-color: var(--color-ink-3); }
+  .cl-input:focus-visible, .cl-select:focus-visible, .cl-textarea:focus-visible {
+    /* an outline, never a shadow: it shows at once and survives forced-colors mode */
+    outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus);
+  }
+  .cl-input[aria-invalid="true"] { border-color: var(--color-danger); }
+  .cl-input:disabled { background-color: var(--color-surface-2); color: var(--color-ink-3); cursor: not-allowed; }
+  .cl-textarea { min-height: 6rem; resize: vertical; }
+  .cl-select {
+    appearance: none; padding-right: 2.25rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-2) 50%),
+                      linear-gradient(135deg, var(--color-ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .cl-search { position: relative; }
+  .cl-search > .cl-icon {
+    position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
+    color: var(--color-ink-3); pointer-events: none;
+  }
+  .cl-search > .cl-input { padding-left: 2.5rem; }
+
+  .cl-check { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer; }
+  .cl-check > input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--color-primary); }
+
+  /* the switch is a checkbox with role="switch" */
+  .cl-switch { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; cursor: pointer; }
+  .cl-switch > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cl-switch__track {
+    position: relative; width: 2.5rem; height: 1.5rem; flex: none;
+    background-color: var(--color-surface-3); border: 1px solid var(--color-line-strong); border-radius: 9999px;
+    transition-property: background-color, border-color; transition-duration: 200ms; transition-timing-function: var(--ease-brand);
+  }
+  .cl-switch__track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+    background-color: var(--color-surface); border-radius: 9999px; box-shadow: var(--shadow-xs);
+    transition: transform 200ms var(--ease-brand);
+  }
+  .cl-switch > input:checked + .cl-switch__track { background-color: var(--color-success); border-color: var(--color-success); }
+  .cl-switch > input:checked + .cl-switch__track::after { transform: translateX(16px); }
+  .cl-switch > input:focus-visible + .cl-switch__track { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  /* status chips: one per ERP state, always a word next to the colour */
+  .cl-chip {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    height: 1.5rem; padding: 0 0.625rem; border-radius: 9999px;
+    font-size: 0.75rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    background-color: var(--color-neutral-soft); color: var(--color-neutral-ink);
+  }
+  .cl-chip::before { content: ""; width: 7px; height: 7px; border-radius: 9999px; background-color: currentColor; }
+  .cl-chip--icon::before { display: none; }
+  .cl-chip--confirmed { background-color: var(--color-accent-soft); color: var(--color-accent-ink); }
+  .cl-chip--done { background-color: var(--color-success-soft); color: var(--color-success-ink); }
+  .cl-chip--cancel { background-color: var(--color-danger-soft); color: var(--color-danger-ink); }
+  .cl-chip--person { background-color: var(--color-warning-soft); color: var(--color-warning-ink); }
+  .cl-chip--ai { background-color: var(--color-primary-soft); color: var(--color-primary-ink); }
+  .cl-badge {
+    display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 0.375rem;
+    border-radius: 9999px; background-color: var(--color-danger); color: var(--color-on-danger);
+    font-size: 11px; font-weight: 700; line-height: 1;
+  }
+
+  /* cards and numbers */
+  .cl-card {
+    background-color: var(--color-surface); border: 1px solid var(--color-line);
+    border-radius: var(--radius-card); padding: 1.5rem; box-shadow: var(--shadow-xs);
+  }
+  .cl-kpi { display: grid; gap: 0.25rem; }
+  .cl-kpi__label { font-size: 0.875rem; color: var(--color-ink-2); }
+  .cl-kpi__value { font-size: 1.875rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .cl-kpi__delta { font-size: 0.75rem; font-weight: 600; color: var(--color-ink-3); }
+  .cl-kpi__delta--up { color: var(--color-success-ink); }
+  .cl-kpi__delta--down { color: var(--color-danger-ink); }
+
+  /* tables: numbers right-aligned in tabular figures; scrolls sideways inside its frame */
+  .cl-table-wrap {
+    overflow-x: auto; background-color: var(--color-surface);
+    border: 1px solid var(--color-line); border-radius: var(--radius-card);
+  }
+  .cl-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .cl-table th {
+    text-align: left; font-weight: 600; color: var(--color-ink-2); white-space: nowrap;
+    background-color: var(--color-surface-2); padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--color-line);
+  }
+  /* cells keep one line and the frame scrolls sideways; add whitespace-normal to a cell that should wrap */
+  .cl-table td { padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; white-space: nowrap; }
+  .cl-table tbody tr:last-child td { border-bottom: 0; }
+  .cl-table tbody tr:hover td { background-color: var(--color-surface-2); }
+  .cl-table .cl-num { text-align: right; }
+  .cl-num { font-variant-numeric: tabular-nums; }
+  .cl-mono { font-family: var(--font-mono); font-size: 0.92em; }
+
+  /* tabs: role="tablist" / "tab" / "tabpanel"; arrow keys move between tabs */
+  .cl-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--color-line); overflow-x: auto; }
+  .cl-tab {
+    padding: 0.625rem 0.875rem; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent;
+    color: var(--color-ink-2); font-size: 0.875rem; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  }
+  .cl-tab:hover { color: var(--color-ink); }
+  .cl-tab[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-primary); }
+
+  /* alerts: icon, a bold first line, then the detail */
+  .cl-alert {
+    display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.75rem; align-items: start;
+    padding: 0.75rem 1rem; border-radius: var(--radius-control);
+    font-size: 0.875rem; line-height: 1.55;
+    background-color: var(--color-accent-soft); color: var(--color-accent-ink);
+  }
+  .cl-alert > .cl-icon { margin-top: 1px; }
+  .cl-alert strong { display: block; }
+  .cl-alert--success { background-color: var(--color-success-soft); color: var(--color-success-ink); }
+  .cl-alert--warning { background-color: var(--color-warning-soft); color: var(--color-warning-ink); }
+  .cl-alert--danger { background-color: var(--color-danger-soft); color: var(--color-danger-ink); }
+
+  .cl-toast {
+    position: fixed; left: 50%; bottom: 1.5rem; z-index: 50;
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.625rem 1rem; border-radius: 9999px;
+    background-color: var(--color-ink); color: var(--color-page);
+    font-size: 0.875rem; font-weight: 600; box-shadow: var(--shadow-lg);
+    transition: opacity 200ms var(--ease-brand), transform 200ms var(--ease-brand);
+  }
+  .cl-toast[data-show="true"] { opacity: 1; transform: translate(-50%, 0); }
+
+  /* people and agents: an AI agent is always marked as one, never with a person's initial */
+  .cl-avatar {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: 9999px;
+    background-color: var(--color-primary-soft); color: var(--color-primary-ink); font-size: 13px; font-weight: 700;
+  }
+  .cl-avatar--ai { background-color: var(--color-accent-soft); color: var(--color-accent-ink); }
+
+  /* app chrome */
+  .cl-appbar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.625rem 1rem; background-color: var(--color-surface); border-bottom: 1px solid var(--color-line);
+  }
+  .cl-appbar__brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; color: var(--color-ink); text-decoration: none;
+  }
+  .cl-appbar__brand > img { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; }
+  .cl-bottomnav {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    background-color: var(--color-surface); border-top: 1px solid var(--color-line);
+  }
+  .cl-bottomnav > a {
+    display: grid; justify-items: center; gap: 2px; padding: 0.5rem 0 0.625rem;
+    font-size: 11px; font-weight: 600; color: var(--color-ink-3); text-decoration: none;
+  }
+  .cl-bottomnav > a[aria-current="page"] { color: var(--color-primary-ink); }
+
+  /* the one top bar of every page (topbar.js): brand, the menu, then account things on the right.
+     Exactly one menu item has aria-current="page": crimson, semibold, 2px underline. Resting items
+     keep a transparent 2px underline so the row never jumps. On phones the menu scrolls sideways. */
+  .cl-topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0 clamp(12px, 3vw, 32px); min-height: 3.5rem;
+    background-color: color-mix(in srgb, var(--color-page) 92%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-line);
+  }
+  .cl-topbar__brand {
+    display: flex; flex: none; align-items: center; gap: 0.5rem; font-size: 0.875rem; text-decoration: none;
+  }
+  .cl-topbar__brand > img { width: 2rem; height: 2rem; border-radius: 0.625rem; }
+  .cl-topnav {
+    position: relative; display: flex; flex: 1 1 auto; min-width: 0; align-self: stretch; gap: 0.25rem;
+    overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
+  }
+  .cl-topnav::-webkit-scrollbar { display: none; }
+  .cl-topnav > a {
+    display: inline-flex; flex: none; align-items: center; gap: 0.375rem; padding: 0 0.625rem;
+    border-bottom: 2px solid transparent; border-top: 2px solid transparent;
+    font-size: 0.875rem; font-weight: 500; white-space: nowrap; color: var(--color-ink-2); text-decoration: none;
+  }
+  .cl-topnav > a:hover { color: var(--color-ink); background-color: var(--color-surface-2); }
+  .cl-topnav > a[aria-current="page"] {
+    color: var(--color-primary-ink); font-weight: 700; border-bottom-color: var(--color-primary);
+  }
+  [data-theme="dark"] .cl-topnav > a[aria-current="page"] { color: var(--color-primary); }
+  .cl-topbar__end { display: flex; flex: none; align-items: center; gap: 0.25rem; }
+  .cl-topbar__user { padding-inline: 0.5rem; font-size: 0.8125rem; color: var(--color-ink-3); white-space: nowrap; }
+  /* second row: parts of one page (the guide's sections), never mixed into the top bar */
+  .cl-subnav {
+    position: sticky; top: 3.5rem; z-index: 20; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none;
+    padding: 0 clamp(12px, 3vw, 32px); background-color: var(--color-surface-2); border-bottom: 1px solid var(--color-line);
+  }
+  .cl-subnav > a {
+    flex: none; padding: 0.5rem 0.625rem; border-bottom: 2px solid transparent; font-size: 0.8125rem; font-weight: 500;
+    white-space: nowrap; color: var(--color-ink-2); text-decoration: none;
+  }
+  .cl-subnav > a:hover { color: var(--color-ink); }
+  .cl-subnav > a[aria-current="true"] { color: var(--color-ink); font-weight: 700; border-bottom-color: var(--color-ink); }
+
+  /* the app's own confirm box (never window.confirm): a modal <dialog> with what will happen
+     and two buttons; Esc or the backdrop cancels */
+  .cl-dialog {
+    width: min(440px, calc(100vw - 2rem)); margin: auto; padding: 0; border: 1px solid var(--color-line);
+    border-radius: var(--radius-card); background-color: var(--color-surface); color: var(--color-ink);
+    box-shadow: 0 24px 48px -12px rgb(14 15 18 / 0.35);
+  }
+  .cl-dialog::backdrop { background-color: rgb(14 15 18 / 0.5); }
+  .cl-dialog__body { display: grid; gap: 0.75rem; padding: 1.5rem; }
+  .cl-dialog__title { font-size: 1.25rem; font-weight: 700; }
+  .cl-dialog__facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; font-size: 0.875rem; }
+  .cl-dialog__facts > dt { color: var(--color-ink-3); }
+  .cl-dialog__facts > dd { font-weight: 600; overflow-wrap: anywhere; }
+  .cl-dialog__actions {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-line); background-color: var(--color-surface-2);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+
+; the current page has aria-current="page" */
+  .cl-navitem {
+    display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem;
+    border-radius: var(--radius-control); padding: 0.5rem 0.625rem;
+    font-size: 0.875rem; font-weight: 600; color: var(--color-ink-2); text-decoration: none;
+  }
+  .cl-navitem:hover { background-color: var(--color-surface-2); color: var(--color-ink); }
+  .cl-navitem[aria-current="page"] { background-color: var(--color-primary-soft); color: var(--color-primary-ink); }
+
+  /* stock meter: style="--value: 40%", plus --low or --out */
+  .cl-meter { height: 6px; border-radius: 9999px; background-color: var(--color-surface-3); overflow: hidden; }
+  .cl-meter > span { display: block; height: 100%; width: var(--value, 50%); background-color: var(--color-success); border-radius: inherit; }
+  .cl-meter--low > span { background-color: var(--color-warning); }
+  .cl-meter--out > span { background-color: var(--color-danger); }
+}

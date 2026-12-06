@@ -1,0 +1,237 @@
+/**
+ * Doc book — global styles (Infima variables, see docusaurus.io/docs/styling-layout).
+ * Made by /oracle-write-doc-book. Thai needs a font with Thai glyphs and taller lines
+ * for stacked vowels and tone marks; both are set below.
+ */
+
+/* IBM Plex Sans Thai (OFL), bundled into the build: one face on every OS instead of
+   whatever each system falls back to, and no font request leaves the machine.
+   Thai + Latin subsets only; unicode-range loads each file only when a page uses it. */
+@import '@fontsource/ibm-plex-sans-thai/thai-400.css';
+@import '@fontsource/ibm-plex-sans-thai/latin-400.css';
+@import '@fontsource/ibm-plex-sans-thai/thai-500.css';
+@import '@fontsource/ibm-plex-sans-thai/latin-500.css';
+@import '@fontsource/ibm-plex-sans-thai/thai-600.css';
+@import '@fontsource/ibm-plex-sans-thai/latin-600.css';
+@import '@fontsource/ibm-plex-sans-thai/thai-700.css';
+@import '@fontsource/ibm-plex-sans-thai/latin-700.css';
+
+/* BRAND:BEGIN — written by scripts/brand.py from siamese-face-512.png. Measured:
+   group 1 #2d170e -> #f3d5b0 (23958 px), group 2 #2d170e -> #f3d5b0.
+   primary #a1631a is 4.87:1 on white; dark-mode primary
+   #cd7e20 is 5.41:1 on #1b1b1d; white on the read
+   button #2d170e is 16.93:1; white on the cover runs
+   16.93:1 -> 1.40:1. */
+:root {
+  --brand-deep: #2d170e;
+  --brand-main: #f3d5b0;
+  --brand-accent-deep: #2d170e;
+  --brand-accent: #f3d5b0;
+  --brand-selection: rgba(161, 99, 26, 0.22);
+  --ifm-color-primary-darkest: #714512;
+  --ifm-color-primary-darker: #895416;
+  --ifm-color-primary-dark: #915917;
+  --ifm-color-primary: #a1631a;
+  --ifm-color-primary-light: #b16d1d;
+  --ifm-color-primary-lighter: #b9721e;
+  --ifm-color-primary-lightest: #d18122;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary-darkest: #905816;
+  --ifm-color-primary-darker: #ae6b1b;
+  --ifm-color-primary-dark: #b8711d;
+  --ifm-color-primary: #cd7e20;
+  --ifm-color-primary-light: #dd8a27;
+  --ifm-color-primary-lighter: #df9032;
+  --ifm-color-primary-lightest: #e4a050;
+  --brand-selection: rgba(205, 126, 32, 0.35);
+}
+
+/* Phone Booth crimson from the app's kit (--color-primary #B7162D, dark #F66B71), measured AA:
+   white on #b7162d 6.63:1, #f66b71 on #1b1b1d 5.95:1, hero text #fff6f0 on #3d0710 15.93:1 */
+:root {
+  --ifm-color-primary-darkest: #800f20;
+  --ifm-color-primary-darker: #921224;
+  --ifm-color-primary-dark: #a51428;
+  --ifm-color-primary: #b7162d;
+  --ifm-color-primary-light: #be2d42;
+  --ifm-color-primary-lighter: #c54557;
+  --ifm-color-primary-lightest: #cd5c6c;
+  --brand-selection: rgba(183, 22, 45, 0.22);
+}
+[data-theme='dark'] {
+  --ifm-color-primary-darkest: #ac4b4f;
+  --ifm-color-primary-darker: #c5565a;
+  --ifm-color-primary-dark: #dd6066;
+  --ifm-color-primary: #f66b71;
+  --ifm-color-primary-light: #f77a7f;
+  --ifm-color-primary-lighter: #f8898d;
+  --ifm-color-primary-lightest: #f9979c;
+  --brand-selection: rgba(246, 107, 113, 0.35);
+}
+/* BRAND:END */
+
+:root {
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-font-family-base: 'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Noto Sans Thai', 'Sukhumvit Set', Thonburi, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-line-height-base: 1.75;
+
+  /* Every capture PNG from /oracle-write-proof-book is rendered at one scale:
+     96 columns = 1608 px. One zoom for all of them keeps their text one size,
+     the web version of the PDF build's imgwidth.py. */
+  --capture-zoom: 0.55;
+}
+
+[data-theme='dark'] {
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Footer in the brand's deep color, both modes. */
+.footer--dark {
+  --ifm-footer-background-color: var(--brand-deep);
+}
+
+.markdown img {
+  zoom: var(--capture-zoom);
+  max-width: 100%;
+  height: auto;
+  /* lengths here are scaled by the zoom: 12px radius and a 2px ring render as about 6.6 and 1.1 */
+  border-radius: 12px;
+  /* the captures are dark terminals: a hairline keeps them off a dark page */
+  box-shadow: 0 0 0 2px var(--ifm-color-emphasis-200);
+}
+
+/* Reading: prose stops at a comfortable measure; images, code and tables keep the full column. */
+.theme-doc-markdown > :is(p, ul, ol, blockquote) {
+  max-width: 75ch;
+}
+
+.theme-doc-markdown :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.theme-doc-markdown table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The home page is the preface: no breadcrumb back to itself, and its h1 steps down
+   under the cover title. html gets docs-doc-id-<id> from Docusaurus; preface is
+   the preface's doc id (its file name without the number prefix). */
+html.docs-doc-id-preface .theme-doc-breadcrumbs {
+  display: none;
+}
+
+html.docs-doc-id-preface .theme-doc-markdown > h1 {
+  font-size: 2.25rem;
+}
+
+/* Browser surfaces in the palette. */
+::selection {
+  background: var(--brand-selection);
+}
+
+:root {
+  caret-color: var(--ifm-color-primary);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Search box at the top of the docs sidebar (src/theme/DocSidebar). The sidebar column
+   starts under the fixed navbar, so the search takes over the navbar offset that the
+   original sidebar (the next div) would otherwise add as its own padding. */
+.docbook-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.docbook-sidebar__search {
+  padding: calc(var(--ifm-navbar-height) + 0.75rem) 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.docbook-sidebar__search .navbar__search,
+.docbook-sidebar__search input {
+  width: 100%;
+}
+
+/* The sidebar column clips its content (clip-path: inset(0), for the collapse animation),
+   which would cut the 560px results panel at the column edge, and it paints under the
+   article. While the search box has focus: no clip, and lifted above the article (still
+   under the fixed navbar, z 200). autocomplete.js keeps focus in the input while a result
+   is clicked. */
+.theme-doc-sidebar-container:has(.docbook-sidebar__search:focus-within) {
+  clip-path: none;
+  position: relative;
+  z-index: var(--ifm-z-index-dropdown);
+}
+
+.docbook-sidebar > div:last-child {
+  padding-top: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The navbar search is for phones only; desktop uses the sidebar one. */
+@media (min-width: 997px) {
+  .navbar-search--mobile {
+    display: none !important;
+  }
+}
+
+/* ---- Light by default, dark on the switch + /ux-scrollbar-spacing-margin-padding ----
+   Each theme tells the OS which scheme to draw scrollbars, checkboxes and inputs in. */
+:root { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+html { scrollbar-gutter: stable; }                 /* left edge does not move when a page gets a scrollbar */
+* { scrollbar-width: thin; scrollbar-color: #c9ccd1 transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #c9ccd1; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #a9adb3; background-clip: content-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+/* dark inside dark: a quiet thumb a little lighter than the page, never a bright bar */
+[data-theme='dark'], [data-theme='dark'] * { scrollbar-color: #3a3d42 transparent; }
+[data-theme='dark'] *::-webkit-scrollbar-thumb { background: #3a3d42; background-clip: content-box; }
+[data-theme='dark'] *::-webkit-scrollbar-thumb:hover { background: #4a4e54; background-clip: content-box; }
+
+/* every clickable shows the hand */
+button:not(:disabled), a[href], select:not(:disabled), summary, label[for],
+[role="button"], [role="tab"], .menu__caret, .menu__link--sublist-caret,
+.table-of-contents__link, .clean-btn { cursor: pointer; }
+button:disabled, select:disabled, input:disabled { cursor: not-allowed; }
+
+/* ---- One-page book (/read, doc id read-all): the contents column sits on the LEFT and follows the scroll ---- */
+@media (min-width: 997px) {
+  html.docs-doc-id-read-all main > .container { max-width: 1440px; }
+  html.docs-doc-id-read-all main > .container > .row { flex-direction: row-reverse; justify-content: flex-end; }
+  html.docs-doc-id-read-all main > .container > .row > .col.col--3 { flex: 0 0 300px; max-width: 300px; }
+  html.docs-doc-id-read-all main > .container > .row > .col:not(.col--3) { max-width: 820px; }
+  html.docs-doc-id-read-all .theme-doc-toc-desktop {
+    top: calc(var(--ifm-navbar-height) + 0.5rem);
+    max-height: calc(100vh - var(--ifm-navbar-height) - 1rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  html.docs-doc-id-read-all .theme-doc-toc-desktop .table-of-contents { border-left: 0; border-right: 1px solid var(--ifm-toc-border-color); padding-left: 0; }
+  /* parts are bold; chapters indent under them */
+  html.docs-doc-id-read-all .table-of-contents > li > a { font-weight: 600; color: var(--ifm-color-emphasis-900); }
+  html.docs-doc-id-read-all .table-of-contents ul { padding-left: 0.75rem; }
+  /* the chapter being read: accent text on a tint (same mark as the sidebar active item) */
+  html.docs-doc-id-read-all .table-of-contents__link--active {
+    color: var(--ifm-color-primary) !important; font-weight: 600;
+    background: var(--ifm-menu-color-background-active); border-radius: 6px;
+  }
+  html.docs-doc-id-read-all .table-of-contents__link { display: block; padding: 0.3rem 0.6rem; }
+}

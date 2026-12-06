@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Marks an account as ARRA Oracle, the AI that works in this ERP. It grants nothing; models/ai_fence.py reads it. -->
+    <record id="group_arra_oracle" model="res.groups">
+        <field name="name">ARRA Oracle (drafts only)</field>
+    </record>
+</odoo>

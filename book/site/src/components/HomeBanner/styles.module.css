@@ -1,0 +1,153 @@
+/* CSS module: the cover on top of the preface, which is the home page (slug '/'). */
+
+.heroBanner {
+  padding: 2.75rem 1.5rem 2.5rem;
+  margin-bottom: 2.5rem;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* the Y: navy on the left to blue on the right, as in the logo */
+  background: linear-gradient(90deg, var(--brand-deep), var(--brand-main));
+  color: #fff;
+  /* the D: a red bar under the blue */
+  border-bottom: 6px solid var(--brand-accent);
+  border-image: linear-gradient(90deg, var(--brand-accent-deep), var(--brand-accent)) 1;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem 1rem 1.75rem;
+  }
+}
+
+/* Display size for the cover title; the preface's own h1 sits below at a smaller size. */
+.coverTitle {
+  font-size: clamp(2rem, 1.25rem + 2.4vw, 3.25rem);
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+}
+
+.heroBanner :global(.hero__title),
+.heroBanner :global(.hero__subtitle) {
+  color: #fff;
+}
+
+.heroBanner :global(.hero__subtitle) {
+  max-width: 34em;
+  margin: 0 auto 1.75rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+/* Read button in the logo red; white text on #bc2c30 is 5.93:1. */
+.ctaRead {
+  --ifm-button-background-color: var(--brand-accent-deep);
+  --ifm-button-border-color: var(--brand-accent-deep);
+  --ifm-button-color: #fff;
+}
+
+.ctaRead:hover {
+  --ifm-button-background-color: var(--brand-accent);
+  --ifm-button-border-color: var(--brand-accent);
+  color: #fff;
+}
+
+/* PDF button: white outline on the blue gradient, same in light and dark mode. */
+.ctaPdf {
+  --ifm-button-background-color: transparent;
+  --ifm-button-border-color: #fff;
+  --ifm-button-color: #fff;
+}
+
+.ctaPdf:hover {
+  --ifm-button-background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* The page focus ring is brand blue, which disappears on the blue cover. */
+.ctaRead:focus-visible,
+.ctaPdf:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.proofLine {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Chapter list: multi-column, so three parts balance over two columns
+   instead of leaving an empty grid cell. */
+.parts {
+  columns: 2 17rem;
+  column-gap: 2.5rem;
+  margin: 0 0 3rem;
+}
+
+.part {
+  /* parts may split across the two columns: a 1-chapter part next to a 13-chapter part
+     otherwise leaves one column nearly empty. A chapter and its note never split, and a
+     part title stays with its first chapter. */
+  margin-bottom: 1.75rem;
+}
+
+.part .chapters li {
+  break-inside: avoid;
+}
+
+.partTitle {
+  break-after: avoid;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--ifm-heading-color);
+}
+
+.chapters {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.chapters li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.chapters li span {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* 3D book beside the title (one column on phones: book first, then the text) */
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+@media (min-width: 997px) { .heroGrid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; } }
+.book3d { height: 420px; max-width: 520px; width: 100%; margin: 0 auto; }
+@media (min-width: 997px) { .book3d { height: 540px; } }
+.heroText { min-width: 0; }
+.coverFallback { display: block; height: 100%; width: auto; margin: 0 auto; border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+
+/* Phone Booth: the hero is the cover's own deep crimson with a warm glow
+   (white on the cat's cream fails contrast: brand.py WARN 1.40:1, so no light gradient) */
+.heroBanner { background: radial-gradient(110% 90% at 18% 30%, rgba(246,107,113,.28), transparent 60%), #3d0710 !important; color: #fff6f0; }
+.heroBanner :global(.hero__subtitle) { color: #f3d5b0; }
+.coverTitle { text-wrap: balance; }
+/* the renderer sets the drawing size only (setSize(w, h, false)); CSS gives the canvas its box,
+   or a 2x screen draws the book twice as big as its column, over the title */
+.book3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.book3d { position: relative; overflow: hidden; }

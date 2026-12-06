@@ -1,0 +1,19 @@
+# demo Odoo DB "catlab", psql read-only, 2026-12-06 ~23:45 GMT+7 (erp-oracle 49539a5)
+select name,state from ir_module_module where name in (...)
+account|installed|20.0.1.6
+l10n_account_withholding_tax|installed|20.0.1.0
+l10n_th|installed|20.0.2.0
+pb_ai_native|installed|20.0.1.0.0
+pb_ledger|installed|20.0.1.0.0
+pb_shipping|installed|20.0.1.0.0
+purchase|installed|20.0.1.2
+sale_management|installed|20.0.1.0
+sme_demo|uninstalled|          <- lives in the other lab (odoo20-sme-demo), not in this DB
+stock|installed|20.0.1.1
+installed modules total: 83
+account_move INV/RINV: 7 invoices + 2 credit notes (RINV/2026/00001 6,420; RINV/2026/00002 3,210)
+INV/2026/00006 16,050 posted · INV/2027/00001 16,050 posted
+account_payment: PBNK1/2026/00001 4,494 · 00002 13,803 · 00003 16,050
+l10n_th_tax_invoice rows: 7
+pb_mcp_call rows: 10 · pb_shipment_event rows: 7
+sale_order 7 · res_partner active 9 · product_template 14 · res_users active 4

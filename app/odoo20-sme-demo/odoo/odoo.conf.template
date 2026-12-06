@@ -1,0 +1,15 @@
+[options]
+admin_passwd = __MASTER_PASSWD__
+db_host = db
+db_port = 5432
+db_user = odoo
+db_password = __PG_PASSWORD__
+http_interface = 0.0.0.0
+list_db = False
+dbfilter = ^__ODOO_DB__$
+workers = 0
+max_cron_threads = 1
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+# behind Kong / tailscale serve: trust X-Forwarded-* for scheme, host and client IP
+proxy_mode = True

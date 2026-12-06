@@ -1,0 +1,10 @@
+# git ls-files, erp-oracle 49539a5
+pb_ai_native  12 files  541 py lines   depends sale_management sale_stock purchase account rpc
+pb_shipping    6 files   96 py lines   depends stock_delivery sale_stock purchase_stock
+pb_ledger      5 files  119 py lines   depends sale_management account l10n_th l10n_account_withholding_tax pb_ai_native
+sme_demo      16 files  614 py lines   (odoo20-sme-demo lab, separate DB)
+app.js 1,202 lines · topbar.js 90 · confirmBox( matches: 14 = 1 definition (app.js:47) + 13 call sites
+refuse_ai(): pb_ai_native/models/ai_fence.py:14
+  ai_fence.py:23 Confirming a sale · :31 Approving a purchase · :39 Posting an accounting entry · :47 Validating a stock move
+  pb_ledger/models/ledger.py:57 Registering a payment · :65 Issuing a credit note
+git log 2026-12-06: 18 commits, 14:31 to 22:47 GMT+7

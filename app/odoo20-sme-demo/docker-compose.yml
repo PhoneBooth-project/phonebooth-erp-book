@@ -1,0 +1,85 @@
+# ERP readiness demo: Odoo 20 Community + PostgreSQL 17, one fictional SME, fake data only.
+# BIND is a loopback or tailnet address, never 0.0.0.0. Secrets live in .env (gitignored).
+# A second company on the same box: its own folder and .env with COMPOSE_PROJECT_NAME set,
+# which wins over the name below (own containers and volumes).
+name: erp-sme-demo
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?run scripts/setup.sh first}
+      POSTGRES_DB: postgres
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    build: ./odoo
+    image: erp-sme-demo-odoo:20.0
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${PG_PASSWORD}
+    volumes:
+      - filestore:/var/lib/odoo
+      - ./addons:/mnt/extra-addons:ro
+      - ./odoo/odoo.local.conf:/etc/odoo/odoo.conf:ro
+    ports:
+      - "${BIND:-127.0.0.1}:${ODOO_PORT:-8300}:8069"
+
+  # Optional static site beside the ERP (a company's UI kit). Off unless COMPOSE_PROFILES=ui.
+  ui:
+    image: nginx:1.29-alpine
+    profiles: ["ui"]
+    restart: unless-stopped
+    volumes:
+      - ${UI_DIR:-./ui}:/usr/share/nginx/html:ro
+      - ./ui.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${BIND:-127.0.0.1}:${UI_PORT:-8302}:80"
+
+  # Optional gateway in front of the stack: DB-less Kong reading kong/kong.yml (Odoo rules, /kit/).
+  # Off unless COMPOSE_PROFILES has kong. The host port is loopback only, for probes on the box.
+  kong:
+    image: kong:3.9.3
+    profiles: ["kong"]
+    restart: unless-stopped
+    depends_on: [odoo]
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/kong.yml
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+      KONG_ADMIN_LISTEN: "off"
+      KONG_ADMIN_GUI_LISTEN: "off"
+      KONG_STATUS_LISTEN: "off"
+      KONG_NGINX_WORKER_PROCESSES: "1"
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      # only the box and this compose network can reach it; keep the X-Forwarded-* of the front
+      KONG_TRUSTED_IPS: 0.0.0.0/0,::/0
+      KONG_REAL_IP_HEADER: X-Forwarded-For
+    volumes:
+      - ./kong:/kong:ro
+    ports:
+      - "127.0.0.1:${KONG_PORT:-8303}:8000"
+    mem_limit: 300m
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  pg:
+  filestore:

@@ -1,0 +1,588 @@
+<!doctype html>
+<!-- Hallmark · macrostructure: Long Document (kit reference) · theme: Phone Booth Cider Bar app colours (white, crimson, graphite) with the Cat Lab cat
+     pre-emit critique: P4 H4 E4 S4 R4 V3 · chrome: pass (47) · tokens: pass (48) · mobile: 320/375/414/768 checked -->
+<html lang="th" class="overflow-x-clip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือดีไซน์ · Phone Booth Cider Bar × Laris Labs Limited</title>
+<meta name="description" content="Phone Booth Cider Bar × Laris Labs Limited UI kit on Tailwind CSS v4, with the Cat Lab cat: brand tokens as utilities, cl- components and sample screens.">
+<meta name="theme-color" content="#B7162D">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<script>
+  // theme before first paint: saved choice, else light (white)
+  (function () {
+    var t = localStorage.getItem("cl-theme");
+    if (!t) t = "light"; // white is the default; dark only when chosen
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<!-- the whole kit: Tailwind v4 + the Cat Lab theme, compiled by build.sh from src/ -->
+<link rel="stylesheet" href="dist/kit.css">
+<style>
+  /* Phone Booth's CI lettering (Latin only), for the wordmark; Thai stays IBM Plex Sans Thai */
+  @font-face { font-family: "Phone Booth CI"; src: url("fonts/phone-booth-ci.ttf") format("truetype"); font-display: swap; }
+  .pb-word { font-family: "Phone Booth CI", var(--font-sans); letter-spacing: 0.08em; color: var(--color-primary); }
+  [data-theme="dark"] .pb-word { color: var(--color-ink); }
+</style>
+</head>
+<body class="overflow-x-clip" data-page="guide">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19v-7M10.5 19V5M16 19v-4M3 19h18"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4.5V8M9.5 15.5h5"/><circle cx="12" cy="3.6" r="0.9"/><circle cx="9" cy="12.5" r="0.6"/><circle cx="15" cy="12.5" r="0.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></symbol>
+</svg>
+
+<header data-topbar></header>
+<script src="topbar.js"></script>
+<!-- second row: the parts of this guide; the one in view is marked -->
+<nav class="cl-subnav" aria-label="หัวข้อในคู่มือ" data-subnav>
+  <a href="#use">วิธีใช้</a>
+  <a href="#brand">แบรนด์</a>
+  <a href="#colour">สี</a>
+  <a href="#type">ตัวอักษร</a>
+  <a href="#space">ระยะและมุม</a>
+  <a href="#components">ส่วนประกอบ</a>
+  <a href="#screens">หน้าจอตัวอย่าง</a>
+</nav>
+
+<main class="mx-auto max-w-[1180px] px-[clamp(16px,4vw,40px)] pb-16 [&_:not(pre)>code]:whitespace-nowrap" id="top">
+
+  <section class="grid items-center gap-8 pt-12 pb-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title" class="mb-4 min-w-0 text-[clamp(32px,4.6vw,48px)] leading-[1.3] font-bold [overflow-wrap:anywhere]">ชุดออกแบบแอปร้าน Phone Booth Cider Bar × Laris Labs Limited</h1>
+      <p class="max-w-[60ch] text-lg text-ink-2">สี ตัวอักษร ปุ่ม ฟอร์ม ตาราง และหน้าจอตัวอย่าง รวมเป็นธีม Tailwind CSS v4 <span class="whitespace-nowrap">ชุดเดียว</span> โหลดได้ทั้งแบบไฟล์ที่คอมไพล์ไว้แล้ว แบบ build เองในโปรเจกต์ และแบบ CDN สำหรับลองไอเดีย ตัวอักษรทุกคู่สีผ่าน WCAG AA ทั้งโหมดสว่างและโหมดมืด</p>
+      <p class="mt-2 text-sm text-ink-3">A Tailwind CSS v4 theme in Phone Booth Cider Bar's colours, made with Laris Labs Limited, mascot by Cat Lab: brand tokens as utilities, cl- components, and three ways to load it. Every text pair passes WCAG AA in light and dark.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="cl-btn cl-btn--primary cl-btn--lg" href="#use">เลือกวิธีใช้</a>
+        <a class="cl-btn cl-btn--secondary cl-btn--lg" href="DESIGN.md">อ่าน DESIGN.md</a>
+      </div>
+    </div>
+    <img class="w-[min(300px,100%)] justify-self-center drop-shadow-brand max-md:w-50" src="icons/mascot-lab-640.png" srcset="icons/mascot-lab-320.png 1x, icons/mascot-lab-640.png 2x, icons/mascot-lab-960.png 3x" width="320" height="320" alt="มาสคอต Cat Lab: แมววิเชียรมาศถือขวดทดลอง">
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="use" aria-labelledby="use-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="use-title" class="text-3xl font-bold">ใช้กับ Tailwind ได้สามทาง</h2>
+      <p class="text-ink-2">ธีมทั้งหมดอยู่ในไฟล์เดียว <code>src/catlab.css</code> สีของแบรนด์กลายเป็น utility เช่น <code>bg-primary</code> <code>text-ink-2</code> <code>border-line</code> ส่วนปุ่ม ฟอร์ม ป้ายสถานะ และตาราง เป็นคลาสที่ขึ้นต้นด้วย <code>cl-</code> สี Tailwind ตั้งต้นอย่าง <code>bg-blue-500</code> ถูกปิดไว้ ใช้ได้เฉพาะสีของแบรนด์</p>
+    </header>
+    <div class="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div class="cl-card flex flex-col items-start gap-3 lg:row-span-2 lg:self-start">
+        <h3 class="text-xl font-bold">Bundle: ลิงก์<span class="whitespace-nowrap">ไฟล์เดียว</span> ไม่ต้อง build</h3>
+        <p class="text-ink-2">ทางที่แนะนำสำหรับหน้าเว็บในเครือข่ายของบริษัท หน้าเว็บพึ่งไฟล์ CSS ไฟล์เดียว ไม่มีสคริปต์จากที่อื่นมาคอมไพล์ในเบราว์เซอร์</p>
+        <pre class="w-full rounded-control bg-surface-2 p-4 font-mono text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"><code>&lt;link rel="stylesheet" href="dist/kit.css"&gt;</code></pre>
+        <p class="text-sm text-ink-2">คอมไพล์ไว้แล้วด้วย Tailwind CLI มีคลาส <code>cl-</code> ครบ และ utility สีของแบรนด์ครบ ส่วน utility อื่นมีเท่าที่หน้านี้ใช้ หน้าเว็บไม่ต้องรันสคริปต์ของ Tailwind</p>
+        <button class="cl-btn cl-btn--secondary" type="button" data-copy='&lt;link rel="stylesheet" href="dist/kit.css"&gt;'><svg class="cl-icon" aria-hidden="true"><use href="#i-copy"/></svg>คัดลอก</button>
+      </div>
+      <div class="cl-card flex flex-col items-start gap-3">
+        <h3 class="text-base font-bold">Build เอง: นำเข้าธีมในโปรเจกต์ Tailwind v4</h3>
+        <pre class="rounded-control bg-surface-2 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"><code>@import "tailwindcss";
+@import "./catlab.css";</code></pre>
+        <p class="text-sm text-ink-2">คัดลอก <code>src/catlab.css</code> ไปไว้ข้างไฟล์ CSS หลัก ใช้ได้กับ Vite, Next.js, Bun หรือ Tailwind CLI แอปที่มีขั้นตอน build อยู่แล้วควรใช้ทางนี้ ได้ utility ทุกตัวที่ใช้จริง</p>
+        <button class="cl-btn cl-btn--secondary mt-auto" type="button" data-copy='@import "tailwindcss";
+@import "./catlab.css";'><svg class="cl-icon" aria-hidden="true"><use href="#i-copy"/></svg>คัดลอก</button>
+      </div>
+      <div class="cl-card flex flex-col items-start gap-3">
+        <h3 class="text-base font-bold">CDN: สำหรับลองไอเดียใน HTML <span class="whitespace-nowrap">ไฟล์เดียว</span></h3>
+        <pre class="rounded-control bg-surface-2 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"><code>&lt;script src="…/@tailwindcss/browser@4.3.5"
+  integrity="sha384-…"
+  crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;style type="text/tailwindcss"&gt;
+  /* เนื้อหาของ src/catlab.css */
+&lt;/style&gt;</code></pre>
+        <p class="text-sm text-ink-2">เบราว์เซอร์คอมไพล์ Tailwind เองทุกครั้งที่เปิดหน้า ต้องต่ออินเทอร์เน็ต และ Tailwind เองบอกว่าไม่ใช่สำหรับงานจริง บรรทัดเต็มพร้อม integrity และธีมอยู่ใน <code>starter-cdn.html</code></p>
+        <a class="cl-btn cl-btn--secondary mt-auto" href="starter-cdn.html">เปิด starter-cdn.html</a>
+      </div>
+    </div>
+    <div class="cl-alert mt-4" role="note"><svg class="cl-icon" aria-hidden="true"><use href="#i-info"/></svg><div><strong>โหมดมืด</strong>ใส่ <code>data-theme="dark"</code> ที่แท็ก <code>&lt;html&gt;</code> สีทุกตัวสลับเองโดยใช้ชื่อเดิม ใช้ <code>dark:</code> เฉพาะจุดที่อยากให้ต่างจากนั้น</div></div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="brand" aria-labelledby="brand-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="brand-title" class="text-3xl font-bold">แบรนด์</h2>
+      <p class="text-ink-2">สีตามแอป Odoo ของ Phone Booth: พื้นขาว แดง และกราไฟต์ ส่วนตัวละครยังเป็นแมววิเชียรมาศของ Cat Lab ที่วาดด้วยเครื่องมือวาดภาพของ Codex หน้าแมวเป็นโลโก้แอป แมวถือขวดทดลองเป็นมาสคอต</p>
+    </header>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="cl-card grid content-start gap-4">
+        <div class="grid h-55 place-items-center rounded-card bg-surface-2"><img class="size-40 rounded-[22%] shadow-md" src="icons/icon-512.png" width="160" height="160" alt="โลโก้หลัก: หน้าแมววิเชียรมาศ"></div>
+        <h3 class="text-base font-bold">โลโก้หลัก</h3>
+        <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2">
+          <li>ใช้เป็นไอคอนแอป favicon และหัวเอกสารใน ERP</li>
+          <li>เล็กสุด 24 px เว้นที่ว่างรอบโลโก้อย่างน้อยหนึ่งในสี่ของความกว้าง</li>
+          <li>ห้ามเปลี่ยนสี ยืด หรือวางตัวหนังสือทับ</li>
+        </ul>
+      </div>
+      <div class="cl-card grid content-start gap-4">
+        <div class="grid h-55 place-items-center rounded-card bg-surface-2"><img class="size-45" src="icons/mascot-lab-640.png" srcset="icons/mascot-lab-320.png 1x, icons/mascot-lab-640.png 2x, icons/mascot-lab-960.png 3x" width="180" height="180" alt="มาสคอต: แมววิเชียรมาศถือขวดทดลอง"></div>
+        <h3 class="text-base font-bold">มาสคอต</h3>
+        <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2">
+          <li>ใช้ในหน้าว่าง หน้าต้อนรับ และหน้าที่ยังไม่มีข้อมูล</li>
+          <li>ไม่ใช้แทนโลโก้ และไม่ใช้เล็กกว่า 96 px</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="mt-8 mb-3 text-base font-bold">ไอคอนแอป</h3>
+    <div class="cl-card">
+      <div class="flex flex-wrap items-end gap-6">
+        <figure class="grid justify-items-center gap-2"><img src="icons/favicon-32.png" width="16" height="16" alt=""><figcaption class="text-center font-mono text-xs text-ink-3">favicon.ico<br>16 px</figcaption></figure>
+        <figure class="grid justify-items-center gap-2"><img src="icons/favicon-32.png" width="32" height="32" alt=""><figcaption class="text-center font-mono text-xs text-ink-3">favicon-32.png<br>32 px</figcaption></figure>
+        <figure class="grid justify-items-center gap-2"><img class="rounded-[14px]" src="icons/apple-touch-icon.png" width="60" height="60" alt=""><figcaption class="text-center font-mono text-xs text-ink-3">apple-touch-icon.png<br>180 px</figcaption></figure>
+        <figure class="grid justify-items-center gap-2"><img class="rounded-2xl" src="icons/icon-192.png" width="72" height="72" alt=""><figcaption class="text-center font-mono text-xs text-ink-3">icon-192.png<br>PWA</figcaption></figure>
+        <figure class="grid justify-items-center gap-2"><img class="rounded-full" src="icons/maskable-512.png" width="72" height="72" alt=""><figcaption class="text-center font-mono text-xs text-ink-3">maskable-512.png<br>ตัดเป็นวงกลมได้</figcaption></figure>
+      </div>
+      <p class="mt-4 text-xs text-ink-3">ไฟล์อยู่ใน icons/ และประกาศไว้ใน manifest.webmanifest แล้ว</p>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="colour" aria-labelledby="colour-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="colour-title" class="text-3xl font-bold">สี</h2>
+      <p class="text-ink-2">สามสีหลักตรงกับแอป Odoo ของ Phone Booth สีฟ้าและเขียวมาจากตาแมวกับขวดทดลองของ Cat Lab กดที่สีเพื่อคัดลอกชื่อ utility ตัวเลขความต่างของสีคำนวณสดจากธีมที่เปิดอยู่</p>
+    </header>
+    <h3 class="mb-3 text-base font-bold">สีของแบรนด์</h3>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(128px,1fr))] gap-4">
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-crimson-700"><span class="h-18 border-b border-line bg-crimson-700"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Crimson 700</span><span class="font-mono text-xs text-ink-3">crimson-700</span><span class="text-xs text-ink-2">แดง Phone Booth</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-crimson-400"><span class="h-18 border-b border-line bg-crimson-400"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Crimson 400</span><span class="font-mono text-xs text-ink-3">crimson-400</span><span class="text-xs text-ink-2">แดงบนพื้นมืด</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-graphite-950"><span class="h-18 border-b border-line bg-graphite-950"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Graphite 950</span><span class="font-mono text-xs text-ink-3">graphite-950</span><span class="text-xs text-ink-2">กราไฟต์ Phone Booth</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-seal-600"><span class="h-18 border-b border-line bg-seal-600"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Seal 600</span><span class="font-mono text-xs text-ink-3">seal-600</span><span class="text-xs text-ink-2">หน้ากากแมว Cat Lab</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-sapphire-600"><span class="h-18 border-b border-line bg-sapphire-600"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Sapphire 600</span><span class="font-mono text-xs text-ink-3">sapphire-600</span><span class="text-xs text-ink-2">ตาแมว</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-sapphire-400"><span class="h-18 border-b border-line bg-sapphire-400"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Sapphire 400</span><span class="font-mono text-xs text-ink-3">sapphire-400</span><span class="text-xs text-ink-2">ประกายตา</span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-teal-500"><span class="h-18 border-b border-line bg-teal-500"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">Teal 500</span><span class="font-mono text-xs text-ink-3">teal-500</span><span class="text-xs text-ink-2">ขวดทดลอง</span></span></button>
+    </div>
+
+    <h3 class="mt-8 mb-3 text-base font-bold">สีตามหน้าที่ (เทียบกับพื้น bg-page)</h3>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-4">
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-ink" data-token="--color-ink" data-on="--color-page"><span class="h-18 border-b border-line bg-ink"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">ตัวหนังสือ</span><span class="font-mono text-xs text-ink-3">text-ink</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-ink-2" data-token="--color-ink-2" data-on="--color-page"><span class="h-18 border-b border-line bg-ink-2"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">ตัวหนังสือรอง</span><span class="font-mono text-xs text-ink-3">text-ink-2</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-ink-3" data-token="--color-ink-3" data-on="--color-page"><span class="h-18 border-b border-line bg-ink-3"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">คำอธิบาย</span><span class="font-mono text-xs text-ink-3">text-ink-3</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-link" data-token="--color-link" data-on="--color-page"><span class="h-18 border-b border-line bg-link"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">ลิงก์</span><span class="font-mono text-xs text-ink-3">text-link</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="bg-primary" data-token="--color-primary" data-on="--color-page"><span class="h-18 border-b border-line bg-primary"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">หลัก</span><span class="font-mono text-xs text-ink-3">bg-primary</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-success" data-token="--color-success" data-on="--color-page"><span class="h-18 border-b border-line bg-success"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">สำเร็จ</span><span class="font-mono text-xs text-ink-3">text-success</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-warning" data-token="--color-warning" data-on="--color-page"><span class="h-18 border-b border-line bg-warning"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">เตือน</span><span class="font-mono text-xs text-ink-3">text-warning</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+      <button class="grid cursor-pointer overflow-hidden rounded-card border border-line bg-surface text-left transition-shadow hover:shadow-md" type="button" data-copy="text-danger" data-token="--color-danger" data-on="--color-page"><span class="h-18 border-b border-line bg-danger"></span><span class="grid gap-0.5 p-3"><span class="text-sm font-semibold">อันตราย</span><span class="font-mono text-xs text-ink-3">text-danger</span><span class="text-xs text-ink-2" data-ratio></span></span></button>
+    </div>
+
+    <h3 class="mt-8 mb-3 text-base font-bold">คู่สีของป้ายสถานะ</h3>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-4">
+      <div class="flex items-center justify-between gap-3 rounded-control bg-neutral-soft px-4 py-3 text-neutral-ink" data-pair="--color-neutral-ink/--color-neutral-soft"><span class="font-mono text-xs">bg-neutral-soft text-neutral-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+      <div class="flex items-center justify-between gap-3 rounded-control bg-primary-soft px-4 py-3 text-primary-ink" data-pair="--color-primary-ink/--color-primary-soft"><span class="font-mono text-xs">bg-primary-soft text-primary-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+      <div class="flex items-center justify-between gap-3 rounded-control bg-accent-soft px-4 py-3 text-accent-ink" data-pair="--color-accent-ink/--color-accent-soft"><span class="font-mono text-xs">bg-accent-soft text-accent-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+      <div class="flex items-center justify-between gap-3 rounded-control bg-success-soft px-4 py-3 text-success-ink" data-pair="--color-success-ink/--color-success-soft"><span class="font-mono text-xs">bg-success-soft text-success-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+      <div class="flex items-center justify-between gap-3 rounded-control bg-warning-soft px-4 py-3 text-warning-ink" data-pair="--color-warning-ink/--color-warning-soft"><span class="font-mono text-xs">bg-warning-soft text-warning-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+      <div class="flex items-center justify-between gap-3 rounded-control bg-danger-soft px-4 py-3 text-danger-ink" data-pair="--color-danger-ink/--color-danger-soft"><span class="font-mono text-xs">bg-danger-soft text-danger-ink</span><span class="font-mono text-xs font-semibold" data-ratio></span></div>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="type" aria-labelledby="type-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="type-title" class="text-3xl font-bold">ตัวอักษร</h2>
+      <p class="text-ink-2">IBM Plex Sans Thai ทั้งไทยและอังกฤษ ขนาดใช้สเกลเดิมของ Tailwind แต่ระยะบรรทัดสูงกว่า เพราะภาษาไทยมีวรรณยุกต์และสระซ้อนบนล่าง ตัวเลขในตารางใช้ <code>tabular-nums</code> รหัสสินค้าและเลขเอกสารใช้ <code>font-mono</code></p>
+    </header>
+    <div class="grid gap-4">
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-5xl font-bold · 48</small><span class="text-5xl font-bold">Phone Booth</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-4xl font-bold · 36</small><span class="text-4xl font-bold">ข้อมูลที่ต่อกันทั้งระบบ</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-3xl font-bold · 30</small><span class="text-3xl font-bold">ยอดขายวันนี้</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-xl font-bold · 20</small><span class="text-xl font-bold">สต็อกแยกตามสาขา</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-base · 16</small><span>ขายหนึ่งชิ้น สต็อกลดตามจริง ใบแจ้งหนี้ผูกกับออเดอร์ ทุกอย่างอยู่ในที่เดียว One sale moves the stock and links its invoice.</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-sm text-ink-2 · 14</small><span class="text-sm text-ink-2">ใส่เลขผู้เสียภาษี 13 หลัก ถ้าลูกค้าต้องการใบกำกับภาษีเต็มรูป</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">text-xs text-ink-3 · 12</small><span class="text-xs font-semibold text-ink-3">อัปเดต 10:42 น.</span></div>
+      <div class="grid gap-1 border-b border-dashed border-line pb-4 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">tabular-nums</small><span class="text-lg tabular-nums">฿12,480.00 · ฿1,260.00 · ฿509.00</span></div>
+      <div class="grid gap-1 md:grid-cols-[190px_1fr] md:items-baseline md:gap-4"><small class="font-mono text-xs text-ink-3">font-mono</small><span class="font-mono">S00031 · CL-KIBBLE-15 · INV/2026/00042</span></div>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="space" aria-labelledby="space-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="space-title" class="text-3xl font-bold">ระยะ มุม และเงา</h2>
+      <p class="text-ink-2">ระยะใช้สเกลของ Tailwind ทีละ 4 px (<code>p-4</code> คือ 16 px) มุมของปุ่มกับช่องกรอกคือ <code>rounded-control</code> มุมการ์ดคือ <code>rounded-card</code> เท่ากับโค้งของไอคอนแอป เงาออกโทนน้ำตาลแทนสีเทา</p>
+    </header>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="cl-card grid gap-2 font-mono text-xs text-ink-3">
+        <div class="flex items-center gap-3"><span class="h-3 w-1 rounded-sm bg-accent"></span>1 · 4 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-2 rounded-sm bg-accent"></span>2 · 8 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-3 rounded-sm bg-accent"></span>3 · 12 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-4 rounded-sm bg-accent"></span>4 · 16 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-6 rounded-sm bg-accent"></span>6 · 24 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-8 rounded-sm bg-accent"></span>8 · 32 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-12 rounded-sm bg-accent"></span>12 · 48 px</div>
+        <div class="flex items-center gap-3"><span class="h-3 w-16 rounded-sm bg-accent"></span>16 · 64 px</div>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] content-start gap-4 font-mono text-xs text-ink-3">
+        <div class="grid h-22 place-items-center rounded-md border border-line bg-surface text-center">rounded-md<br>6</div>
+        <div class="grid h-22 place-items-center rounded-control border border-line bg-surface text-center">rounded-control<br>10</div>
+        <div class="grid h-22 place-items-center rounded-card border border-line bg-surface text-center">rounded-card<br>16</div>
+        <div class="grid h-22 place-items-center rounded-3xl border border-line bg-surface text-center">rounded-3xl<br>24</div>
+        <div class="grid h-22 place-items-center rounded-card border border-line bg-surface text-center shadow-xs">shadow-xs</div>
+        <div class="grid h-22 place-items-center rounded-card border border-line bg-surface text-center shadow-sm">shadow-sm</div>
+        <div class="grid h-22 place-items-center rounded-card border border-line bg-surface text-center shadow-md">shadow-md</div>
+        <div class="grid h-22 place-items-center rounded-card border border-line bg-surface text-center shadow-lg">shadow-lg</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="components" aria-labelledby="components-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="components-title" class="text-3xl font-bold">ส่วนประกอบ</h2>
+      <p class="text-ink-2">คลาสที่ขึ้นต้นด้วย <code>cl-</code> อยู่ในชั้น components ของ Tailwind ใส่ utility เพิ่มที่ตัวเดียวกันได้และ utility จะชนะ เช่น <code>cl-btn cl-btn--primary w-full</code> ส่วนที่เป็นแค่การจัดวาง (แถวในรายการ หน้าว่าง กริด) เขียนด้วย utility ตรงๆ คัดลอกจากหน้านี้ได้เลย</p>
+    </header>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="cl-card grid content-start gap-4">
+        <h3 class="text-base font-bold">ปุ่ม</h3>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="cl-btn cl-btn--primary" type="button">ยืนยันออเดอร์</button>
+          <button class="cl-btn cl-btn--accent" type="button">ส่งใบเสนอราคา</button>
+          <button class="cl-btn cl-btn--secondary" type="button">ร่างไว้ก่อน</button>
+          <button class="cl-btn cl-btn--ghost" type="button">ยกเลิก</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="cl-btn cl-btn--danger" type="button">ลบรายการ</button>
+          <button class="cl-btn cl-btn--primary" type="button" id="save-demo"><svg class="cl-icon" aria-hidden="true"><use href="#i-check"/></svg><span>บันทึก</span></button>
+          <button class="cl-btn cl-btn--secondary" type="button" disabled>ปิดใช้งาน</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="cl-btn cl-btn--primary cl-btn--sm" type="button">เล็ก</button>
+          <button class="cl-btn cl-btn--primary" type="button">ปกติ</button>
+          <button class="cl-btn cl-btn--primary cl-btn--lg" type="button">ใหญ่</button>
+          <button class="cl-btn cl-btn--secondary cl-btn--icon" type="button" aria-label="เพิ่มรายการ"><svg class="cl-icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <p class="text-xs text-ink-3">ปุ่มหลักมีได้ปุ่มเดียวต่อหน้าจอ ปุ่ม “บันทึก” กดดูสถานะกำลังทำงานได้</p>
+      </div>
+
+      <div class="cl-card grid content-start gap-4">
+        <h3 class="text-base font-bold">ฟอร์ม</h3>
+        <div class="cl-field">
+          <label class="cl-label" for="f-name">ชื่อลูกค้า</label>
+          <input class="cl-input" id="f-name" placeholder="เช่น ร้านอาหารตัวอย่าง" aria-describedby="f-name-help">
+          <span class="cl-help" id="f-name-help">ชื่อที่จะพิมพ์บนใบกำกับภาษี</span>
+        </div>
+        <div class="cl-field">
+          <label class="cl-label" for="f-tax">เลขผู้เสียภาษี</label>
+          <input class="cl-input tabular-nums" id="f-tax" value="0105556" aria-invalid="true" aria-describedby="f-tax-err" inputmode="numeric">
+          <span class="cl-error" id="f-tax-err">ต้องมี 13 หลัก ตอนนี้มี 7 หลัก</span>
+        </div>
+        <div class="cl-field">
+          <label class="cl-label" for="f-branch">สาขา</label>
+          <select class="cl-select" id="f-branch"><option>สาขา 1</option><option>สาขา 2</option></select>
+        </div>
+        <div class="cl-search">
+          <svg class="cl-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="cl-input" type="search" placeholder="ค้นหาสินค้า หรือรหัส" aria-label="ค้นหาสินค้า">
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="cl-check"><input type="checkbox" checked> ส่งของพร้อมใบแจ้งหนี้</label>
+          <label class="cl-switch"><input type="checkbox" role="switch" checked><span class="cl-switch__track"></span>แจ้งเตือนเมื่อสต็อกใกล้หมด</label>
+        </div>
+      </div>
+
+      <div class="cl-card grid content-start gap-4">
+        <h3 class="text-base font-bold">ป้ายสถานะ (ตามสถานะใน ERP)</h3>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="cl-chip">ร่าง</span>
+          <span class="cl-chip cl-chip--confirmed">ยืนยันแล้ว</span>
+          <span class="cl-chip cl-chip--done">ส่งแล้ว</span>
+          <span class="cl-chip cl-chip--cancel">ยกเลิก</span>
+          <span class="cl-chip cl-chip--person">รอคนอนุมัติ</span>
+          <span class="cl-chip cl-chip--ai cl-chip--icon"><svg class="cl-icon cl-icon--sm" aria-hidden="true"><use href="#i-bot"/></svg>ร่างโดย AI</span>
+        </div>
+        <h3 class="mt-2 text-base font-bold">คนและเอเจนต์</h3>
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="flex items-center gap-2"><span class="cl-avatar" aria-hidden="true">ณ</span><span class="text-sm">แคชเชียร์ สาขา 1</span></span>
+          <span class="flex items-center gap-2"><span class="cl-avatar cl-avatar--ai" aria-hidden="true"><svg class="cl-icon cl-icon--sm" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="text-sm">ai.agent (AI)</span></span>
+        </div>
+        <p class="text-xs text-ink-3">AI มีป้ายและไอคอนของตัวเองเสมอ ไม่ใช้ไอคอนคน สีอย่างเดียวไม่พอ ต้องมีคำบอกสถานะทุกครั้ง</p>
+      </div>
+
+      <div class="cl-card grid content-start gap-4">
+        <h3 class="text-base font-bold">แจ้งเตือน</h3>
+        <div class="cl-alert" role="status"><svg class="cl-icon" aria-hidden="true"><use href="#i-info"/></svg><div><strong>มีออเดอร์ใหม่ 3 รายการ</strong>รอแพ็กที่สาขา 1</div></div>
+        <div class="cl-alert cl-alert--success" role="status"><svg class="cl-icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>สำรองข้อมูลแล้ว</strong>ทดลองกู้คืนผ่านเมื่อ 02:00 น.</div></div>
+        <div class="cl-alert cl-alert--warning" role="status"><svg class="cl-icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>ยีสต์ไซเดอร์ ซอง 5 กรัมเหลือ 2 ชิ้น</strong>ต่ำกว่าจุดสั่งซื้อ 10 ชิ้น</div></div>
+        <div class="cl-alert cl-alert--danger" role="alert"><svg class="cl-icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>คีย์นี้ใช้กับออเดอร์อื่นไปแล้ว</strong>ระบบไม่สร้างออเดอร์ซ้ำ</div></div>
+      </div>
+    </div>
+
+    <h3 class="mt-8 mb-3 text-base font-bold">ตัวเลขสรุป</h3>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+      <div class="cl-card cl-kpi"><span class="cl-kpi__label">ยอดขายวันนี้</span><span class="cl-kpi__value">฿12,480</span><span class="cl-kpi__delta cl-kpi__delta--up">+8% จากเมื่อวาน</span></div>
+      <div class="cl-card cl-kpi"><span class="cl-kpi__label">ออเดอร์</span><span class="cl-kpi__value">23</span><span class="cl-kpi__delta">รอส่ง 5</span></div>
+      <div class="cl-card cl-kpi"><span class="cl-kpi__label">สินค้าใกล้หมด</span><span class="cl-kpi__value">3</span><span class="cl-kpi__delta cl-kpi__delta--down">เพิ่มขึ้น 1 จากเมื่อวาน</span></div>
+      <div class="cl-card cl-kpi"><span class="cl-kpi__label">ร่างจาก AI</span><span class="cl-kpi__value">2</span><span class="cl-kpi__delta">รอคนยืนยัน</span></div>
+    </div>
+
+    <h3 class="mt-8 mb-3 text-base font-bold">ตาราง</h3>
+    <div class="cl-table-wrap">
+      <table class="cl-table">
+        <caption class="sr-only">ออเดอร์ล่าสุด</caption>
+        <thead><tr><th scope="col">เลขที่</th><th scope="col">ลูกค้า</th><th scope="col">สาขา</th><th scope="col" class="cl-num">ยอด (บาท)</th><th scope="col">สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td class="cl-mono">S00031</td><td>ร้านอาหารตัวอย่าง</td><td>สาขา 1</td><td class="cl-num">4,280.00</td><td><span class="cl-chip cl-chip--confirmed">ยืนยันแล้ว</span></td></tr>
+          <tr><td class="cl-mono">S00032</td><td>ลูกค้าหน้าร้าน</td><td>สาขา 1</td><td class="cl-num">509.00</td><td><span class="cl-chip cl-chip--done">ส่งแล้ว</span></td></tr>
+          <tr><td class="cl-mono">S00033</td><td>ร้านอาหารตัวอย่าง</td><td>สาขา 2</td><td class="cl-num">2,940.00</td><td><span class="cl-chip cl-chip--ai cl-chip--icon"><svg class="cl-icon cl-icon--sm" aria-hidden="true"><use href="#i-bot"/></svg>ร่างโดย AI</span></td></tr>
+          <tr><td class="cl-mono">S00034</td><td>ลูกค้าหน้าร้าน</td><td>สาขา 2</td><td class="cl-num">159.00</td><td><span class="cl-chip cl-chip--cancel">ยกเลิก</span></td></tr>
+          <tr><td class="cl-mono">S00035</td><td>ร้านอาหารตัวอย่าง</td><td>สาขา 1</td><td class="cl-num">1,260.00</td><td><span class="cl-chip">ร่าง</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 grid gap-4 lg:grid-cols-2">
+      <div class="cl-card grid content-start gap-4">
+        <h3 class="text-base font-bold">แท็บ</h3>
+        <div class="cl-tabs" role="tablist" aria-label="ช่วงเวลา">
+          <button class="cl-tab" role="tab" id="t-day" aria-selected="true" aria-controls="p-day" type="button">วันนี้</button>
+          <button class="cl-tab" role="tab" id="t-week" aria-selected="false" aria-controls="p-week" type="button" tabindex="-1">สัปดาห์นี้</button>
+          <button class="cl-tab" role="tab" id="t-month" aria-selected="false" aria-controls="p-month" type="button" tabindex="-1">เดือนนี้</button>
+        </div>
+        <div role="tabpanel" id="p-day" aria-labelledby="t-day"><p class="tabular-nums">ยอดขาย ฿12,480 จาก 23 ออเดอร์</p></div>
+        <div role="tabpanel" id="p-week" aria-labelledby="t-week" hidden><p class="tabular-nums">ยอดขาย ฿71,940 จาก 131 ออเดอร์</p></div>
+        <div role="tabpanel" id="p-month" aria-labelledby="t-month" hidden><p class="tabular-nums">ยอดขาย ฿264,310 จาก 498 ออเดอร์</p></div>
+      </div>
+      <div class="cl-card">
+        <div class="grid justify-items-center gap-3 px-6 py-10 text-center">
+          <img class="size-28" src="icons/mascot-lab-640.png" srcset="icons/mascot-lab-320.png 1x, icons/mascot-lab-640.png 2x, icons/mascot-lab-960.png 3x" width="112" height="112" alt="">
+          <h3 class="text-base font-bold">ยังไม่มีใบเสนอราคา</h3>
+          <p class="max-w-[36ch] text-ink-2">ใบเสนอราคาที่ร่างไว้จะมาอยู่ตรงนี้ ทั้งที่คนร่างเองและที่ AI ร่างให้</p>
+          <button class="cl-btn cl-btn--primary" type="button"><svg class="cl-icon" aria-hidden="true"><use href="#i-plus"/></svg>สร้างใบเสนอราคา</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 border-t border-line py-12" id="screens" aria-labelledby="screens-title">
+    <header class="mb-6 grid max-w-[72ch] gap-2">
+      <h2 id="screens-title" class="text-3xl font-bold">หน้าจอตัวอย่าง</h2>
+      <p class="text-ink-2">ประกอบจากส่วนข้างบนทั้งหมด ใช้เป็นแม่แบบได้ ข้อมูลในหน้านี้สมมติขึ้น ไม่ใช่ข้อมูลจริงของใคร</p>
+    </header>
+
+    <figure class="grid gap-3" aria-labelledby="cap-desk">
+    <figcaption class="text-sm text-ink-3" id="cap-desk">ภาพรวมบนเดสก์ท็อป: แถบแอป ตัวเลขสรุป ออเดอร์วันนี้ และงานที่ AI ร่างรอคนอนุมัติ <a data-odoo="odoo/sales" hidden>หน้าจริงใน Odoo: งานขาย</a></figcaption>
+    <div class="overflow-hidden rounded-card border border-line bg-page">
+      <div class="cl-appbar">
+        <a class="cl-appbar__brand" href="#screens"><img src="icons/logo-96.png" width="28" height="28" alt=""><span class="max-sm:hidden">Phone Booth Cider Bar</span></a>
+        <span class="flex-1"></span>
+        <div class="cl-search w-[min(280px,40vw)]"><svg class="cl-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="cl-input" type="search" placeholder="ค้นหา" aria-label="ค้นหาในระบบ"></div>
+        <button class="cl-btn cl-btn--ghost cl-btn--icon relative" type="button" aria-label="การแจ้งเตือน 2 รายการ"><svg class="cl-icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="cl-badge absolute top-0.5 right-0">2</span></button>
+        <span class="cl-avatar" aria-hidden="true">ณ</span>
+      </div>
+      <div class="grid gap-6 p-6 max-sm:p-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><h3 class="text-xl font-bold">ภาพรวมวันนี้</h3><p class="text-sm text-ink-3">วันอาทิตย์ 6 ธ.ค. · อัปเดต 10:42 น.</p></div>
+          <button class="cl-btn cl-btn--primary" type="button"><svg class="cl-icon" aria-hidden="true"><use href="#i-plus"/></svg>ออเดอร์ใหม่</button>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
+          <div class="cl-card cl-kpi"><span class="cl-kpi__label">ยอดขายวันนี้</span><span class="cl-kpi__value">฿12,480</span><span class="cl-kpi__delta cl-kpi__delta--up">+8% จากเมื่อวาน</span></div>
+          <div class="cl-card cl-kpi"><span class="cl-kpi__label">ออเดอร์</span><span class="cl-kpi__value">23</span><span class="cl-kpi__delta">รอส่ง 5</span></div>
+          <div class="cl-card cl-kpi"><span class="cl-kpi__label">ใกล้หมด</span><span class="cl-kpi__value">3</span><span class="cl-kpi__delta cl-kpi__delta--down">เพิ่มขึ้น 1</span></div>
+        </div>
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div class="cl-table-wrap">
+            <table class="cl-table">
+              <caption class="sr-only">ออเดอร์วันนี้</caption>
+              <thead><tr><th scope="col">เลขที่</th><th scope="col">ลูกค้า</th><th scope="col" class="cl-num">ยอด</th><th scope="col">สถานะ</th></tr></thead>
+              <tbody>
+                <tr><td class="cl-mono">S00031</td><td>ร้านอาหารตัวอย่าง</td><td class="cl-num">4,280.00</td><td><span class="cl-chip cl-chip--confirmed">ยืนยันแล้ว</span></td></tr>
+                <tr><td class="cl-mono">S00032</td><td>ลูกค้าหน้าร้าน</td><td class="cl-num">509.00</td><td><span class="cl-chip cl-chip--done">ส่งแล้ว</span></td></tr>
+                <tr><td class="cl-mono">S00035</td><td>งานเลี้ยงบริษัทตัวอย่าง</td><td class="cl-num">1,260.00</td><td><span class="cl-chip">ร่าง</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cl-card grid gap-3">
+            <div class="flex items-center justify-between gap-3"><span class="font-bold">รอคนอนุมัติ</span><span class="cl-chip cl-chip--person">2 รายการ</span></div>
+            <ul class="grid">
+              <li class="grid gap-2 border-t border-line py-3">
+                <div class="flex items-center justify-between gap-3"><span class="cl-mono">S00033</span><span class="font-bold tabular-nums">฿2,940.00</span></div>
+                <span class="text-sm">จองโต๊ะกลุ่ม 12 คน · คืนวันศุกร์</span>
+                <span class="cl-chip cl-chip--ai cl-chip--icon justify-self-start"><svg class="cl-icon cl-icon--sm" aria-hidden="true"><use href="#i-bot"/></svg>ร่างโดย ai.agent · 10:42</span>
+                <div class="flex flex-wrap gap-2"><button class="cl-btn cl-btn--secondary cl-btn--sm" type="button">ยืนยันออเดอร์</button><button class="cl-btn cl-btn--ghost cl-btn--sm" type="button">ดูรายละเอียด</button></div>
+              </li>
+              <li class="grid gap-2 border-t border-line py-3">
+                <div class="flex items-center justify-between gap-3"><span class="cl-mono">P00012</span><span class="font-bold tabular-nums">฿6,560.00</span></div>
+                <span class="text-sm">สั่งน้ำแอปเปิลคั้นสด 60 ลิตร · สำหรับหมักรอบหน้า</span>
+                <span class="cl-chip cl-chip--ai cl-chip--icon justify-self-start"><svg class="cl-icon cl-icon--sm" aria-hidden="true"><use href="#i-bot"/></svg>ร่างโดย ai.agent · 09:15</span>
+                <div class="flex flex-wrap gap-2"><button class="cl-btn cl-btn--secondary cl-btn--sm" type="button">อนุมัติใบสั่งซื้อ</button><button class="cl-btn cl-btn--ghost cl-btn--sm" type="button">ดูรายละเอียด</button></div>
+              </li>
+            </ul>
+            <p class="border-t border-line pt-3 text-xs text-ink-3">AI เตรียมร่างได้ แต่การยืนยันขาย ลงบัญชี และ<span class="whitespace-nowrap">ตัดสต็อก</span> ต้องเป็นคนกด ปุ่มหลักของหน้านี้คือ <span class="whitespace-nowrap">“ออเดอร์ใหม่”</span> ปุ่มอนุมัติจึงเป็นปุ่มรอง</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </figure>
+
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[auto_1fr]">
+      <figure class="mx-auto grid w-full max-w-[360px] gap-3 lg:w-[360px]" aria-labelledby="cap-phone">
+      <figcaption class="text-sm text-ink-3" id="cap-phone">แอปพนักงานบนมือถือ กว้าง 360 px: สต็อกของสาขา <a data-odoo="odoo/inventory" hidden>หน้าจริงใน Odoo: คลังสินค้า</a></figcaption>
+      <div class="grid h-[640px] grid-rows-[auto_1fr_auto] overflow-hidden rounded-card border border-line bg-page">
+        <div class="grid gap-3 border-b border-line bg-surface px-4 py-3">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-bold">สต็อกวันนี้</h3>
+            <span class="cl-chip cl-chip--person">ใกล้หมด 2</span>
+          </div>
+          <div class="cl-search"><svg class="cl-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="cl-input" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"></div>
+        </div>
+        <div class="overflow-auto">
+          <ul>
+            <li class="grid gap-1.5 border-b border-line px-4 py-3"><div class="flex items-baseline justify-between gap-3"><span class="text-sm font-semibold">ไซเดอร์แอปเปิล ถัง 20 ลิตร</span><span class="text-xs text-ink-3 tabular-nums">3 ถัง</span></div><div class="cl-meter [--value:72%]"><span></span></div></li>
+            <li class="grid gap-1.5 border-b border-line px-4 py-3"><div class="flex items-baseline justify-between gap-3"><span class="text-sm font-semibold">ไซเดอร์ลิ้นจี่ ถัง 20 ลิตร</span><span class="text-xs text-ink-3 tabular-nums">1 ถัง</span></div><div class="cl-meter cl-meter--low [--value:15%]"><span></span></div><span class="cl-chip cl-chip--person justify-self-start">ใกล้หมด</span></li>
+            <li class="grid gap-1.5 border-b border-line px-4 py-3"><div class="flex items-baseline justify-between gap-3"><span class="text-sm font-semibold">แก้วไพนต์ Phone Booth</span><span class="text-xs text-ink-3 tabular-nums">64 ใบ</span></div><div class="cl-meter [--value:82%]"><span></span></div></li>
+            <li class="grid gap-1.5 border-b border-line px-4 py-3"><div class="flex items-baseline justify-between gap-3"><span class="text-sm font-semibold">ยีสต์ไซเดอร์ ซอง 5 กรัม</span><span class="text-xs text-ink-3 tabular-nums">2 ซอง</span></div><div class="cl-meter cl-meter--low [--value:8%]"><span></span></div><span class="cl-chip cl-chip--person justify-self-start">ใกล้หมด</span></li>
+            <li class="grid gap-1.5 border-b border-line px-4 py-3"><div class="flex items-baseline justify-between gap-3"><span class="text-sm font-semibold">ถังเปล่ารอล้าง</span><span class="text-xs text-ink-3 tabular-nums">0 ถัง</span></div><div class="cl-meter cl-meter--out [--value:2%]"><span></span></div><span class="cl-chip cl-chip--cancel justify-self-start">หมด</span></li>
+          </ul>
+        </div>
+        <nav class="cl-bottomnav" aria-label="เมนูแอป">
+          <a href="#screens"><svg class="cl-icon" aria-hidden="true"><use href="#i-home"/></svg>หน้าแรก</a>
+          <a href="#screens"><svg class="cl-icon" aria-hidden="true"><use href="#i-cart"/></svg>ขาย</a>
+          <a href="#screens" aria-current="page"><svg class="cl-icon" aria-hidden="true"><use href="#i-box"/></svg>สต็อก</a>
+          <a href="#screens"><svg class="cl-icon" aria-hidden="true"><use href="#i-chart"/></svg>รายงาน</a>
+        </nav>
+      </div>
+      </figure>
+
+      <div class="cl-card grid max-w-[380px] gap-4 max-lg:mx-auto max-lg:w-full">
+        <img class="size-16 rounded-2xl" src="icons/apple-touch-icon.png" width="64" height="64" alt="">
+        <div><h3 class="text-xl font-bold">เข้าสู่ระบบ</h3><p class="text-ink-2">Phone Booth Cider Bar ERP</p></div>
+        <div class="cl-field"><label class="cl-label" for="l-email">อีเมล</label><input class="cl-input" id="l-email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+        <div class="cl-field"><label class="cl-label" for="l-pass">รหัสผ่าน</label><input class="cl-input" id="l-pass" type="password" autocomplete="current-password"></div>
+        <label class="cl-check"><input type="checkbox"> จำฉันไว้บนเครื่องนี้</label>
+        <button class="cl-btn cl-btn--primary cl-btn--lg cl-btn--block" type="button">เข้าสู่ระบบ</button>
+        <p class="text-xs text-ink-3">เข้าได้เฉพาะในเครือข่ายของบริษัท ลืมรหัสผ่านให้ถามผู้ดูแลระบบ</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="grid gap-2 border-t border-line py-8 text-sm text-ink-3">
+    <span>Phone Booth Cider Bar × Laris Labs Limited UI kit (Cat Lab kit v3) · Tailwind CSS v4.3.5 · 6 ธ.ค. 2026 · ไฟล์: src/catlab.css, dist/kit.css, starter-cdn.html, build.sh, icons/, DESIGN.md</span>
+    <span>โลโก้และมาสคอตวาดด้วยเครื่องมือวาดภาพของ Codex ข้อมูลในหน้านี้สมมติทั้งหมด</span>
+  </footer>
+</main>
+
+<div class="cl-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const root = document.documentElement;
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.dataset.show = "true";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toastEl.dataset.show = "false"), 1800);
+  }
+
+  // WCAG contrast, from the live values of the tokens
+  function rgbOf(token) {
+    const probe = document.createElement("span");
+    probe.style.color = `var(${token})`;
+    document.body.appendChild(probe);
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number);
+    probe.remove();
+    return m.slice(0, 3);
+  }
+  function lum([r, g, b]) {
+    const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function ratio(a, b) {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function label(r) { return `${r.toFixed(2)}:1 ${r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA ตัวใหญ่" : "ไม่ผ่าน"}`; }
+  function paintRatios() {
+    document.querySelectorAll("[data-on]").forEach((el) => {
+      el.querySelector("[data-ratio]").textContent = label(ratio(rgbOf(el.dataset.token), rgbOf(el.dataset.on)));
+    });
+    document.querySelectorAll("[data-pair]").forEach((el) => {
+      const [fg, bg] = el.dataset.pair.split("/");
+      el.querySelector("[data-ratio]").textContent = label(ratio(rgbOf(fg), rgbOf(bg)));
+    });
+  }
+
+  // the theme toggle lives in the shared top bar (topbar.js); repaint the ratios when it flips
+  window.addEventListener("cl-theme", paintRatios);
+
+  // the section in view is the current item of the second row
+  const subLinks = [...document.querySelectorAll("[data-subnav] a")];
+  const spy = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => {
+      subLinks.forEach((a) => {
+        const on = a.getAttribute("href") === "#" + e.target.id;
+        if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-120px 0px -60% 0px" });
+  subLinks.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+
+  // copy a utility name or a snippet
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast(`คัดลอกแล้ว: ${text.split("\n")[0]}`); }
+    catch { toast(text); }
+  }
+  document.querySelectorAll("[data-copy]").forEach((el) => el.addEventListener("click", () => copy(el.dataset.copy)));
+
+  // tabs, with arrow keys
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") selectTab(tabs[(i + 1) % tabs.length]);
+      if (e.key === "ArrowLeft") selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  // a button that shows its busy state
+  const save = document.getElementById("save-demo");
+  save.addEventListener("click", () => {
+    if (save.getAttribute("aria-busy") === "true") return;
+    const original = save.innerHTML;
+    save.setAttribute("aria-busy", "true");
+    save.innerHTML = '<span class="cl-spinner" aria-hidden="true"></span><span>กำลังบันทึก</span>';
+    setTimeout(() => { save.innerHTML = original; save.removeAttribute("aria-busy"); toast("บันทึกแล้ว"); }, 1200);
+  });
+
+  // links into the company's Odoo. The address is not in this repo: the box serves an optional
+  // kit.config.json ({"odoo": "<Odoo address>"}). Under the stack's Kong the kit sits at /kit/
+  // and Odoo at /. With neither, the links stay hidden.
+  fetch("kit.config.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    .then((cfg) => {
+      const base = cfg?.odoo || (location.pathname.startsWith("/kit/") ? location.origin + "/" : null);
+      if (!base) return;
+      document.querySelectorAll("[data-odoo]").forEach((a) => {
+        a.href = new URL(a.dataset.odoo, base.endsWith("/") ? base : base + "/").href;
+        a.hidden = false;
+      });
+    });
+
+  paintRatios();
+</script>
+</body>
+</html>

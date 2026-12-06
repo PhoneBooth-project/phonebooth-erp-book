@@ -1,0 +1,51 @@
+[
+ {
+  "id": "G16a-seed-counts",
+  "kind": "proof",
+  "title": "ฐานข้อมูลทดลองหลังจบวัน",
+  "cmd": "select count(*) from account_move ...",
+  "metrics": [
+   {"v": "7", "k": "ใบสั่งขาย"},
+   {"v": "7", "k": "ใบแจ้งหนี้"},
+   {"v": "2", "k": "ใบลดหนี้"},
+   {"v": "4", "k": "ผู้ใช้ที่ใช้งาน"}
+  ],
+  "note": "ตัวเลขรวมแถวที่เกิดจากการลองกดจริงในวันเดียวกัน ไม่ได้มาจาก seed อย่างเดียว ข้อมูลทั้งหมดเป็นข้อมูลสมมติ",
+  "src": "วัดจริง 2026-12-06 · capture 01, 03"
+ },
+ {
+  "id": "G16b-install-vs-upgrade",
+  "kind": "compare",
+  "title": "ติดตั้ง -i กับ อัปเกรด -u",
+  "left": {
+   "h": "-i ติดตั้ง",
+   "items": [
+    "สร้างตารางและช่องใหม่",
+    "โหลดไฟล์ใน data ของ manifest",
+    "เรียก post_init_hook หนึ่งครั้ง",
+    "ใช้ครั้งแรกของ module"
+   ]
+  },
+  "right": {
+   "h": "-u อัปเกรด",
+   "items": [
+    "ปรับตารางให้ตรงกับโค้ดใหม่",
+    "โหลดไฟล์ใน data ใหม่",
+    "ไม่เรียก post_init_hook",
+    "ใช้หลังแก้โค้ดหรือสิทธิ์"
+   ]
+  },
+  "note": "อ่านจากตัวโหลด module ของ Odoo 20 (odoo/modules/loading.py): hook ถูกเรียกเมื่อเป็น install เท่านั้น"
+ },
+ {
+  "id": "G16c-install-flow",
+  "kind": "flow",
+  "title": "ติดตั้ง module ใหม่สามขั้น",
+  "steps": [
+   {"t": "หยุด Odoo", "s": "docker compose stop odoo"},
+   {"t": "ติดตั้งแล้วจบเอง", "s": "run --rm --no-deps odoo odoo -d db -i module --stop-after-init"},
+   {"t": "เปิดกลับมา", "s": "docker compose up -d odoo"}
+  ],
+  "note": "ฐานข้อมูลยังเปิดอยู่ตลอด หยุดแค่ตัวเซิร์ฟเวอร์ Odoo ระหว่างที่แก้โครงสร้างตาราง"
+ }
+]

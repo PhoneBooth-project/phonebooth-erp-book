@@ -1,0 +1,13 @@
+/* Bundle entry. ../build.sh compiles this into ../dist/kit.css with the pinned Tailwind CLI.
+   Classes come from the app (index.html, app.js) and the guide (guide.html), plus every brand colour utility, so a page that links the
+   bundle without building can still use bg-primary, text-ink-2, border-line and the rest. */
+@import "tailwindcss" source(none);
+@import "./catlab.css";
+
+@source "../index.html";
+@source "../app.js";
+@source "../topbar.js";
+@source "../guide.html";
+@source inline("{bg,text,border}-{white,black,page,surface,surface-2,surface-3,line,line-strong,ink,ink-2,ink-3,link,primary,primary-hover,on-primary,accent,accent-hover,on-accent,focus,success,warning,danger,on-danger}");
+@source inline("{bg,text,border}-{neutral,primary,accent,success,warning,danger}-{soft,ink}");
+@source inline("{bg,text,border}-{seal-{950,900,800,700,600,500,400},crimson-{900,800,700,500,400,300,100},graphite-{950,900,800,700,500,400,100},sapphire-{300,400,600,700},teal-{300,500,700}}");

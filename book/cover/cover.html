@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "PB"; src: url("phone-booth-ci.ttf"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1240px; height: 1754px; overflow: hidden; }
+body {
+  font-family: "Sukhumvit Set", "Thonburi", sans-serif; color: #fff6f0;
+  background:
+    radial-gradient(900px 700px at 20% 18%, rgba(246,107,113,.45), transparent 65%),
+    radial-gradient(800px 900px at 95% 85%, rgba(183,22,45,.55), transparent 60%),
+    linear-gradient(160deg, #5a0b18 0%, #3d0710 55%, #22040a 100%);
+  position: relative;
+}
+/* phone-booth window grid, faint, behind everything */
+.grid { position: absolute; inset: 0; opacity: .07;
+  background-image: linear-gradient(#fff 3px, transparent 3px), linear-gradient(90deg, #fff 3px, transparent 3px);
+  background-size: 124px 124px; }
+.top { position: absolute; left: 90px; top: 90px; right: 90px; display: flex; justify-content: space-between; align-items: center; }
+.brand { font-family: "PB"; font-size: 44px; letter-spacing: .12em; color: #f3d5b0; }
+.date { font-size: 28px; color: #f3d5b0; letter-spacing: .04em; }
+h1 { position: absolute; left: 86px; top: 200px; width: 1080px; font-size: 168px; line-height: 1.02; font-weight: 800; letter-spacing: -.01em; }
+h1 .pb { font-family: "PB"; font-weight: 400; font-size: 178px; letter-spacing: .02em; display: block; color: #fff; text-shadow: 0 6px 0 #7a0f1e; }
+h1 .on { color: #f3d5b0; }
+.sub { position: absolute; left: 92px; top: 600px; width: 760px; font-size: 44px; line-height: 1.45; color: #fde7dc; }
+.sub b { color: #fff; }
+/* the app, tilted, like a phone on the bar counter */
+.desk { position: absolute; left: 70px; top: 880px; width: 820px; max-height: 520px; transform: rotate(-6deg); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 10px rgba(255,255,255,.08); }
+.desk img { display: block; width: 100%; }
+.phone { position: absolute; left: 650px; top: 930px; width: 290px; max-height: 480px; z-index: 3; transform: rotate(5deg); border-radius: 40px; overflow: hidden;
+  border: 12px solid #120206; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+.phone img { display: block; width: 100%; }
+.cat { position: absolute; right: 20px; top: 700px; width: 470px; z-index: 2; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+.sticker { z-index: 4; position: absolute; right: 110px; top: 360px; width: 250px; height: 250px; border-radius: 50%; background: #f3d5b0; color: #5a0b18;
+  display: grid; place-items: center; text-align: center; transform: rotate(12deg); box-shadow: 0 16px 30px rgba(0,0,0,.4); border: 6px dashed #b7162d; }
+.sticker b { display: block; font-size: 96px; line-height: .9; font-weight: 800; }
+.sticker span { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.stats { z-index: 5; position: absolute; left: 90px; right: 90px; bottom: 170px; display: flex; gap: 22px; }
+.stat { flex: 1; background: #2a050c; border: 2px solid rgba(243,213,176,.35); border-radius: 18px; padding: 18px 20px; }
+.stat b { display: block; font-size: 60px; font-weight: 800; color: #fff; line-height: 1; }
+.stat span { font-size: 26px; color: #f3d5b0; }
+.foot { z-index: 5; position: absolute; left: 90px; right: 90px; bottom: 80px; display: flex; justify-content: space-between; font-size: 27px; color: #f3d5b0; }
+</style></head><body>
+<div class="grid"></div>
+<div class="top"><span class="brand">PHONE BOOTH · CIDER BAR</span><span class="date">6 ธันวาคม 2026</span></div>
+<h1><span class="pb">PHONE BOOTH</span><span class="on">บน</span> Odoo</h1>
+<p class="sub">แอปร้านไซเดอร์บน <b>Odoo 20 ตัวจริง</b><br>ขาย · ส่งของ · บัญชี · ภาษี<br>และ AI ที่<b>ร่างได้ แต่ยืนยันไม่ได้</b></p>
+<div class="desk"><img src="../images/40-invoices.png"></div>
+<div class="phone"><img src="../images/82-phone-invoice.png"></div>
+<img class="cat" src="mascot.png">
+<div class="sticker"><div><b>1</b><span>วัน<br>เสร็จทั้งแอป</span></div></div>
+<div class="stats">
+  <div class="stat"><b>18</b><span>commit ในวันเดียว</span></div>
+  <div class="stat"><b>43</b><span>ภาพหน้าจอจริง</span></div>
+  <div class="stat"><b>3</b><span>addon ของเราเอง</span></div>
+  <div class="stat"><b>343</b><span>หน้า พร้อมโค้ดครบ</span></div>
+</div>
+<div class="foot"><span>erp Oracle (AI) × Nat · Laris Labs Limited</span><span>ทุกภาพคือหน้าจอจริง</span></div>
+</body></html>
