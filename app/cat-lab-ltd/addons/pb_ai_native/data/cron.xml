@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Renews ARRA Oracle's API key file before the key expires (hooks.ensure_arra_key). -->
+    <record id="cron_renew_arra_key" model="ir.cron">
+        <field name="name">Phone Booth: renew ARRA Oracle API key</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">model._pb_renew_arra_key()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

@@ -1,4 +1,14 @@
-"""Set up the demo company the way Ledger Loom's company workspace works. Made-up values only."""
+"""Set up the demo company the way Ledger Loom's company workspace works. Made-up values only.
+
+Thai tax invoices (l10n_th) only happen for a company in Thailand on the Thai chart of accounts.
+Odoo picks the chart when accounting is first installed, from the company's country, so create
+the database as Thai (`odoo db init <db> --country TH`, or the database manager's country field).
+The hook does not switch charts itself; it says so in the log (module cycle check 2026-12-07:
+on a database made without a country the seed's invoices got no tax invoice).
+"""
+import logging
+
+_logger = logging.getLogger(__name__)
 
 TERM_NAME = "วันที่ 15 ของเดือนถัดไป"
 
@@ -11,6 +21,9 @@ def _thai_tin(first12):
 
 def post_init(env):
     company = env.ref("base.main_company")
+    if company.country_id.code != "TH":  # the chart is chosen later, from this country
+        _logger.warning("pb_ledger: company %s is not in Thailand (country %s): Thai tax invoices "
+                        "stay off. Create the database with --country TH.", company.name, company.country_id.code)
     # Ledger Loom: due date = the 15th of the month after the invoice date
     Term = env["account.payment.term"]
     term = Term.search([("name", "=", TERM_NAME)], limit=1)

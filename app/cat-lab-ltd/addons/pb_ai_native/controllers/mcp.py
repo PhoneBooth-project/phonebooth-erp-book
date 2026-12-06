@@ -8,9 +8,10 @@ gets exactly that user's rights. There are two ways to hold one:
    itself (/oauth/register), sends the person to /oauth/authorize (Odoo login, then a consent
    page), and trades the code for a token at /oauth/token with PKCE (S256 only). The token is a
    fresh API key of the person who said yes, valid for 30 days, named after the client, so the
-   person can see and revoke it in Odoo under Preferences > Account Security.
+   person can see and revoke it in Odoo under Preferences > Account Security. The key works on
+   all of Odoo's API (/json/2 too), not only /mcp, and the consent page says so.
 2. A key made by hand (scripts, and the ARRA Oracle account, whose key the install writes to
-   <data_dir>/arra-oracle.key).
+   <data_dir>/arra-oracle.<database>.key).
 
 Every token issued, every refusal and every MCP call leaves a pb.mcp.call row.
 """
@@ -19,7 +20,7 @@ import hashlib
 import json
 import secrets
 from datetime import timedelta
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from markupsafe import escape
 
@@ -128,9 +129,14 @@ class PhoneBoothMcp(http.Controller):
         hidden = "".join('<input type="hidden" name="%s" value="%s">' % (escape(k), escape(v))
                          for k, v in kw.items() if k in ("client_id", "redirect_uri", "response_type", "state",
                                                           "code_challenge", "code_challenge_method", "scope", "resource"))
-        page = CONSENT % {"client": escape(client["name"]), "user": escape(user.name), "company": escape(user.company_id.name),
+        # the name is what the client says about itself; the redirect host is where the key really goes
+        page = CONSENT % {"client": escape(client["name"]), "host": escape(urlsplit(redirect_uri).netloc or redirect_uri),
+                          "user": escape(user.name), "company": escape(user.company_id.name),
                           "days": TOKEN_DAYS, "hidden": hidden, "csrf": escape(request.csrf_token())}
-        return request.make_response(page, headers=[("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store")])
+        return request.make_response(page, headers=[
+            ("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store"),
+            # no other site may show this page in a frame and trick a click on "allow"
+            ("X-Frame-Options", "DENY"), ("Content-Security-Policy", "frame-ancestors 'none'")])
 
     # ---------- token: code + PKCE in, a 30-day API key out ----------
     @http.route("/oauth/token", type="http", auth="none", methods=["POST"], csrf=False)
@@ -193,10 +199,12 @@ CONSENT = """<!doctype html><html lang="th"><head><meta charset="utf-8">
 <form method="post" class="cl-card grid w-full max-w-[440px] gap-4">
   <img src="/icons/apple-touch-icon.png" width="56" height="56" class="rounded-2xl" alt="">
   <h1 class="text-2xl font-bold">อนุญาตให้ <span class="text-primary">%(client)s</span> เข้าถึง Odoo?</h1>
-  <p class="text-ink-2">แอปนี้จะทำงานในชื่อ <strong>%(user)s</strong> ที่ %(company)s ด้วยสิทธิ์เท่าบัญชีนี้เท่านั้น
-  อ่านข้อมูลได้ และร่างใบเสนอราคาได้ ถ้าเป็นบัญชี ARRA Oracle จะยืนยันขายหรืออนุมัติซื้อเองไม่ได้</p>
-  <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2"><li>สิทธิ์นี้หมดอายุใน %(days)s วัน</li>
-  <li>ถอนสิทธิ์ได้ใน Odoo: ค่ากำหนดของฉัน &gt; ความปลอดภัยของบัญชี</li><li>ทุกครั้งที่ AI เรียกใช้ จะมีบันทึกให้ตรวจย้อนหลัง</li></ul>
+  <p class="text-ink-2">แอปนี้จะได้กุญแจ API ในชื่อ <strong>%(user)s</strong> ที่ %(company)s
+  กุญแจนี้ใช้กับ Odoo ได้ทุกส่วนเท่าที่บัญชีนี้ทำได้ ไม่ใช่แค่เครื่องมือ MCP
+  ถ้าเป็นบัญชี ARRA Oracle ขั้นที่ต้องให้คนทำ (ยืนยันขาย อนุมัติซื้อ ลงบัญชี ยกเลิกหรือดึงใบกลับเป็นร่าง รับเงิน ตัดสต๊อก) จะถูกปฏิเสธเสมอ</p>
+  <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2"><li>กุญแจจะถูกส่งไปที่ <strong class="cl-mono">%(host)s</strong></li>
+  <li>สิทธิ์นี้หมดอายุใน %(days)s วัน</li>
+  <li>ถอนสิทธิ์ได้ใน Odoo: ค่ากำหนดของฉัน &gt; ความปลอดภัยของบัญชี</li><li>ทุกครั้งที่เรียกผ่าน MCP จะมีบันทึกให้ตรวจย้อนหลัง</li></ul>
   %(hidden)s<input type="hidden" name="csrf_token" value="%(csrf)s">
   <div class="flex gap-2"><button class="cl-btn cl-btn--primary" name="decision" value="allow">อนุญาต</button>
   <button class="cl-btn cl-btn--secondary" name="decision" value="deny">ไม่อนุญาต</button></div>

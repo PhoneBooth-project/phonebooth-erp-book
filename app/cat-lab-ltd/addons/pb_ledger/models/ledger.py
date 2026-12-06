@@ -64,3 +64,8 @@ class AccountMoveReversal(models.TransientModel):
     def refund_moves(self):
         refuse_ai(self.env, "Issuing a credit note")
         return super().refund_moves()
+
+    def modify_moves(self):
+        # reverse_moves(is_modify=True) posts the reversal itself, without action_post
+        refuse_ai(self.env, "Issuing a credit note")
+        return super().modify_moves()

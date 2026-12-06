@@ -1,6 +1,7 @@
 # Made-up demo data for the Phone Booth Cider Bar app, run inside `odoo shell` (env is given).
 #   docker compose exec -T odoo odoo shell -d <db> --no-http < seed/seed_cider_bar.py
-# Safe to run again: everything is found by its code or name before it is created.
+# Safe to run again: everything is found by its code or name before it is created, and opening
+# stock is set only the first time, so a second run does not undo real counts, sales or receipts.
 # No real customer, price or quantity of the real bar is in here; every number is invented.
 from odoo import fields
 
@@ -17,8 +18,9 @@ def product(code, name, price, cost, storable=True, qty=0.0, minimum=None, purch
         wh = env["stock.warehouse"].search([("company_id", "=", env.company.id)], limit=1)
         quant = env["stock.quant"].with_context(inventory_mode=True)
         q = quant.search([("product_id", "=", p.id), ("location_id", "=", wh.lot_stock_id.id)], limit=1)
-        if not q or q.quantity != qty:
-            q = q or quant.create({"product_id": p.id, "location_id": wh.lot_stock_id.id})
+        # opening stock once: a second run leaves counts, sales and receipts made since then alone
+        if not q:
+            q = quant.create({"product_id": p.id, "location_id": wh.lot_stock_id.id})
             q.inventory_quantity = qty
             q.action_apply_inventory()
         if minimum is not None:

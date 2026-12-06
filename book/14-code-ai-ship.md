@@ -251,14 +251,19 @@ def _audit_sys(user_id, method, tool, args, ok, error=None, ref=None):
         hidden = "".join('<input type="hidden" name="%s" value="%s">' % (escape(k), escape(v))
                          for k, v in kw.items() if k in ("client_id", "redirect_uri", "response_type", "state",
                                                           "code_challenge", "code_challenge_method", "scope", "resource"))
-        page = CONSENT % {"client": escape(client["name"]), "user": escape(user.name), "company": escape(user.company_id.name),
+        # the name is what the client says about itself; the redirect host is where the key really goes
+        page = CONSENT % {"client": escape(client["name"]), "host": escape(urlsplit(redirect_uri).netloc or redirect_uri),
+                          "user": escape(user.name), "company": escape(user.company_id.name),
                           "days": TOKEN_DAYS, "hidden": hidden, "csrf": escape(request.csrf_token())}
-        return request.make_response(page, headers=[("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store")])
+        return request.make_response(page, headers=[
+            ("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store"),
+            # no other site may show this page in a frame and trick a click on "allow"
+            ("X-Frame-Options", "DENY"), ("Content-Security-Policy", "frame-ancestors 'none'")])
 ```
 
 หน้านี้ต้องส่งพารามิเตอร์ของคำขอเดิมกลับมาตอนกดปุ่ม จึงฝังเป็น `input` แบบซ่อน โดยคัดเฉพาะชื่อพารามิเตอร์ที่รู้จักแปดตัว (ไม่ใช่ทุกอย่างที่ส่งมา) และห่อทุกค่าด้วย `escape` ของ `markupsafe` ข้อนี้คือกฎที่ต้องจำ ชื่อไคลเอนต์ที่ใครก็ลงทะเบียนได้ ถูกใส่ลงในหน้า HTML ถ้าไม่ escape ชื่อที่เป็น `script` จะรันในหน้า consent ของเรา และ `escape(user.name)` กับ `escape(user.company_id.name)` ก็ทำด้วยเหตุผลเดียวกัน
 
-ตัวหน้าเองคือสตริง `CONSENT` ที่ท้ายไฟล์ ข้อความในหน้าบอกคนชัดๆ สี่อย่าง แอปนี้จะทำงานในชื่อใคร ด้วยสิทธิ์เท่าบัญชีนั้นเท่านั้น หมดอายุกี่วัน (ตัวเลขมาจาก `TOKEN_DAYS` ไม่ได้พิมพ์ซ้ำ) และถอนสิทธิ์ได้ที่ไหนใน Odoo เราไม่คัดตัวหน้าเต็มมาไว้ที่นี่ เพราะส่วนใหญ่เป็น HTML ของหน้าเดียว โค้ดเต็มอยู่ในภาคผนวก
+ตัวหน้าเองคือสตริง `CONSENT` ที่ท้ายไฟล์ ข้อความในหน้าบอกคนชัดๆ ว่ากุญแจจะออกในชื่อใคร และใช้ได้กับ Odoo ทุกส่วนเท่าที่บัญชีนั้นทำได้ ไม่ใช่แค่เครื่องมือ MCP (กุญแจ API ของ Odoo ใช้กับ `/json/2` ได้ด้วย) ขั้นที่ต้องเป็นคนของบัญชี ARRA Oracle ยังถูกปฏิเสธเสมอ กุญแจจะถูกส่งไปที่ไหน (ชื่อเครื่องจาก `redirect_uri` ไม่ใช่ชื่อที่โปรแกรมตั้งให้ตัวเอง เพราะชื่อโปรแกรมใครจะตั้งอะไรก็ได้) หมดอายุกี่วัน (ตัวเลขมาจาก `TOKEN_DAYS` ไม่ได้พิมพ์ซ้ำ) ถอนสิทธิ์ได้ที่ไหนใน Odoo และทุกครั้งที่เรียกผ่าน MCP มีบันทึก หน้านี้ยังส่ง header `X-Frame-Options: DENY` กับ `Content-Security-Policy: frame-ancestors 'none'` ไปด้วย เว็บอื่นจึงฝังหน้าอนุญาตของเราไว้ในกรอบแล้วหลอกให้คนกดไม่ได้ เราไม่คัดตัวหน้าเต็มมาไว้ที่นี่ เพราะส่วนใหญ่เป็น HTML ของหน้าเดียว โค้ดเต็มอยู่ในภาคผนวก
 
 ### แลก code เป็นกุญแจ (token)
 
@@ -715,25 +720,41 @@ def post_init(env):
 ไฟล์: cat-lab-ltd/addons/pb_ai_native/hooks.py
 
 ```python
-    path = os.path.join(config["data_dir"], "arra-oracle.key")
-    if os.path.exists(path):
-        return
+def key_path(dbname):
+    from odoo.tools import config
+    return os.path.join(config["data_dir"], "arra-oracle.%s.key" % dbname)
+
+
+def ensure_arra_key(env):
+    """Write a fresh key to the key file when it is missing or older than RENEW_DAYS."""
+    arra = env["res.users"].sudo().with_context(active_test=False).search([("login", "=", LOGIN)], limit=1)
+    if not arra:
+        return False
+    path = key_path(env.cr.dbname)
+    _adopt_legacy_file(env, path)
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < RENEW_DAYS * 86400:
+        return False
     try:
         key = env["res.users.apikeys"].with_user(arra)._generate(
-            "rpc", "ARRA Oracle (MCP)", fields.Datetime.now() + timedelta(days=90))
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            "rpc", "ARRA Oracle (MCP)", fields.Datetime.now() + timedelta(days=KEY_DAYS))
+        tmp = path + ".new"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         os.write(fd, (key + "\n").encode())
         os.close(fd)
-        _logger.info("pb_ai_native: ARRA Oracle API key written to %s", path)
+        os.replace(tmp, path)  # readers see the old key or the new one, never half a file
+        _logger.info("pb_ai_native: new ARRA Oracle API key written to %s", path)
+        return True
     except Exception:
         _logger.exception("pb_ai_native: could not create the ARRA Oracle API key")
+        return False
 ```
 
-ครึ่งหลังสร้างกุญแจให้บัญชีนี้ และเก็บเป็นไฟล์ `arra-oracle.key` ในโฟลเดอร์ข้อมูลของ Odoo (`config["data_dir"]`) ในคอนเทนเนอร์ มีสามจุดที่เป็นกฎความปลอดภัยโดยตรง
+ครึ่งหลังสร้างกุญแจให้บัญชีนี้ และเก็บเป็นไฟล์ในโฟลเดอร์ข้อมูลของ Odoo (`config["data_dir"]`) ในคอนเทนเนอร์ ค่าคงที่บนหัวไฟล์คือ `KEY_DAYS = 90` อายุของกุญแจ และ `RENEW_DAYS = 80` อายุของไฟล์ที่ถือว่าต้องออกใหม่ มีสี่จุดที่เป็นกฎโดยตรง
 
-1. `if os.path.exists(path): return` ถ้ามีไฟล์อยู่แล้ว ไม่สร้างกุญแจใหม่ การติดตั้งซ้ำหรืออัปเกรดจึงไม่ทำให้กุญแจเปลี่ยนโดยไม่ตั้งใจ
-2. `os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)` เปิดไฟล์แบบสร้างใหม่ล้วนๆ `O_EXCL` ทำให้ล้มเหลวถ้ามีไฟล์อยู่ และ `0o600` กำหนดสิทธิ์ให้เจ้าของอ่านเขียนได้คนเดียว วิธีนี้ปลอดภัยกว่าเขียนไฟล์ก่อนแล้วค่อยสั่ง `chmod` เพราะไม่มีช่วงเวลาสั้นๆ ที่ไฟล์เปิดให้คนอื่นอ่านได้
-3. กุญแจมีอายุ 90 วัน (`timedelta(days=90)`) ไม่ใช่ไม่มีวันหมด ถ้าถึงเวลาต้องสร้างใหม่ ซึ่งเป็นเรื่องที่ควรบันทึกเป็นงานประจำของคนดูแล
+1. **ชื่อไฟล์มีชื่อฐานข้อมูลอยู่ด้วย** (`arra-oracle.catlab.key`) เพราะโฟลเดอร์ข้อมูลเป็นของทั้งเซิร์ฟเวอร์ ไม่ใช่ของฐานข้อมูลเดียว และแต่ละฐานข้อมูลมีบัญชี ARRA Oracle ของตัวเอง ฉบับแรกใช้ชื่อเดียว `arra-oracle.key` ตอนทดสอบติดตั้งบนฐานข้อมูลทิ้งได้ข้างๆ ฐานจริง เราเห็นว่าเซิร์ฟเวอร์ Odoo ตัวจริงเปิดการเชื่อมต่อเข้าฐานทดสอบด้วย เพราะตัวรันงานตามเวลาวนไปทุกฐานข้อมูลบนเครื่อง ถ้าไฟล์มีชื่อเดียว วันหนึ่งงานของฐานอื่นจะเขียนกุญแจของมันทับกุญแจของฐานจริง `_adopt_legacy_file` ย้ายไฟล์ชื่อเก่ามาเป็นชื่อใหม่ แต่ก็ต่อเมื่อกุญแจในไฟล์นั้นเข้าสู่ระบบของฐานนี้ได้จริงเท่านั้น
+2. **ไฟล์อายุไม่ถึง 80 วันไม่ออกใหม่** การติดตั้งซ้ำหรืออัปเกรดจึงไม่ทำให้กุญแจเปลี่ยนโดยไม่ตั้งใจ ส่วนไฟล์ที่เก่ากว่านั้น งานรายวันใน `data/cron.xml` เรียกฟังก์ชันนี้แล้วออกกุญแจใหม่ให้ กุญแจเก่ายังใช้ได้จนครบ 90 วันของมันเอง โปรแกรมที่ถือกุญแจเก่าจึงมีเวลาสิบวันมาอ่านไฟล์ใหม่ ฉบับแรกไม่มีงานนี้ กุญแจจะหมดอายุในวันที่ 90 แล้วไม่มีใครออกใหม่
+3. **เขียนไฟล์ชั่วคราวก่อน แล้วค่อย `os.replace`** `os.open(..., 0o600)` สร้างไฟล์ที่เจ้าของอ่านเขียนได้คนเดียวตั้งแต่วินาทีแรก ไม่มีช่วงที่คนอื่นอ่านได้แบบเขียนก่อนแล้วค่อย `chmod` ส่วน `os.replace` สลับไฟล์ในครั้งเดียว คนที่อ่านไฟล์อยู่จะได้กุญแจเก่าหรือกุญแจใหม่ ไม่มีวันได้ไฟล์ครึ่งๆ
+4. **กุญแจมีวันหมดอายุเสมอ** ไม่มีกุญแจที่ใช้ได้ตลอดไป
 
 `except Exception` ครอบทั้งก้อนและจดข้อผิดพลาดลงบันทึกของ Odoo แต่ไม่ให้การติดตั้งล้ม เหตุผลคือ module ควรติดตั้งเสร็จแม้สร้างไฟล์กุญแจไม่ได้ (เช่นโฟลเดอร์เขียนไม่ได้) คนดูแลเห็นข้อความใน log แล้วสร้างกุญแจเองได้ ตัวกุญแจจริงเราไม่ใส่ไว้ในหนังสือและไม่เก็บใน repo ตามกฎของเล่ม
 
@@ -912,6 +933,6 @@ access_pb_shipment_event_stock,pb.shipment.event write,pb.shipment.event,stock.g
 - **ทุกการเรียกมีแถวบันทึก ทั้งสำเร็จและถูกปฏิเสธ** และตารางนั้นอ่านได้อย่างเดียว
 - **ช่องที่คำนวณจากแถวลูก ให้ `store=True` พร้อม `@api.depends`** เพื่อให้ค้นและเรียงได้ โดยไม่ต้องมีใครจำว่าต้องอัปเดต
 - **ตรวจความต่างของรุ่นที่ข้อมูลของ Odoo เอง** (`_fields`) ไม่ใช่เดาจากเลขรุ่น
-- **ข้อจำกัดที่ต้องบอกตรงๆ** กุญแจ OAuth เป็นของคนที่กดอนุญาต จึงยังไม่มีรั้วที่แยก AI ออกจากคนในกรณีนั้น แบบที่ออกแบบไว้อยู่ในบทที่ 19 ยังไม่ได้ทำ และ module `pb_*` ทั้งสามยังไม่มีชุดทดสอบ (บทที่ 16)
+- **ข้อจำกัดที่ต้องบอกตรงๆ** กุญแจ OAuth เป็นของคนที่กดอนุญาต จึงยังไม่มีรั้วที่แยก AI ออกจากคนในกรณีนั้น แบบที่ออกแบบไว้อยู่ในบทที่ 19 ยังไม่ได้ทำ ส่วนรั้วมีชุดทดสอบ 12 เคสแล้ว (บทที่ 12)
 
 บทต่อไปเราย้ายจากฝั่งเซิร์ฟเวอร์ไปดูฝั่งหน้าจอ คือโค้ด JavaScript ของแอปที่เรียก module เหล่านี้ผ่าน Odoo

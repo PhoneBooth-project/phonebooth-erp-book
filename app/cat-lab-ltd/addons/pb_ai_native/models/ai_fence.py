@@ -1,9 +1,14 @@
 """What ARRA Oracle (the AI) may do is a decision, not a capability.
 
 An account in group_arra_oracle (ARRA Oracle, the AI) may create and edit drafts. The steps that cannot be undone
-quietly need a person: confirming a sale, approving a purchase, posting an entry, validating
-a stock move. The fence sits on the model methods, so the web client, the app, JSON-RPC and
-the MCP door all meet the same rule.
+quietly need a person: confirming a sale, approving a purchase, posting an entry, taking it
+back to draft or cancelling it, posting a payment, validating a stock move. The fence sits on
+the model methods, so the web client, the app, JSON-RPC, /json/2 and the MCP door all meet
+the same rule.
+
+Each fenced step is fenced on every public method that reaches it, not only on the button the
+app uses (review 2026-12-07): purchase.order.button_approve approves on its own when the
+company approves in one step, so it is fenced beside button_confirm.
 """
 from odoo import _, models
 from odoo.exceptions import UserError
@@ -31,12 +36,32 @@ class PurchaseOrder(models.Model):
         refuse_ai(self.env, _("Approving a purchase"))
         return super().button_confirm()
 
+    def button_approve(self, force=False):
+        refuse_ai(self.env, _("Approving a purchase"))
+        return super().button_approve(force=force)
+
 
 class AccountMove(models.Model):
     _inherit = "account.move"
 
     def action_post(self):
         refuse_ai(self.env, _("Posting an accounting entry"))
+        return super().action_post()
+
+    def button_draft(self):
+        refuse_ai(self.env, _("Taking a posted entry back to draft"))
+        return super().button_draft()
+
+    def button_cancel(self):
+        refuse_ai(self.env, _("Cancelling an accounting entry"))
+        return super().button_cancel()
+
+
+class AccountPayment(models.Model):
+    _inherit = "account.payment"
+
+    def action_post(self):
+        refuse_ai(self.env, _("Posting a payment"))
         return super().action_post()
 
 

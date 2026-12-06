@@ -45,7 +45,7 @@ a working app on the real Odoo, and the style guide moved to `ui-kit/guide.html`
   `demo@phonebooth.demo`, same rights as staff, never admin. Its login and password live only in the
   box's `kit.config.json` (`"demo": {"login", "password"}`); the login page shows them with a
   one-tap button. Set the password with `DEMO_PW=... ` when running the seed. Visitors' orders
-  stay in the demo Odoo; re-running the seed restores stock levels but does not delete orders.
+  stay in the demo Odoo; re-running the seed sets nothing back: opening stock is set only the first time, and orders stay.
 - **Checked on 2026-12-06:** logged in as staff, created a quotation, confirmed it from อนุมัติ,
   Odoo confirmed it; stock page reads real quantities; no sideways overflow at 390 px.
 
@@ -60,9 +60,18 @@ The addon `addons/pb_ai_native` puts an MCP server inside Odoo itself.
   each runs in a savepoint that is always rolled back. `draft_quotation` is the one write: it makes
   a draft quotation and posts "Drafted through MCP by ..." on its chatter.
 - **The fence (on the model, not in the app):** users in the group "ARRA Oracle (drafts only)"
-  are refused `sale.order.action_confirm`, `purchase.order.button_confirm`,
-  `account.move.action_post` and `stock.picking.button_validate`, whatever door they come
-  through (MCP, `/json/2`, the web client). A person confirms.
+  are refused every step that needs a person, whatever door they come through (MCP, `/json/2`,
+  the web client). A person confirms. Fenced methods (review 2026-12-07 closed the gaps after the
+  first four):
+  - sale: `sale.order.action_confirm`
+  - purchase: `purchase.order.button_confirm`, `purchase.order.button_approve`
+  - invoices and entries: `account.move.action_post`, `button_draft`, `button_cancel`
+  - payments: `account.payment.action_post`, `account.payment.register.action_create_payments` (pb_ledger)
+  - credit notes: `account.move.reversal.refund_moves`, `modify_moves` (pb_ledger)
+  - stock: `stock.picking.button_validate`
+
+  Tests: `addons/pb_ai_native/tests/test_fence.py` and `addons/pb_ledger/tests/test_fence_ledger.py`
+  call each one as an AI test user and expect the refusal (`--test-tags /pb_ai_native,/pb_ledger`).
 - **Audit log:** every MCP call, every token issued and every refusal leaves a `pb.mcp.call` row
   (user, method, tool, arguments, ok or error, ms, record made). Internal users can read it; nobody
   can edit it through the API. The app shows it on the บันทึก page.
@@ -77,11 +86,14 @@ The addon `addons/pb_ai_native` puts an MCP server inside Odoo itself.
   - The token is an ordinary Odoo API key of that person, valid 30 days, named
     "MCP OAuth: <client>", so they can see and revoke it under Preferences > Account Security.
 - **ARRA Oracle's own key:** the install creates or renames the ARRA Oracle user, puts it in the
-  group, and writes a 90-day key to `<data_dir>/arra-oracle.key` (mode 0600) inside the Odoo
-  container. Never print it.
+  group, and writes a 90-day key to `<data_dir>/arra-oracle.<database>.key` (mode 0600) inside the
+  Odoo container. Never print it. One file per database: data_dir is shared by all databases of the
+  server (before 20.0.1.2.0 it was one `arra-oracle.key`; the upgrade moves it to the database's name
+  only when its key signs in there). A daily job (`data/cron.xml`) writes a new key when the file is
+  80 days old; the old key keeps working until its own 90 days run out.
 - **Connect Claude Code:** `claude mcp add --transport http phonebooth http://<box>:<ui-port>/mcp`,
   then `/mcp` and sign in. The issuer is plain http on the tailnet; some clients insist on https
-  and will need an https front first.
+  and will need the tailnet-kong name (or another https front) first.
 - **Install / upgrade:** copy `addons/pb_ai_native` into the stack's `addons/`, then with Odoo
   stopped: `docker compose run --rm --no-deps odoo odoo -d <db> -i pb_ai_native --stop-after-init`
   (`-u` to upgrade), and start Odoo again.
@@ -90,6 +102,10 @@ The addon `addons/pb_ai_native` puts an MCP server inside Odoo itself.
   needs a person."). The full OAuth flow in a browser: register, sign in as the try-it account,
   consent, token (Bearer, 30 days), the same code a second time refused, a wrong PKCE verifier
   refused, then `pending_approvals` with the token. Each step shows on the บันทึก page.
+- **Module cycle check** (`scripts/module-cycle.sh`, run on the box from the stack folder): on a
+  throwaway database it installs the three modules with their tests, seeds twice, upgrades, backs up,
+  uninstalls, installs again and restores the backup, printing row counts after every step, and
+  counts the live database before and after.
 
 ## Shipping trail, purchases and proof photos (2026-12-06)
 
@@ -183,7 +199,7 @@ COMPOSE_PROJECT_NAME=catlab-ltd ODOO_DB=catlab ODOO_PORT=<port> UI_PORT=<port> \
 # before accounting: TH then picks the Thai chart of accounts and THB
 BRAND_PRIMARY=#583228 BRAND_SECONDARY=#1070C0 scripts/brand.sh "Cat Lab Ltd" brand/logo.png TH
 scripts/install.sh sale_management,purchase,stock,account
-docker compose up -d kong
+cp tailnet-kong.override.yml docker-compose.override.yml && docker compose up -d kong
 ```
 
 Notes on those steps:
@@ -204,6 +220,22 @@ What was checked on 2026-12-06:
 
 Hosts, addresses and the box-specific deploy scripts are left out of this repo on purpose.
 
+## The tailnet name
+
+The stack's Kong (`kong/kong.yml`) has four routes:
+
+- Odoo
+- `/web/database`, closed
+- the kit under `/kit/`
+- `/health`
+
+`docker-compose.override.yml` puts that Kong on laris-co/tailnet-kong's `edge` network. A pull
+request to laris-co/tailnet-kong adds the company's route and its tailscale sidecar. After it
+merges:
+
+1. The gateway's owner runs `git pull && ./deploy.sh` and then `./login.sh catlab`, and approves
+   the new node once.
+2. Odoo's `web.base.url` is set to the new name.
 
 ## Not done yet
 

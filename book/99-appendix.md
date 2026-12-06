@@ -1,8 +1,8 @@
 # ภาคผนวก: โค้ดเต็ม
 
-โค้ดทุกไฟล์ในภาคนี้ดึงตรงจาก git ของ erp-oracle ที่ commit `fcec8e3` ไม่ได้พิมพ์ใหม่ เลข port ถูกแทนด้วย `<port>` ตามกฎของเล่ม
+โค้ดทุกไฟล์ในภาคนี้ดึงตรงจาก git ของ erp-oracle ที่ commit `026783c` ไม่ได้พิมพ์ใหม่ เลข port ถูกแทนด้วย `<port>` ตามกฎของเล่ม
 
-รวม 3,665 บรรทัด
+รวม 3,942 บรรทัด
 
 ## pb_ai_native: ประตูให้ AI (MCP, OAuth, รั้ว, บันทึก)
 
@@ -11,21 +11,22 @@
 ```python
 from . import models
 from . import controllers
-from .hooks import post_init
+from .hooks import post_init, uninstall
 ```
 
-### `cat-lab-ltd/addons/pb_ai_native/__manifest__.py` (11 บรรทัด)
+### `cat-lab-ltd/addons/pb_ai_native/__manifest__.py` (12 บรรทัด)
 
 ```python
 {
     "name": "Phone Booth: AI native (MCP, AI fence, audit)",
     "summary": "An MCP door inside Odoo, a drafts-only rule for AI accounts, and an audit row for every AI call",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.2.0",
     "license": "LGPL-3",
     "author": "erp oracle (AI), Laris Labs Limited",
     "depends": ["sale_management", "sale_stock", "purchase", "account", "rpc"],
-    "data": ["security/groups.xml", "security/ir.access.csv"],
+    "data": ["security/groups.xml", "security/ir.access.csv", "data/cron.xml"],
     "post_init_hook": "post_init",
+    "uninstall_hook": "uninstall",
     "installable": True,
 }
 ```
@@ -36,7 +37,7 @@ from .hooks import post_init
 from . import mcp
 ```
 
-### `cat-lab-ltd/addons/pb_ai_native/controllers/mcp.py` (203 บรรทัด)
+### `cat-lab-ltd/addons/pb_ai_native/controllers/mcp.py` (211 บรรทัด)
 
 ```python
 """The MCP door and its OAuth 2.1 sign-in.
@@ -49,9 +50,10 @@ gets exactly that user's rights. There are two ways to hold one:
    itself (/oauth/register), sends the person to /oauth/authorize (Odoo login, then a consent
    page), and trades the code for a token at /oauth/token with PKCE (S256 only). The token is a
    fresh API key of the person who said yes, valid for 30 days, named after the client, so the
-   person can see and revoke it in Odoo under Preferences > Account Security.
+   person can see and revoke it in Odoo under Preferences > Account Security. The key works on
+   all of Odoo's API (/json/2 too), not only /mcp, and the consent page says so.
 2. A key made by hand (scripts, and the ARRA Oracle account, whose key the install writes to
-   <data_dir>/arra-oracle.key).
+   <data_dir>/arra-oracle.<database>.key).
 
 Every token issued, every refusal and every MCP call leaves a pb.mcp.call row.
 """
@@ -60,7 +62,7 @@ import hashlib
 import json
 import secrets
 from datetime import timedelta
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from markupsafe import escape
 
@@ -169,9 +171,14 @@ class PhoneBoothMcp(http.Controller):
         hidden = "".join('<input type="hidden" name="%s" value="%s">' % (escape(k), escape(v))
                          for k, v in kw.items() if k in ("client_id", "redirect_uri", "response_type", "state",
                                                           "code_challenge", "code_challenge_method", "scope", "resource"))
-        page = CONSENT % {"client": escape(client["name"]), "user": escape(user.name), "company": escape(user.company_id.name),
+        # the name is what the client says about itself; the redirect host is where the key really goes
+        page = CONSENT % {"client": escape(client["name"]), "host": escape(urlsplit(redirect_uri).netloc or redirect_uri),
+                          "user": escape(user.name), "company": escape(user.company_id.name),
                           "days": TOKEN_DAYS, "hidden": hidden, "csrf": escape(request.csrf_token())}
-        return request.make_response(page, headers=[("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store")])
+        return request.make_response(page, headers=[
+            ("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store"),
+            # no other site may show this page in a frame and trick a click on "allow"
+            ("X-Frame-Options", "DENY"), ("Content-Security-Policy", "frame-ancestors 'none'")])
 
     # ---------- token: code + PKCE in, a 30-day API key out ----------
     @http.route("/oauth/token", type="http", auth="none", methods=["POST"], csrf=False)
@@ -234,60 +241,140 @@ CONSENT = """<!doctype html><html lang="th"><head><meta charset="utf-8">
 <form method="post" class="cl-card grid w-full max-w-[440px] gap-4">
   <img src="/icons/apple-touch-icon.png" width="56" height="56" class="rounded-2xl" alt="">
   <h1 class="text-2xl font-bold">อนุญาตให้ <span class="text-primary">%(client)s</span> เข้าถึง Odoo?</h1>
-  <p class="text-ink-2">แอปนี้จะทำงานในชื่อ <strong>%(user)s</strong> ที่ %(company)s ด้วยสิทธิ์เท่าบัญชีนี้เท่านั้น
-  อ่านข้อมูลได้ และร่างใบเสนอราคาได้ ถ้าเป็นบัญชี ARRA Oracle จะยืนยันขายหรืออนุมัติซื้อเองไม่ได้</p>
-  <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2"><li>สิทธิ์นี้หมดอายุใน %(days)s วัน</li>
-  <li>ถอนสิทธิ์ได้ใน Odoo: ค่ากำหนดของฉัน &gt; ความปลอดภัยของบัญชี</li><li>ทุกครั้งที่ AI เรียกใช้ จะมีบันทึกให้ตรวจย้อนหลัง</li></ul>
+  <p class="text-ink-2">แอปนี้จะได้กุญแจ API ในชื่อ <strong>%(user)s</strong> ที่ %(company)s
+  กุญแจนี้ใช้กับ Odoo ได้ทุกส่วนเท่าที่บัญชีนี้ทำได้ ไม่ใช่แค่เครื่องมือ MCP
+  ถ้าเป็นบัญชี ARRA Oracle ขั้นที่ต้องให้คนทำ (ยืนยันขาย อนุมัติซื้อ ลงบัญชี ยกเลิกหรือดึงใบกลับเป็นร่าง รับเงิน ตัดสต๊อก) จะถูกปฏิเสธเสมอ</p>
+  <ul class="grid list-disc gap-1 pl-5 text-sm text-ink-2"><li>กุญแจจะถูกส่งไปที่ <strong class="cl-mono">%(host)s</strong></li>
+  <li>สิทธิ์นี้หมดอายุใน %(days)s วัน</li>
+  <li>ถอนสิทธิ์ได้ใน Odoo: ค่ากำหนดของฉัน &gt; ความปลอดภัยของบัญชี</li><li>ทุกครั้งที่เรียกผ่าน MCP จะมีบันทึกให้ตรวจย้อนหลัง</li></ul>
   %(hidden)s<input type="hidden" name="csrf_token" value="%(csrf)s">
   <div class="flex gap-2"><button class="cl-btn cl-btn--primary" name="decision" value="allow">อนุญาต</button>
   <button class="cl-btn cl-btn--secondary" name="decision" value="deny">ไม่อนุญาต</button></div>
 </form></body></html>"""
 ```
 
-### `cat-lab-ltd/addons/pb_ai_native/hooks.py` (41 บรรทัด)
+### `cat-lab-ltd/addons/pb_ai_native/data/cron.xml` (13 บรรทัด)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Renews ARRA Oracle's API key file before the key expires (hooks.ensure_arra_key). -->
+    <record id="cron_renew_arra_key" model="ir.cron">
+        <field name="name">Phone Booth: renew ARRA Oracle API key</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">model._pb_renew_arra_key()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
+```
+
+### `cat-lab-ltd/addons/pb_ai_native/hooks.py` (101 บรรทัด)
 
 ```python
 """Install: make ARRA Oracle the AI account of this ERP and give it an API key.
 
 ARRA Oracle signs in with an API key only (nobody knows a password). The key lasts 90 days
-and is written to <data_dir>/arra-oracle.key inside the Odoo container, mode 600.
+and is written to <data_dir>/arra-oracle.<database>.key inside the Odoo container, mode 600.
+One file per database: data_dir is shared by every database of the server, and each database has
+its own ARRA Oracle user (module cycle check 2026-12-07: with one shared file, a second database's
+daily job would have put its own key over the first one's).
+A daily job (data/cron.xml) makes a new key when the file is older than RENEW_DAYS, so the
+file always holds a key that works; the old key keeps working until it expires by itself,
+so a client that still holds it has ten days to read the new one (review 2026-12-07: before
+this, the key ran out after 90 days and nothing made a new one).
 An older seed made the account as ai.agent@phonebooth.demo; it is renamed, not duplicated.
 """
 import logging
 import os
+import time
 from datetime import timedelta
 
 from odoo import fields
-from odoo.tools import config
 
 _logger = logging.getLogger(__name__)
 LOGIN = "arra.oracle@phonebooth.demo"
+KEY_DAYS = 90
+RENEW_DAYS = 80
+
+
+def key_path(dbname):
+    from odoo.tools import config
+    return os.path.join(config["data_dir"], "arra-oracle.%s.key" % dbname)
+
+
+def _adopt_legacy_file(env, path):
+    """Before 20.0.1.2.0 the file was <data_dir>/arra-oracle.key for every database.
+    Move it to this database's name only when the key in it signs in here."""
+    from odoo.tools import config
+    old = os.path.join(config["data_dir"], "arra-oracle.key")
+    if os.path.exists(path) or not os.path.exists(old):
+        return
+    try:
+        key = open(old).read().strip()
+        if env["res.users.apikeys"]._check_credentials(scope="rpc", key=key):
+            os.replace(old, path)  # keeps its mtime, so the 80-day clock goes on as before
+            _logger.info("pb_ai_native: ARRA Oracle key file moved to %s", path)
+    except Exception:
+        _logger.exception("pb_ai_native: could not check the old ARRA Oracle key file")
+
+
+def ensure_arra_key(env):
+    """Write a fresh key to the key file when it is missing or older than RENEW_DAYS."""
+    arra = env["res.users"].sudo().with_context(active_test=False).search([("login", "=", LOGIN)], limit=1)
+    if not arra:
+        return False
+    path = key_path(env.cr.dbname)
+    _adopt_legacy_file(env, path)
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < RENEW_DAYS * 86400:
+        return False
+    try:
+        key = env["res.users.apikeys"].with_user(arra)._generate(
+            "rpc", "ARRA Oracle (MCP)", fields.Datetime.now() + timedelta(days=KEY_DAYS))
+        tmp = path + ".new"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.write(fd, (key + "\n").encode())
+        os.close(fd)
+        os.replace(tmp, path)  # readers see the old key or the new one, never half a file
+        _logger.info("pb_ai_native: new ARRA Oracle API key written to %s", path)
+        return True
+    except Exception:
+        _logger.exception("pb_ai_native: could not create the ARRA Oracle API key")
+        return False
 
 
 def post_init(env):
     Users = env["res.users"].with_context(no_reset_password=True)
     gfield = "group_ids" if "group_ids" in Users._fields else "groups_id"
-    arra = Users.search([("login", "in", [LOGIN, "ai.agent@phonebooth.demo"])], limit=1)
-    vals = {"name": "ARRA Oracle", "login": LOGIN,
+    arra = Users.with_context(active_test=False).search([("login", "in", [LOGIN, "ai.agent@phonebooth.demo"])], limit=1)
+    vals = {"name": "ARRA Oracle", "login": LOGIN, "active": True,  # archived by an earlier uninstall
             gfield: [(4, env.ref("base.group_user").id), (4, env.ref("sales_team.group_sale_salesman").id),
                      (4, env.ref("stock.group_stock_user").id), (4, env.ref("purchase.group_purchase_user").id),
                      (4, env.ref("pb_ai_native.group_arra_oracle").id)]}
     if arra:
         arra.write(vals)
     else:
-        arra = Users.create(vals)
-    path = os.path.join(config["data_dir"], "arra-oracle.key")
-    if os.path.exists(path):
+        Users.create(vals)
+    ensure_arra_key(env)
+
+
+def uninstall(env):
+    """Taking pb_ai_native out also takes the fence and its group away. ARRA Oracle would keep
+    plain sales, stock and purchase rights and a working key, with nothing stopping it from
+    confirming (module cycle check 2026-12-07). So: revoke its API keys, archive the account and
+    remove this database's key file. Installing again brings the account back with a new key.
+    The account and its history stay (archived, not deleted)."""
+    arra = env["res.users"].with_context(active_test=False).search([("login", "=", LOGIN)])
+    if not arra:
         return
-    try:
-        key = env["res.users.apikeys"].with_user(arra)._generate(
-            "rpc", "ARRA Oracle (MCP)", fields.Datetime.now() + timedelta(days=90))
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        os.write(fd, (key + "\n").encode())
-        os.close(fd)
-        _logger.info("pb_ai_native: ARRA Oracle API key written to %s", path)
-    except Exception:
-        _logger.exception("pb_ai_native: could not create the ARRA Oracle API key")
+    env["res.users.apikeys"].sudo().search([("user_id", "in", arra.ids)])._remove()
+    arra.write({"active": False})
+    path = key_path(env.cr.dbname)
+    if os.path.exists(path):
+        os.remove(path)
+    _logger.info("pb_ai_native: uninstalled; ARRA Oracle archived, its API keys revoked, %s removed", path)
 ```
 
 ### `cat-lab-ltd/addons/pb_ai_native/mcp_core.py` (183 บรรทัด)
@@ -478,23 +565,42 @@ def handle(env, msg):
                "isError": False})
 ```
 
-### `cat-lab-ltd/addons/pb_ai_native/models/__init__.py` (3 บรรทัด)
+### `cat-lab-ltd/addons/pb_ai_native/migrations/20.0.1.2.0/post-migrate.py` (8 บรรทัด)
+
+```python
+"""20.0.1.2.0: the ARRA Oracle key file is now one per database (see hooks.key_path)."""
+from odoo import SUPERUSER_ID, api
+
+from odoo.addons.pb_ai_native import hooks
+
+
+def migrate(cr, version):
+    hooks.ensure_arra_key(api.Environment(cr, SUPERUSER_ID, {}))
+```
+
+### `cat-lab-ltd/addons/pb_ai_native/models/__init__.py` (4 บรรทัด)
 
 ```python
 from . import ai_fence
 from . import mcp_call
 from . import oauth
+from . import arra_key
 ```
 
-### `cat-lab-ltd/addons/pb_ai_native/models/ai_fence.py` (48 บรรทัด)
+### `cat-lab-ltd/addons/pb_ai_native/models/ai_fence.py` (73 บรรทัด)
 
 ```python
 """What ARRA Oracle (the AI) may do is a decision, not a capability.
 
 An account in group_arra_oracle (ARRA Oracle, the AI) may create and edit drafts. The steps that cannot be undone
-quietly need a person: confirming a sale, approving a purchase, posting an entry, validating
-a stock move. The fence sits on the model methods, so the web client, the app, JSON-RPC and
-the MCP door all meet the same rule.
+quietly need a person: confirming a sale, approving a purchase, posting an entry, taking it
+back to draft or cancelling it, posting a payment, validating a stock move. The fence sits on
+the model methods, so the web client, the app, JSON-RPC, /json/2 and the MCP door all meet
+the same rule.
+
+Each fenced step is fenced on every public method that reaches it, not only on the button the
+app uses (review 2026-12-07): purchase.order.button_approve approves on its own when the
+company approves in one step, so it is fenced beside button_confirm.
 """
 from odoo import _, models
 from odoo.exceptions import UserError
@@ -522,12 +628,32 @@ class PurchaseOrder(models.Model):
         refuse_ai(self.env, _("Approving a purchase"))
         return super().button_confirm()
 
+    def button_approve(self, force=False):
+        refuse_ai(self.env, _("Approving a purchase"))
+        return super().button_approve(force=force)
+
 
 class AccountMove(models.Model):
     _inherit = "account.move"
 
     def action_post(self):
         refuse_ai(self.env, _("Posting an accounting entry"))
+        return super().action_post()
+
+    def button_draft(self):
+        refuse_ai(self.env, _("Taking a posted entry back to draft"))
+        return super().button_draft()
+
+    def button_cancel(self):
+        refuse_ai(self.env, _("Cancelling an accounting entry"))
+        return super().button_cancel()
+
+
+class AccountPayment(models.Model):
+    _inherit = "account.payment"
+
+    def action_post(self):
+        refuse_ai(self.env, _("Posting a payment"))
         return super().action_post()
 
 
@@ -537,6 +663,23 @@ class StockPicking(models.Model):
     def button_validate(self):
         refuse_ai(self.env, _("Validating a stock move"))
         return super().button_validate()
+```
+
+### `cat-lab-ltd/addons/pb_ai_native/models/arra_key.py` (12 บรรทัด)
+
+```python
+"""The daily job that keeps ARRA Oracle's key file fresh (see hooks.ensure_arra_key)."""
+from odoo import api, models
+
+from .. import hooks
+
+
+class ResUsers(models.Model):
+    _inherit = "res.users"
+
+    @api.model
+    def _pb_renew_arra_key(self):
+        return hooks.ensure_arra_key(self.env)
 ```
 
 ### `cat-lab-ltd/addons/pb_ai_native/models/mcp_call.py` (21 บรรทัด)
@@ -616,6 +759,103 @@ id,name,model_id,group_id/id,operation,domain
 access_pb_mcp_call_user,pb.mcp.call read,pb.mcp.call,base.group_user,r,
 ```
 
+### `cat-lab-ltd/addons/pb_ai_native/tests/__init__.py` (1 บรรทัด)
+
+```python
+from . import test_fence
+```
+
+### `cat-lab-ltd/addons/pb_ai_native/tests/test_fence.py` (86 บรรทัด)
+
+```python
+"""The AI fence, tried as an ARRA Oracle account on every public method that reaches a fenced step.
+
+Each fenced step must be refused for the AI and still work for a person. The records only need
+to exist: the fence is the first line of each method, so it refuses before Odoo looks at them.
+Run: odoo -d <db> -u pb_ai_native --test-tags /pb_ai_native --stop-after-init --no-http
+"""
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestAiFence(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        Users = cls.env["res.users"].with_context(no_reset_password=True)
+        gfield = "group_ids" if "group_ids" in Users._fields else "groups_id"
+        groups = ["base.group_user", "sales_team.group_sale_salesman", "stock.group_stock_user",
+                  "purchase.group_purchase_user", "pb_ai_native.group_arra_oracle"]
+        cls.ai = Users.create({"name": "Fence test AI", "login": "fence-test-ai@example.invalid",
+                               gfield: [(6, 0, [cls.env.ref(g).id for g in groups])]})
+        cls.partner = cls.env["res.partner"].create({"name": "Fence test customer"})
+        cls.product = cls.env["product.product"].create({"name": "Fence test item", "list_price": 100.0,
+                                                         "standard_price": 50.0, "type": "consu"})
+
+    def _so(self):
+        return self.env["sale.order"].create({"partner_id": self.partner.id, "order_line": [
+            (0, 0, {"product_id": self.product.id, "product_uom_qty": 1})]})
+
+    def _po(self):
+        return self.env["purchase.order"].create({"partner_id": self.partner.id, "order_line": [
+            (0, 0, {"product_id": self.product.id, "product_qty": 1, "price_unit": 50.0})]})
+
+    def _invoice(self, post=False):
+        move = self.env["account.move"].create({"move_type": "out_invoice", "partner_id": self.partner.id,
+                                                "invoice_line_ids": [(0, 0, {"name": "fence test", "quantity": 1,
+                                                                             "price_unit": 100.0, "tax_ids": [(6, 0, [])]})]})
+        if post:
+            move.action_post()
+        return move
+
+    def assertRefused(self, records, method, *args):
+        with self.assertRaisesRegex(UserError, "ARRA Oracle can only prepare drafts"):
+            getattr(records.with_user(self.ai), method)(*args)
+
+    def test_sale_confirm(self):
+        so = self._so()
+        self.assertRefused(so, "action_confirm")
+        so.action_confirm()  # a person
+        self.assertEqual(so.state, "sale")
+
+    def test_purchase_confirm_and_approve(self):
+        po = self._po()
+        self.assertRefused(po, "button_confirm")
+        self.assertRefused(po, "button_approve")  # approves on its own in one-step approval
+        self.assertEqual(po.state, "draft")
+        po.button_confirm()
+        self.assertIn(po.state, ("purchase", "to approve"))
+
+    def test_invoice_post_draft_cancel(self):
+        draft = self._invoice()
+        self.assertRefused(draft, "action_post")
+        posted = self._invoice(post=True)
+        self.assertRefused(posted, "button_draft")
+        self.assertRefused(posted, "button_cancel")
+        self.assertEqual(posted.state, "posted")
+        posted.button_draft()  # a person
+        self.assertEqual(posted.state, "draft")
+
+    def test_payment_post(self):
+        journal = self.env["account.journal"].search([("type", "=", "bank"), ("company_id", "=", self.env.company.id)], limit=1)
+        pay = self.env["account.payment"].create({"payment_type": "inbound", "partner_type": "customer",
+                                                  "partner_id": self.partner.id, "amount": 100.0, "journal_id": journal.id})
+        self.assertRefused(pay, "action_post")
+        self.assertEqual(pay.state, "draft")
+
+    def test_picking_validate(self):
+        so = self._so()
+        so.action_confirm()
+        pick = so.picking_ids[:1]
+        self.assertTrue(pick, "a confirmed order of a goods item makes a delivery")
+        self.assertRefused(pick, "button_validate")
+
+    def test_person_is_not_fenced(self):
+        self.assertFalse(self.env.user.has_group("pb_ai_native.group_arra_oracle"))
+```
+
 ## pb_ledger: ภาษีไทย ใบแจ้งหนี้ รั้วรับเงิน
 
 ### `cat-lab-ltd/addons/pb_ledger/__init__.py` (2 บรรทัด)
@@ -642,10 +882,20 @@ from .hooks import post_init
 }
 ```
 
-### `cat-lab-ltd/addons/pb_ledger/hooks.py` (38 บรรทัด)
+### `cat-lab-ltd/addons/pb_ledger/hooks.py` (51 บรรทัด)
 
 ```python
-"""Set up the demo company the way Ledger Loom's company workspace works. Made-up values only."""
+"""Set up the demo company the way Ledger Loom's company workspace works. Made-up values only.
+
+Thai tax invoices (l10n_th) only happen for a company in Thailand on the Thai chart of accounts.
+Odoo picks the chart when accounting is first installed, from the company's country, so create
+the database as Thai (`odoo db init <db> --country TH`, or the database manager's country field).
+The hook does not switch charts itself; it says so in the log (module cycle check 2026-12-07:
+on a database made without a country the seed's invoices got no tax invoice).
+"""
+import logging
+
+_logger = logging.getLogger(__name__)
 
 TERM_NAME = "วันที่ 15 ของเดือนถัดไป"
 
@@ -658,6 +908,9 @@ def _thai_tin(first12):
 
 def post_init(env):
     company = env.ref("base.main_company")
+    if company.country_id.code != "TH":  # the chart is chosen later, from this country
+        _logger.warning("pb_ledger: company %s is not in Thailand (country %s): Thai tax invoices "
+                        "stay off. Create the database with --country TH.", company.name, company.country_id.code)
     # Ledger Loom: due date = the 15th of the month after the invoice date
     Term = env["account.payment.term"]
     term = Term.search([("name", "=", TERM_NAME)], limit=1)
@@ -691,7 +944,7 @@ def post_init(env):
 from . import ledger
 ```
 
-### `cat-lab-ltd/addons/pb_ledger/models/ledger.py` (66 บรรทัด)
+### `cat-lab-ltd/addons/pb_ledger/models/ledger.py` (71 บรรทัด)
 
 ```python
 """Only the gaps between Ledger Loom and Odoo 20. Everything else is Odoo's own:
@@ -760,6 +1013,63 @@ class AccountMoveReversal(models.TransientModel):
     def refund_moves(self):
         refuse_ai(self.env, "Issuing a credit note")
         return super().refund_moves()
+
+    def modify_moves(self):
+        # reverse_moves(is_modify=True) posts the reversal itself, without action_post
+        refuse_ai(self.env, "Issuing a credit note")
+        return super().modify_moves()
+```
+
+### `cat-lab-ltd/addons/pb_ledger/tests/__init__.py` (1 บรรทัด)
+
+```python
+from . import test_fence_ledger
+```
+
+### `cat-lab-ltd/addons/pb_ledger/tests/test_fence_ledger.py` (41 บรรทัด)
+
+```python
+"""The ledger's fences, tried as an ARRA Oracle account: taking a payment and issuing a credit note,
+through both doors of the reversal wizard (refund_moves and modify_moves)."""
+from odoo import fields
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestLedgerFence(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        Users = cls.env["res.users"].with_context(no_reset_password=True)
+        gfield = "group_ids" if "group_ids" in Users._fields else "groups_id"
+        groups = ["base.group_user", "sales_team.group_sale_salesman", "stock.group_stock_user",
+                  "purchase.group_purchase_user", "pb_ai_native.group_arra_oracle"]
+        cls.ai = Users.create({"name": "Ledger fence AI", "login": "ledger-fence-ai@example.invalid",
+                               gfield: [(6, 0, [cls.env.ref(g).id for g in groups])]})
+        partner = cls.env["res.partner"].create({"name": "Ledger fence customer"})
+        cls.invoice = cls.env["account.move"].create({
+            "move_type": "out_invoice", "partner_id": partner.id,
+            "invoice_line_ids": [(0, 0, {"name": "fence test", "quantity": 1, "price_unit": 100.0, "tax_ids": [(6, 0, [])]})]})
+        cls.invoice.action_post()
+
+    def _refused(self, wizard, method):
+        with self.assertRaisesRegex(UserError, "ARRA Oracle can only prepare drafts"):
+            getattr(wizard.with_user(self.ai), method)()
+
+    def test_register_payment(self):
+        ctx = {"active_model": "account.move", "active_ids": self.invoice.ids}
+        wiz = self.env["account.payment.register"].with_context(**ctx).create({})
+        self._refused(wiz, "action_create_payments")
+
+    def test_credit_note_both_doors(self):
+        ctx = {"active_model": "account.move", "active_ids": self.invoice.ids}
+        Rev = self.env["account.move.reversal"].with_context(**ctx)
+        vals = {"reason": "fence test", "date": fields.Date.today(), "journal_id": self.invoice.journal_id.id}
+        self._refused(Rev.create(vals), "refund_moves")
+        self._refused(Rev.create(vals), "modify_moves")
+        self.assertEqual(self.invoice.payment_state, "not_paid")
 ```
 
 ## pb_shipping: ขนส่งและเส้นทางพัสดุ
@@ -895,12 +1205,13 @@ access_pb_shipment_event_stock,pb.shipment.event write,pb.shipment.event,stock.g
 
 ## ข้อมูลสมมติของร้าน
 
-### `cat-lab-ltd/seed/seed_cider_bar.py` (217 บรรทัด)
+### `cat-lab-ltd/seed/seed_cider_bar.py` (219 บรรทัด)
 
 ```python
 # Made-up demo data for the Phone Booth Cider Bar app, run inside `odoo shell` (env is given).
 #   docker compose exec -T odoo odoo shell -d <db> --no-http < seed/seed_cider_bar.py
-# Safe to run again: everything is found by its code or name before it is created.
+# Safe to run again: everything is found by its code or name before it is created, and opening
+# stock is set only the first time, so a second run does not undo real counts, sales or receipts.
 # No real customer, price or quantity of the real bar is in here; every number is invented.
 from odoo import fields
 
@@ -917,8 +1228,9 @@ def product(code, name, price, cost, storable=True, qty=0.0, minimum=None, purch
         wh = env["stock.warehouse"].search([("company_id", "=", env.company.id)], limit=1)
         quant = env["stock.quant"].with_context(inventory_mode=True)
         q = quant.search([("product_id", "=", p.id), ("location_id", "=", wh.lot_stock_id.id)], limit=1)
-        if not q or q.quantity != qty:
-            q = q or quant.create({"product_id": p.id, "location_id": wh.lot_stock_id.id})
+        # opening stock once: a second run leaves counts, sales and receipts made since then alone
+        if not q:
+            q = quant.create({"product_id": p.id, "location_id": wh.lot_stock_id.id})
             q.inventory_quantity = qty
             q.action_apply_inventory()
         if minimum is not None:

@@ -235,3 +235,7 @@ button:disabled, select:disabled, input:disabled { cursor: not-allowed; }
   }
   html.docs-doc-id-read-all .table-of-contents__link { display: block; padding: 0.3rem 0.6rem; }
 }
+
+/* pictures in a chapter open the pop-up viewer (components/DocImages) */
+.markdown img.zoomable { cursor: zoom-in; }
+.markdown img.zoomable:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 4px; }

@@ -1,3 +1,3 @@
 from . import models
 from . import controllers
-from .hooks import post_init
+from .hooks import post_init, uninstall
