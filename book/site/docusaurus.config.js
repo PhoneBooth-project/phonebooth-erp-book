@@ -59,6 +59,8 @@ const config = {
       const result = await params.defaultParseFrontMatter(params);
       if (path.basename(params.filePath) === BOOK.prefaceFile) {
         result.frontMatter.slug = '/';
+        // the share title of the home page (og:title): not the preface's heading
+        result.frontMatter.title = 'อ่านฟรีทั้งเล่ม';
       }
       return result;
     },
@@ -133,6 +135,8 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      // share image (og:image / twitter:image), 1200x630, rendered from cover/og.html
+      image: 'img/og.png',
       // Light by default (Nat 2026-12-06: "go only light mode"); a switch for dark since
       // Nat 2026-12-07: "book can darkmode / light mode?". The PDF stays light.
       colorMode: {
