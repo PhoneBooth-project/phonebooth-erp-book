@@ -3,11 +3,12 @@ const sidebars = {book: [
  {
   "type": "doc",
   "id": "preface",
-  "label": "คำนำ: หนังสือเล่มนี้คืออะไร"
+  "label": "คำนำ"
  },
  {
   "type": "category",
   "label": "ภาค 1 เริ่มที่นี่",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -30,11 +31,16 @@ const sidebars = {book: [
     "id": "first-login",
     "label": "เข้าแอปครั้งแรก"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "what-is-odoo"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 2 งานประจำวันของร้าน",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -67,11 +73,16 @@ const sidebars = {book: [
     "id": "credit-summary",
     "label": "ใบลดหนี้ สรุปรายได้ ภาษี ลูกค้า"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "sales"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 3 AI ในร้าน",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -84,11 +95,16 @@ const sidebars = {book: [
     "id": "fences",
     "label": "รั้ว AI และกล่องยืนยันของคน"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "arra-mcp"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 4 มันทำงานยังไง: โค้ดทีละไฟล์",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -111,11 +127,16 @@ const sidebars = {book: [
     "id": "seed-install",
     "label": "ข้อมูลสมมติ การติดตั้ง และการอัปเกรด"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "code-ledger"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 5 เมื่อมันพัง",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -123,11 +144,16 @@ const sidebars = {book: [
     "id": "traps",
     "label": "กับดักของ Odoo 20 ที่เจอจริง"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "traps"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 6 เรามาถึงตรงนี้ได้ยังไง",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -140,11 +166,16 @@ const sidebars = {book: [
     "id": "next",
     "label": "ก้าวต่อไป และสิ่งที่ยังไม่ได้ตรวจ"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "timeline"
+  }
  },
  {
   "type": "category",
   "label": "ภาค 7 มาที่ร้าน",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -152,11 +183,16 @@ const sidebars = {book: [
     "id": "travel-guide",
     "label": "คู่มือการเดินทางและแผนที่ร้าน Phone Booth Cider Bar"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "travel-guide"
+  }
  },
  {
   "type": "category",
   "label": "ภาคผนวก",
+  "collapsible": false,
   "collapsed": false,
   "items": [
    {
@@ -164,7 +200,11 @@ const sidebars = {book: [
     "id": "appendix",
     "label": "ภาคผนวก: โค้ดเต็ม"
    }
-  ]
+  ],
+  "link": {
+   "type": "doc",
+   "id": "appendix"
+  }
  }
 ]};
 export default sidebars;

@@ -70,23 +70,6 @@ export default function HomeBanner() {
           </div>
         </div>
       </header>
-      {parts.length > 0 && (
-        <nav className={styles.parts} aria-label={tocLabel}>
-          {parts.map((part) => (
-            <div key={part.title || 'chapters'} className={styles.part}>
-              {part.title && <p className={styles.partTitle}>{part.title}</p>}
-              <ul className={styles.chapters}>
-                {part.chapters.map((c) => (
-                  <li key={c.to}>
-                    <Link to={c.to}>{c.label}</Link>
-                    {c.note && <span>{c.note}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      )}
     </>
   );
 }

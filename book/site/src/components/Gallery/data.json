@@ -1,0 +1,937 @@
+[
+ {
+  "chapter": "01",
+  "title": "Odoo คืออะไร",
+  "to": "/what-is-odoo",
+  "items": [
+   {
+    "src": "gallery/01-91-odoo-invoice.jpg",
+    "big": "gallery/big/01-91-odoo-invoice.jpg",
+    "cap": "ใบแจ้งหนี้ใบเดียวกันเมื่อเปิดใน Odoo ดูภาษี 7% กับ 3% WH SERV และแถบเขียว ชำระแล้ว"
+   },
+   {
+    "src": "gallery/01-04-t-odoo-login.jpg",
+    "big": "gallery/big/01-04-t-odoo-login.jpg",
+    "cap": "หน้าเข้าสู่ระบบของ Odoo เอง ดูโลโก้แมวสยามของ Cat Lab Ltd บริษัทสมมติ"
+   },
+   {
+    "src": "gallery/01-S01-odoo-sales-home.jpg",
+    "big": "gallery/big/01-S01-odoo-sales-home.jpg",
+    "cap": "Odoo ฝั่งหลังบ้าน แอปการขาย: ใบเสนอราคา To Confirm 3 To Deliver 2 และ Sales Revenue 45,475.00 ฿"
+   },
+   {
+    "src": "gallery/01-S01-odoo-sales-orders.jpg",
+    "big": "gallery/big/01-S01-odoo-sales-orders.jpg",
+    "cap": "Odoo รายการคำสั่งขาย 5 ใบ: วันที่สั่งซื้อ ลูกค้า ยอดรวม สถานะ และสถานะใบแจ้งหนี้"
+   },
+   {
+    "src": "gallery/01-S01-odoo-taxes.jpg",
+    "big": "gallery/big/01-S01-odoo-taxes.jpg",
+    "cap": "Odoo รายการภาษี 48 รายการ: ภาษีซื้อ ภาษีขาย 7% และภาษีบริการ"
+   }
+  ]
+ },
+ {
+  "chapter": "02",
+  "title": "ต้นแบบนี้ทำไปเพื่ออะไร",
+  "to": "/prototype",
+  "items": [
+   {
+    "src": "gallery/02-02-t-logo.jpg",
+    "big": "gallery/big/02-02-t-logo.jpg",
+    "cap": "โลโก้แรกของ Cat Lab Ltd บริษัทสมมติ เป็นหน้าแมวตาสีฟ้า"
+   },
+   {
+    "src": "gallery/02-90-guide.jpg",
+    "big": "gallery/big/02-90-guide.jpg",
+    "cap": "หน้าคู่มือของชุดออกแบบรุ่นที่ใช้อยู่ โตมาจากรุ่นสองบน Tailwind"
+   }
+  ]
+ },
+ {
+  "chapter": "03",
+  "title": "แอปของเราประกอบด้วย module อะไร",
+  "to": "/modules",
+  "items": [
+   {
+    "src": "gallery/03-06-t-app-sidebar.jpg",
+    "big": "gallery/big/03-06-t-app-sidebar.jpg",
+    "cap": "แอปรุ่นแรกที่เมนูอยู่ด้านซ้าย ชั้นข้างใต้ไม่เปลี่ยน เพราะทุกอย่างพึ่ง Odoo อยู่ดี"
+   },
+   {
+    "src": "gallery/03-S03-guide.jpg",
+    "big": "gallery/big/03-S03-guide.jpg",
+    "cap": "คู่มือดีไซน์ของแอป หน้าแรก"
+   },
+   {
+    "src": "gallery/03-S03-guide-lower.jpg",
+    "big": "gallery/big/03-S03-guide-lower.jpg",
+    "cap": "คู่มือดีไซน์ของแอป ท้ายหน้า"
+   },
+   {
+    "src": "gallery/03-S03-guide-25.jpg",
+    "big": "gallery/big/03-S03-guide-25.jpg",
+    "cap": "คู่มือดีไซน์ ช่วง: โลโก้หลัก / มาสคอต / ไอคอนแอป / สี / สีของแบรนด์ / สีตามหน้าที่ (เทียบกับพื้น bg-page)"
+   },
+   {
+    "src": "gallery/03-S03-guide-50.jpg",
+    "big": "gallery/big/03-S03-guide-50.jpg",
+    "cap": "คู่มือดีไซน์ ช่วง: ระยะ มุม และเงา / ส่วนประกอบ"
+   },
+   {
+    "src": "gallery/03-S03-guide-75.jpg",
+    "big": "gallery/big/03-S03-guide-75.jpg",
+    "cap": "คู่มือดีไซน์ ช่วง: ตาราง / แท็บ / ยังไม่มีใบเสนอราคา"
+   },
+   {
+    "src": "gallery/03-S03-odoo-apps-pb.jpg",
+    "big": "gallery/big/03-S03-odoo-apps-pb.jpg",
+    "cap": "Odoo หน้าแอปค้นด้วย pb_ พบ 3 โมดูล: Phone Booth AI native, Phone Booth invoices receipts and tax, Phone Booth shipping trail"
+   },
+   {
+    "src": "gallery/03-S03-odoo-apps-pb-list.jpg",
+    "big": "gallery/big/03-S03-odoo-apps-pb-list.jpg",
+    "cap": "Odoo โมดูลที่ค้นด้วย pb_ 3 รายการ"
+   }
+  ]
+ },
+ {
+  "chapter": "04",
+  "title": "เข้าแอปครั้งแรก",
+  "to": "/first-login",
+  "items": [
+   {
+    "src": "gallery/04-01-login.jpg",
+    "big": "gallery/big/04-01-login.jpg",
+    "cap": "หน้าเข้าสู่ระบบ ดูการ์ดบนที่เป็นฟอร์มจริง กับกล่องเส้นประข้างล่างที่เป็นบัญชีทดลอง"
+   },
+   {
+    "src": "gallery/04-10-home.jpg",
+    "big": "gallery/big/04-10-home.jpg",
+    "cap": "หน้าแรกบนจอกว้าง ดูแถบเมนู สามการ์ดตัวเลข และตารางออเดอร์ล่าสุด"
+   },
+   {
+    "src": "gallery/04-40-invoices.jpg",
+    "big": "gallery/big/04-40-invoices.jpg",
+    "cap": "ส่วนบัญชีมีสองแถวบนสุด แถวที่สองมี 8 แท็บ ติดอยู่กับแถบบนเวลาเลื่อน"
+   },
+   {
+    "src": "gallery/04-80-phone-home.jpg",
+    "big": "gallery/big/04-80-phone-home.jpg",
+    "cap": "หน้าแรกเดิมบนมือถือ ดูเมนู การ์ด และตารางว่าเปลี่ยนอย่างไร"
+   },
+   {
+    "src": "gallery/04-90-guide.jpg",
+    "big": "gallery/big/04-90-guide.jpg",
+    "cap": "หน้าคู่มือดีไซน์ แถบบนเหมือนแอปทุกอย่าง แต่เปิดดูได้โดยไม่ต้องมีบัญชี"
+   },
+   {
+    "src": "gallery/04-S04-home.jpg",
+    "big": "gallery/big/04-S04-home.jpg",
+    "cap": "หน้าแรกของแอป: ยอดขายที่ยืนยันวันนี้ งานรออนุมัติ ของใกล้หมด และออเดอร์ล่าสุด"
+   },
+   {
+    "src": "gallery/04-S04-phone-home.jpg",
+    "big": "gallery/big/04-S04-phone-home.jpg",
+    "cap": "หน้าแรกบนมือถือ กว้าง 390 px"
+   }
+  ]
+ },
+ {
+  "chapter": "05",
+  "title": "ขายของและอนุมัติ",
+  "to": "/sales",
+  "items": [
+   {
+    "src": "gallery/05-11-sales.jpg",
+    "big": "gallery/big/05-11-sales.jpg",
+    "cap": "หน้าขายมี 7 แถว ดูคอลัมน์สถานะ และปุ่มยืนยันที่โผล่เฉพาะใบร่าง"
+   },
+   {
+    "src": "gallery/05-12-quote-new.jpg",
+    "big": "gallery/big/05-12-quote-new.jpg",
+    "cap": "ฟอร์มใบเสนอราคาใหม่ ดูบรรทัดรวมโดยประมาณก่อนภาษีที่ท้ายฟอร์ม"
+   },
+   {
+    "src": "gallery/05-13-approve.jpg",
+    "big": "gallery/big/05-13-approve.jpg",
+    "cap": "หน้าอนุมัติรวมงานที่รอคนกด ซ้ายคือใบเสนอราคา 2 ใบ ขวาคือใบสั่งซื้อ 0 ใบ"
+   },
+   {
+    "src": "gallery/05-62-confirm-so.jpg",
+    "big": "gallery/big/05-62-confirm-so.jpg",
+    "cap": "กล่องยืนยันของแอป หน้าเบื้องหลังหรี่ลง กล่องมีหัวเรื่อง ข้อมูลของงาน และปุ่ม"
+   },
+   {
+    "src": "gallery/05-S05-sales.jpg",
+    "big": "gallery/big/05-S05-sales.jpg",
+    "cap": "หน้าขาย: รายการใบเสนอราคาและออเดอร์ขาย พร้อมลูกค้า ยอด และสถานะ"
+   },
+   {
+    "src": "gallery/05-S05-sales-new.jpg",
+    "big": "gallery/big/05-S05-sales-new.jpg",
+    "cap": "ฟอร์มใบเสนอราคาใหม่: เลือกลูกค้าและเพิ่มรายการสินค้า"
+   },
+   {
+    "src": "gallery/05-S05-approve.jpg",
+    "big": "gallery/big/05-S05-approve.jpg",
+    "cap": "หน้าอนุมัติ: รายการที่รอคนอนุมัติ แยกขายกับซื้อ"
+   },
+   {
+    "src": "gallery/05-S05-phone-sales.jpg",
+    "big": "gallery/big/05-S05-phone-sales.jpg",
+    "cap": "หน้าขายบนมือถือ กว้าง 390 px"
+   },
+   {
+    "src": "gallery/05-S05-odoo-so-3.jpg",
+    "big": "gallery/big/05-S05-odoo-so-3.jpg",
+    "cap": "Odoo ฟอร์มคำสั่งขาย S00003 งานเลี้ยงบริษัทตัวอย่าง: รายการสินค้า ภาษี และยอดรวม"
+   },
+   {
+    "src": "gallery/05-S05-odoo-so-8.jpg",
+    "big": "gallery/big/05-S05-odoo-so-8.jpg",
+    "cap": "Odoo ฟอร์มคำสั่งขาย S00008 งานเลี้ยงบริษัทตัวอย่าง ยอด 27,606.00"
+   },
+   {
+    "src": "gallery/05-S05-odoo-so-6-draft.jpg",
+    "big": "gallery/big/05-S05-odoo-so-6-draft.jpg",
+    "cap": "Odoo ฟอร์มใบเสนอราคา S00006 ร้านอาหารตัวอย่าง สถานะร่าง"
+   }
+  ]
+ },
+ {
+  "chapter": "06",
+  "title": "สต๊อกและการซื้อของ",
+  "to": "/stock-buy",
+  "items": [
+   {
+    "src": "gallery/06-14-stock.jpg",
+    "big": "gallery/big/06-14-stock.jpg",
+    "cap": "หน้าสต๊อก แต่ละแถวคือสินค้าหนึ่งอย่าง ดูแถบสีกับป้ายใกล้หมด"
+   },
+   {
+    "src": "gallery/06-22-buy-list.jpg",
+    "big": "gallery/big/06-22-buy-list.jpg",
+    "cap": "รายการใบสั่งซื้อ ดูคอลัมน์หลักฐานที่ขึ้นว่า 1 รูป"
+   },
+   {
+    "src": "gallery/06-23-buy-one.jpg",
+    "big": "gallery/big/06-23-buy-one.jpg",
+    "cap": "ใบสั่งซื้อหนึ่งใบ ซ้ายคือรายการกับใบรับของ ขวาคือรูปหลักฐาน"
+   },
+   {
+    "src": "gallery/06-S06-stock.jpg",
+    "big": "gallery/big/06-S06-stock.jpg",
+    "cap": "หน้าสต็อก: สินค้าคงเหลือ และของที่ใกล้หมด"
+   },
+   {
+    "src": "gallery/06-S06-buy.jpg",
+    "big": "gallery/big/06-S06-buy.jpg",
+    "cap": "หน้าซื้อ: ใบสั่งซื้อจากผู้ขาย สถานะรับของ และจำนวนรูปหลักฐาน"
+   },
+   {
+    "src": "gallery/06-S06-buy-1.jpg",
+    "big": "gallery/big/06-S06-buy-1.jpg",
+    "cap": "ใบสั่งซื้อ P00001 จากสวนแอปเปิลตัวอย่าง: รายการ การรับของ และรูปหลักฐานการซื้อ"
+   },
+   {
+    "src": "gallery/06-S06-odoo-inventory.jpg",
+    "big": "gallery/big/06-S06-odoo-inventory.jpg",
+    "cap": "Odoo ภาพรวมคลังสินค้า: การรับสินค้า และคำสั่งจัดส่ง 3 รายการที่รอส่งมอบ"
+   },
+   {
+    "src": "gallery/06-S06-odoo-purchase.jpg",
+    "big": "gallery/big/06-S06-odoo-purchase.jpg",
+    "cap": "Odoo แอปสั่งซื้อ: ใบขอเสนอราคา/ใบสั่งซื้อ และตัวชี้วัดการส่งตรงเวลา"
+   },
+   {
+    "src": "gallery/06-S06-odoo-po-1.jpg",
+    "big": "gallery/big/06-S06-odoo-po-1.jpg",
+    "cap": "Odoo ฟอร์มใบสั่งซื้อ P00001 จากสวนแอปเปิลตัวอย่าง: น้ำแอปเปิล 60 ลิตร และยีสต์ 20 ซอง"
+   },
+   {
+    "src": "gallery/06-S06-odoo-receipt.jpg",
+    "big": "gallery/big/06-S06-odoo-receipt.jpg",
+    "cap": "Odoo ใบรับสินค้า WH/IN/00001 จากใบสั่งซื้อ P00001"
+   },
+   {
+    "src": "gallery/06-S06-odoo-vendor-bills.jpg",
+    "big": "gallery/big/06-S06-odoo-vendor-bills.jpg",
+    "cap": "Odoo รายการบิลผู้ขาย"
+   }
+  ]
+ },
+ {
+  "chapter": "07",
+  "title": "ส่งของและเส้นทางพัสดุ",
+  "to": "/shipping",
+  "items": [
+   {
+    "src": "gallery/07-20-ship-list.jpg",
+    "big": "gallery/big/07-20-ship-list.jpg",
+    "cap": "หน้าส่งของ ห้าแถว ดูคอลัมน์ขนส่ง เลขพัสดุ และสถานะ"
+   },
+   {
+    "src": "gallery/07-21-ship-trail.jpg",
+    "big": "gallery/big/07-21-ship-trail.jpg",
+    "cap": "ซ้ายคือการ์ดขนส่ง ขวาคือเส้นทางพัสดุที่ส่งถึงลูกค้าแล้ว"
+   },
+   {
+    "src": "gallery/07-63-confirm-trail.jpg",
+    "big": "gallery/big/07-63-confirm-trail.jpg",
+    "cap": "ก่อนเพิ่มจุดใหม่มีกล่องยืนยันสรุปสี่บรรทัด ภาพนี้กดยกเลิกไป"
+   },
+   {
+    "src": "gallery/07-83-phone-trail.jpg",
+    "big": "gallery/big/07-83-phone-trail.jpg",
+    "cap": "บนมือถือการ์ดเรียงเป็นคอลัมน์เดียว ปุ่มเพิ่มรูปเปิดกล้องหลังทันที"
+   },
+   {
+    "src": "gallery/07-S07-ship.jpg",
+    "big": "gallery/big/07-S07-ship.jpg",
+    "cap": "หน้าส่งของ: ใบส่งของ ลูกค้า ขนส่ง เลขพัสดุ วันส่งออก วันถึง และสถานะ"
+   },
+   {
+    "src": "gallery/07-S07-ship-1.jpg",
+    "big": "gallery/big/07-S07-ship-1.jpg",
+    "cap": "ใบส่งของ WH/OUT/00001 (S00001 ร้านอาหารตัวอย่าง) Kerry Express DEMO-KEX-0001 ส่งถึงแล้ว: วันส่งออก วันถึง และเส้นทางพัสดุ"
+   },
+   {
+    "src": "gallery/07-S07-ship-2.jpg",
+    "big": "gallery/big/07-S07-ship-2.jpg",
+    "cap": "ใบส่งของ WH/OUT/00002 (S00002 ลูกค้าหน้าร้าน) สถานะรอส่ง: ฟอร์มเลือกขนส่ง เลขพัสดุ และปุ่มบันทึกขนส่งกับส่งของออก"
+   },
+   {
+    "src": "gallery/07-S07-ship-3.jpg",
+    "big": "gallery/big/07-S07-ship-3.jpg",
+    "cap": "ใบส่งของ WH/OUT/00003 (S00005 งานเลี้ยงบริษัทตัวอย่าง) Flash Express DEMO-FLASH-0002 ระหว่างทาง: เส้นทางพัสดุและฟอร์มเพิ่มสถานะ"
+   },
+   {
+    "src": "gallery/07-S07-ship-6.jpg",
+    "big": "gallery/big/07-S07-ship-6.jpg",
+    "cap": "ใบส่งของ WH/OUT/00005 (S00008 งานเลี้ยงบริษัทตัวอย่าง) สถานะรอส่ง: ยังไม่เลือกขนส่ง"
+   },
+   {
+    "src": "gallery/07-S07-ship-7.jpg",
+    "big": "gallery/big/07-S07-ship-7.jpg",
+    "cap": "ใบส่งของ WH/OUT/00006 (S00003 งานเลี้ยงบริษัทตัวอย่าง) สถานะรอส่ง: ยังไม่เลือกขนส่ง"
+   },
+   {
+    "src": "gallery/07-S07-phone-ship-1.jpg",
+    "big": "gallery/big/07-S07-phone-ship-1.jpg",
+    "cap": "เส้นทางพัสดุ WH/OUT/00001 (Kerry Express ส่งถึงแล้ว) บนมือถือ"
+   },
+   {
+    "src": "gallery/07-S07-phone-ship-1-lower.jpg",
+    "big": "gallery/big/07-S07-phone-ship-1-lower.jpg",
+    "cap": "เส้นทางพัสดุ WH/OUT/00001 บนมือถือ ครึ่งล่าง"
+   },
+   {
+    "src": "gallery/07-S07-odoo-transfers.jpg",
+    "big": "gallery/big/07-S07-odoo-transfers.jpg",
+    "cap": "Odoo รายการโอนสินค้า 6 รายการ: WH/IN และ WH/OUT ติดต่อ วันที่ เอกสารอ้างอิง และสถานะ"
+   },
+   {
+    "src": "gallery/07-S07-odoo-delivery-1.jpg",
+    "big": "gallery/big/07-S07-odoo-delivery-1.jpg",
+    "cap": "Odoo ใบส่งของ WH/OUT/00001 ร้านอาหารตัวอย่าง สถานะเสร็จสิ้น: เอกสารอ้างอิง S00001 ไซเดอร์แอปเปิล 1 ถัง แก้วไพนต์ 4 ใบ"
+   },
+   {
+    "src": "gallery/07-S07-odoo-delivery-1-info.jpg",
+    "big": "gallery/big/07-S07-odoo-delivery-1-info.jpg",
+    "cap": "Odoo ใบส่งของ WH/OUT/00001 แท็บข้อมูลเพิ่มเติม: ผู้ให้บริการ Kerry Express และช่องอ้างอิงการติดตาม"
+   }
+  ]
+ },
+ {
+  "chapter": "08",
+  "title": "ใบแจ้งหนี้ งวดมัดจำ และใบกำกับภาษี",
+  "to": "/invoices",
+  "items": [
+   {
+    "src": "gallery/08-40-invoices.jpg",
+    "big": "gallery/big/08-40-invoices.jpg",
+    "cap": "หน้าบัญชี ดูการ์ดสามใบบนสุด และแถวล่างสุดที่เขียนว่า แสดง 11 จาก 11 ใบ"
+   },
+   {
+    "src": "gallery/08-81-phone-invoices.jpg",
+    "big": "gallery/big/08-81-phone-invoices.jpg",
+    "cap": "บนมือถือการ์ดเรียงลงมา แถบเมนูย่อยเลื่อนไปทางขวาได้"
+   },
+   {
+    "src": "gallery/08-41-new-invoice.jpg",
+    "big": "gallery/big/08-41-new-invoice.jpg",
+    "cap": "ฟอร์มออกใบใหม่ ซ้ายจากออเดอร์ ขวาออกตรง"
+   },
+   {
+    "src": "gallery/08-60-confirm-post.jpg",
+    "big": "gallery/big/08-60-confirm-post.jpg",
+    "cap": "ก่อนออกใบมีกล่องยืนยันเสมอ เพราะหลังจากนี้ใบจะไม่ถูกลบ"
+   },
+   {
+    "src": "gallery/08-44-invoice-final-draft.jpg",
+    "big": "gallery/big/08-44-invoice-final-draft.jpg",
+    "cap": "ใบสุดท้ายของ S00008 ดูสองบรรทัดติดลบใต้หัวข้อเงินดาวน์"
+   },
+   {
+    "src": "gallery/08-43-invoice-next-year.jpg",
+    "big": "gallery/big/08-43-invoice-next-year.jpg",
+    "cap": "ใบข้ามปี ดูบรรทัดลงบัญชีที่เตือนว่าคนละปีกับวันที่ใบ"
+   },
+   {
+    "src": "gallery/08-92-pdf-inv-1.jpg",
+    "big": "gallery/big/08-92-pdf-inv-1.jpg",
+    "cap": "ใบแจ้งหนี้ที่ Odoo พิมพ์ ดูหัวใบ ตารางรายการ และวันครบกำหนด"
+   },
+   {
+    "src": "gallery/08-92-pdf-tinv-1.jpg",
+    "big": "gallery/big/08-92-pdf-tinv-1.jpg",
+    "cap": "ใบกำกับภาษีของใบข้ามปี หัวใบเป็นอังกฤษ เพราะใช้เอกสารของ Odoo ตามที่มา"
+   },
+   {
+    "src": "gallery/08-82-phone-invoice.jpg",
+    "big": "gallery/big/08-82-phone-invoice.jpg",
+    "cap": "บนมือถือมีปุ่มพิมพ์ครบ ท้ายภาพคือค้างรับ 0.00 ของใบที่รับเงินครบ"
+   },
+   {
+    "src": "gallery/08-S08-money.jpg",
+    "big": "gallery/big/08-S08-money.jpg",
+    "cap": "หน้าใบแจ้งหนี้: ยอดค้างรับ เกินกำหนด ร่างที่ยังไม่ออก ตัวกรอง และรายการใบแจ้งหนี้กับใบลดหนี้"
+   },
+   {
+    "src": "gallery/08-S08-money-new.jpg",
+    "big": "gallery/big/08-S08-money-new.jpg",
+    "cap": "ฟอร์มออกใบแจ้งหนี้ใหม่: ออกจากออเดอร์ที่ยืนยันแล้ว (เต็มจำนวนหรือแบ่งงวดเป็นเงินดาวน์) หรือออกตรงไม่มีออเดอร์ ได้ใบร่างก่อนเสมอ"
+   },
+   {
+    "src": "gallery/08-S08-invoice-12.jpg",
+    "big": "gallery/big/08-S08-invoice-12.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2027/00001 งานเลี้ยงบริษัทตัวอย่าง ค้างรับ: วันที่ 28 ธ.ค. 69 ลงบัญชี 5 ม.ค. 70 (คนละปี) ใบกำกับภาษี TINV/2026/00006 และกล่องรับเงิน"
+   },
+   {
+    "src": "gallery/08-S08-invoice-17.jpg",
+    "big": "gallery/big/08-S08-invoice-17.jpg",
+    "cap": "ใบแจ้งหนี้ร่าง (ยังไม่มีเลข) งานเลี้ยงบริษัทตัวอย่าง จากออเดอร์ S00003 อ้างอิง demo-3 พร้อมปุ่มออกใบแจ้งหนี้ (ให้เลขที่)"
+   },
+   {
+    "src": "gallery/08-S08-invoice-7.jpg",
+    "big": "gallery/big/08-S08-invoice-7.jpg",
+    "cap": "ใบแจ้งหนี้ร่าง (ยังไม่มีเลข) งานเลี้ยงบริษัทตัวอย่าง จากออเดอร์ S00008 เงื่อนไขชำระวันที่ 15 ของเดือนถัดไป"
+   },
+   {
+    "src": "gallery/08-S08-invoice-8.jpg",
+    "big": "gallery/big/08-S08-invoice-8.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00003 ลูกค้าหน้าร้าน เกินกำหนด ครบกำหนด 20 ต.ค. 69 ใบกำกับภาษี TINV/2026/00003"
+   },
+   {
+    "src": "gallery/08-S08-phone-money.jpg",
+    "big": "gallery/big/08-S08-phone-money.jpg",
+    "cap": "หน้าใบแจ้งหนี้บนมือถือ กว้าง 390 px"
+   },
+   {
+    "src": "gallery/08-S08-phone-invoice-12.jpg",
+    "big": "gallery/big/08-S08-phone-invoice-12.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2027/00001 บนมือถือ"
+   },
+   {
+    "src": "gallery/08-S08-odoo-invoices.jpg",
+    "big": "gallery/big/08-S08-odoo-invoices.jpg",
+    "cap": "Odoo รายการใบแจ้งหนี้ลูกค้า 9 ใบ: ลูกค้า วันที่ วันครบกำหนด ไม่รวมภาษี รวม ยอดค้าง และสถานะ"
+   },
+   {
+    "src": "gallery/08-S08-odoo-invoice-12.jpg",
+    "big": "gallery/big/08-S08-odoo-invoice-12.jpg",
+    "cap": "Odoo ฟอร์มใบแจ้งหนี้ INV/2027/00001 ค้างรับ: วันที่ใบ 28 ธ.ค. ลงบัญชีปีถัดไป และบรรทัดภาษี"
+   },
+   {
+    "src": "gallery/08-S08-report-invoice-14.jpg",
+    "big": "gallery/big/08-S08-report-invoice-14.jpg",
+    "cap": "รายงานใบแจ้งหนี้ INV/2026/00006 ที่ Odoo แสดงในหน้าเว็บ (ก่อนพิมพ์เป็น PDF)"
+   },
+   {
+    "src": "gallery/08-S08-odoo-invoice-8-overdue.jpg",
+    "big": "gallery/big/08-S08-odoo-invoice-8-overdue.jpg",
+    "cap": "Odoo ฟอร์มใบแจ้งหนี้ INV/2026/00003 ลูกค้าหน้าร้าน ค้างชำระ 577.80"
+   }
+  ]
+ },
+ {
+  "chapter": "09",
+  "title": "รับเงิน หัก ณ ที่จ่าย และ 50 ทวิ",
+  "to": "/receive-pay",
+  "items": [
+   {
+    "src": "gallery/09-46-receipts.jpg",
+    "big": "gallery/big/09-46-receipts.jpg",
+    "cap": "หน้ารับเงิน ส่วนบนคือใบที่รอรับ ส่วนล่างคือใบรับเงินสามใบ ดูสามคอลัมน์ ตัดหนี้ หัก ณ ที่จ่าย รับจริง"
+   },
+   {
+    "src": "gallery/09-42-invoice-paid.jpg",
+    "big": "gallery/big/09-42-invoice-paid.jpg",
+    "cap": "ใบหลังรับเงิน ดูมุมล่างขวา ค้างรับ 0.00 และการ์ดทางขวาที่มีใบรับเงินกับปุ่มใบเสร็จ"
+   },
+   {
+    "src": "gallery/09-64-confirm-pay-wht.jpg",
+    "big": "gallery/big/09-64-confirm-pay-wht.jpg",
+    "cap": "กล่องยืนยันก่อนรับเงิน ตรวจสามตัวเลข ตัดหนี้ หัก รับเข้าจริง ก่อนกดยืนยัน"
+   },
+   {
+    "src": "gallery/09-92-pdf-receipt-1.jpg",
+    "big": "gallery/big/09-92-pdf-receipt-1.jpg",
+    "cap": "ใบเสร็จรับเงินจาก Odoo บอกภาษี 3% ฐาน 15,000 หัก 450 และยอดที่ต้องชำระเหลือ 0.00"
+   },
+   {
+    "src": "gallery/09-92-pdf-tawi-1.jpg",
+    "big": "gallery/big/09-92-pdf-tawi-1.jpg",
+    "cap": "แบบ 50 ทวิ ที่ Odoo พิมพ์จากใบรับเงิน มีเลขผู้เสียภาษีสมมติของทั้งสองฝ่าย"
+   },
+   {
+    "src": "gallery/09-51-id-copy.jpg",
+    "big": "gallery/big/09-51-id-copy.jpg",
+    "cap": "หน้าสำเนาบัตร ฟอร์มซ้ายสี่ช่อง ตัวอย่างวาดสดทางขวา เห็นลายน้ำเฉียงกับคำว่า สำเนาถูกต้อง"
+   },
+   {
+    "src": "gallery/09-61-confirm-copy.jpg",
+    "big": "gallery/big/09-61-confirm-copy.jpg",
+    "cap": "กล่องของปุ่มอื่น ไม่ใช่สำเนาบัตร ใส่ไว้ให้เห็นโครงกล่องยืนยันที่ทุกปุ่มสำคัญใช้ร่วมกัน"
+   },
+   {
+    "src": "gallery/09-S09-money-pay.jpg",
+    "big": "gallery/big/09-S09-money-pay.jpg",
+    "cap": "หน้ารับเงิน: ใบที่รอรับเงิน เช่น INV/2026/00003 ลูกค้าหน้าร้าน เกินกำหนด ฿577.80 ใบรับเงินจับคู่กับใบแจ้งหนี้และเก็บหัก ณ ที่จ่าย"
+   },
+   {
+    "src": "gallery/09-S09-invoice-14.jpg",
+    "big": "gallery/big/09-S09-invoice-14.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00006 งานเลี้ยงบริษัทตัวอย่าง รับครบแล้ว: ใบกำกับภาษี TINV/2026/00007 และรายการรับเงิน"
+   },
+   {
+    "src": "gallery/09-S09-invoice-5.jpg",
+    "big": "gallery/big/09-S09-invoice-5.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00002 งานเลี้ยงบริษัทตัวอย่าง รับครบแล้ว ใบกำกับภาษี TINV/2026/00002"
+   },
+   {
+    "src": "gallery/09-S09-invoice-3.jpg",
+    "big": "gallery/big/09-S09-invoice-3.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00001 ร้านอาหารตัวอย่าง รับครบแล้ว ใบกำกับภาษี TINV/2026/00001 อ้างอิง demo-1"
+   },
+   {
+    "src": "gallery/09-S09-odoo-invoice-14.jpg",
+    "big": "gallery/big/09-S09-odoo-invoice-14.jpg",
+    "cap": "Odoo ฟอร์มใบแจ้งหนี้ INV/2026/00006 ที่รับครบแล้ว: รายการ VAT 7% หัก ณ ที่จ่าย และการชำระ"
+   },
+   {
+    "src": "gallery/09-S09-odoo-payments.jpg",
+    "big": "gallery/big/09-S09-odoo-payments.jpg",
+    "cap": "Odoo รายการการชำระเงินของลูกค้า 3 รายการ: วันที่ เลขที่ PBNK1 ธนาคาร ลูกค้า จำนวน และ Withholding Amount"
+   },
+   {
+    "src": "gallery/09-S09-odoo-taxes-wht.jpg",
+    "big": "gallery/big/09-S09-odoo-taxes-wht.jpg",
+    "cap": "Odoo รายการภาษีค้นด้วย WH 38 แถว: หัก ณ ที่จ่าย 1-5% (ภ.ง.ด. 53) ค่าบริการ จ้างทำของ ค่าเช่า ค่าขนส่ง ค่าโฆษณา"
+   },
+   {
+    "src": "gallery/09-S09-odoo-payment-form.jpg",
+    "big": "gallery/big/09-S09-odoo-payment-form.jpg",
+    "cap": "Odoo ฟอร์มการชำระเงินของลูกค้า PBNK1/2026/00003: จำนวน ธนาคาร และยอดหัก ณ ที่จ่าย"
+   }
+  ]
+ },
+ {
+  "chapter": "10",
+  "title": "ใบลดหนี้ สรุปรายได้ ภาษี ลูกค้า",
+  "to": "/credit-summary",
+  "items": [
+   {
+    "src": "gallery/10-45-credit-note.jpg",
+    "big": "gallery/big/10-45-credit-note.jpg",
+    "cap": "ใบลดหนี้ RINV/2026/00002 มีบรรทัด ลดหนี้ของ ที่ลิงก์กลับไปใบเดิม และเหตุผลที่ Odoo จดให้"
+   },
+   {
+    "src": "gallery/10-47-summary.jpg",
+    "big": "gallery/big/10-47-summary.jpg",
+    "cap": "สรุปรายได้ปี 2026 บวกใบแจ้งหนี้กับใบรับเงินในเบราว์เซอร์ เดือนที่ไม่มีข้อมูลเป็นขีด"
+   },
+   {
+    "src": "gallery/10-84-phone-summary.jpg",
+    "big": "gallery/big/10-84-phone-summary.jpg",
+    "cap": "หน้าเดียวกันบนจอมือถือกว้าง 390 พิกเซล ตัวเลขสี่ตัวเท่าเดิม ตารางเลื่อนได้"
+   },
+   {
+    "src": "gallery/10-48-tax.jpg",
+    "big": "gallery/big/10-48-tax.jpg",
+    "cap": "หน้าภาษีสองกล่อง ซ้ายภาษีนิติบุคคลโดยประมาณ ขวา VAT รายเดือน มีคำเตือนว่าไม่ใช่แบบยื่น"
+   },
+   {
+    "src": "gallery/10-49-customers.jpg",
+    "big": "gallery/big/10-49-customers.jpg",
+    "cap": "หน้าลูกค้า สามรายสมมติ ดูคอลัมน์หัก ณ ที่จ่ายประจำ เงื่อนไขชำระ และยอดค้างรับ"
+   },
+   {
+    "src": "gallery/10-50-company.jpg",
+    "big": "gallery/big/10-50-company.jpg",
+    "cap": "หน้าบริษัท อ่านอย่างเดียว เพราะข้อมูลนี้พิมพ์บนเอกสารทุกใบ ผู้ดูแลแก้ใน Odoo เอง"
+   },
+   {
+    "src": "gallery/10-S10-money-summary.jpg",
+    "big": "gallery/big/10-S10-money-summary.jpg",
+    "cap": "สรุปรายได้ปี 2026: รายได้ก่อน VAT ฿32,640.00 VAT ขาย ฿2,284.80 รับเงินเข้าจริง ฿33,672.00 ถูกหัก ณ ที่จ่าย ฿675.00"
+   },
+   {
+    "src": "gallery/10-S10-money-summary-lower.jpg",
+    "big": "gallery/big/10-S10-money-summary-lower.jpg",
+    "cap": "สรุปรายได้ปี 2026 ครึ่งล่างของหน้า"
+   },
+   {
+    "src": "gallery/10-S10-money-tax.jpg",
+    "big": "gallery/big/10-S10-money-tax.jpg",
+    "cap": "หน้าภาษีปี 2026 (ประมาณการ ไม่ใช่แบบยื่น): รายได้ก่อน VAT ฿32,640.00 ค่าใช้จ่ายจากบิลซื้อ ฿3,600.00 และกำไรสุทธิโดยประมาณ"
+   },
+   {
+    "src": "gallery/10-S10-money-customers.jpg",
+    "big": "gallery/big/10-S10-money-customers.jpg",
+    "cap": "หน้าลูกค้า: ชื่อย่อ เลขผู้เสียภาษี หัก ณ ที่จ่ายที่ใช้ประจำ (เช่น 3% WH SERV) เงื่อนไขชำระ และยอดค้างรับ"
+   },
+   {
+    "src": "gallery/10-S10-money-company.jpg",
+    "big": "gallery/big/10-S10-money-company.jpg",
+    "cap": "หน้าบริษัทผู้ออกเอกสาร Phone Booth Cider Bar: เลขผู้เสียภาษี 0000000000001 จด VAT แล้ว ที่อยู่ และบัญชีธนาคาร"
+   },
+   {
+    "src": "gallery/10-S10-money-copy.jpg",
+    "big": "gallery/big/10-S10-money-copy.jpg",
+    "cap": "หน้าสำเนาบัตรรับรอง: ทำสำเนาบัตรพร้อมลายน้ำ สำเนาถูกต้อง และวันที่ แล้วแนบกับใบรับเงิน PBNK1"
+   },
+   {
+    "src": "gallery/10-S10-invoice-16.jpg",
+    "big": "gallery/big/10-S10-invoice-16.jpg",
+    "cap": "ใบลดหนี้ RINV/2026/00002 ร้านอาหารตัวอย่าง: กลับรายการของ INV/2026/00004 เหตุผลลูกค้ายกเลิกเช่าตู้"
+   },
+   {
+    "src": "gallery/10-S10-invoice-9.jpg",
+    "big": "gallery/big/10-S10-invoice-9.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00004 ร้านอาหารตัวอย่าง สถานะยกเลิกด้วยใบลดหนี้ ใบกำกับภาษี TINV/2026/00004"
+   },
+   {
+    "src": "gallery/10-S10-invoice-11.jpg",
+    "big": "gallery/big/10-S10-invoice-11.jpg",
+    "cap": "ใบลดหนี้ RINV/2026/00001 งานเลี้ยงบริษัทตัวอย่าง: กลับรายการของ INV/2026/00005"
+   },
+   {
+    "src": "gallery/10-S10-invoice-10.jpg",
+    "big": "gallery/big/10-S10-invoice-10.jpg",
+    "cap": "ใบแจ้งหนี้ INV/2026/00005 งานเลี้ยงบริษัทตัวอย่าง สถานะยกเลิกด้วยใบลดหนี้ ใบกำกับภาษี TINV/2026/00005"
+   },
+   {
+    "src": "gallery/10-S10-phone-summary.jpg",
+    "big": "gallery/big/10-S10-phone-summary.jpg",
+    "cap": "สรุปรายได้บนมือถือ"
+   },
+   {
+    "src": "gallery/10-S10-odoo-credit-note-16.jpg",
+    "big": "gallery/big/10-S10-odoo-credit-note-16.jpg",
+    "cap": "Odoo ฟอร์มใบลดหนี้ RINV/2026/00002 ร้านอาหารตัวอย่าง: กลับรายการของ INV/2026/00004"
+   }
+  ]
+ },
+ {
+  "chapter": "11",
+  "title": "ARRA Oracle ต่อเข้า Odoo ผ่าน MCP",
+  "to": "/arra-mcp",
+  "items": [
+   {
+    "src": "gallery/11-30-log.jpg",
+    "big": "gallery/big/11-30-log.jpg",
+    "cap": "หน้าบันทึกของแอป ส่วนบนคือสิบแถว ป้ายแดง ARRA Oracle บอกว่าแถวไหนเป็นงานของ AI"
+   },
+   {
+    "src": "gallery/11-S11-log.jpg",
+    "big": "gallery/big/11-S11-log.jpg",
+    "cap": "หน้าบันทึก: การเรียก Odoo ผ่าน MCP แต่ละครั้ง เวลา บัญชี เครื่องมือ ผล และเวลาที่ใช้ (รหัสแอปถูกซ่อน)"
+   },
+   {
+    "src": "gallery/11-S11-log-mid.jpg",
+    "big": "gallery/big/11-S11-log-mid.jpg",
+    "cap": "หน้าบันทึก ช่วงกลาง: ท้ายตารางการเรียก MCP และต้นประวัติใบขายกับใบซื้อ"
+   },
+   {
+    "src": "gallery/11-S11-log-lower.jpg",
+    "big": "gallery/big/11-S11-log-lower.jpg",
+    "cap": "หน้าบันทึก ครึ่งล่าง: ประวัติของใบขายกับใบซื้อใน Odoo"
+   }
+  ]
+ },
+ {
+  "chapter": "12",
+  "title": "รั้ว AI และกล่องยืนยันของคน",
+  "to": "/fences",
+  "items": [
+   {
+    "src": "gallery/12-07-t-confirm-first.jpg",
+    "big": "gallery/big/12-07-t-confirm-first.jpg",
+    "cap": "หน้าอนุมัติ สองแถวมีป้าย ARRA Oracle กล่องกลางเด้งหลังกดยืนยันออเดอร์ มีปุ่มยกเลิกอยู่ข้างๆ"
+   },
+   {
+    "src": "gallery/12-60-confirm-post.jpg",
+    "big": "gallery/big/12-60-confirm-post.jpg",
+    "cap": "กล่องออกใบแจ้งหนี้ ใบร่างยังไม่มีเลขที่ จึงเขียนว่า ร่าง หลังกล่องคือหน้าใบที่ยังกดไม่ได้"
+   },
+   {
+    "src": "gallery/12-62-confirm-so.jpg",
+    "big": "gallery/big/12-62-confirm-so.jpg",
+    "cap": "กล่องยืนยันออเดอร์ บอกชัดว่า ย้อนกลับได้ด้วยการยกเลิกใน Odoo เท่านั้น"
+   },
+   {
+    "src": "gallery/12-64-confirm-pay-wht.jpg",
+    "big": "gallery/big/12-64-confirm-pay-wht.jpg",
+    "cap": "กล่องรับเงินต้องรู้ตัวเลขก่อนกด ตัดหนี้ 16,050 หัก 450 รับเข้าจริง 15,600 มาจาก Odoo"
+   },
+   {
+    "src": "gallery/12-S12-confirm-approve.jpg",
+    "big": "gallery/big/12-S12-confirm-approve.jpg",
+    "cap": "กล่องยืนยันในหน้าอนุมัติ: ยืนยันออเดอร์? พร้อมลูกค้าและยอด และปุ่มยกเลิกกับยืนยันออเดอร์"
+   },
+   {
+    "src": "gallery/12-S12-confirm-sale.jpg",
+    "big": "gallery/big/12-S12-confirm-sale.jpg",
+    "cap": "กล่องยืนยันในหน้าขาย: ใบเสนอราคาจะเป็นคำสั่งขายจริงใน Odoo และสร้างใบส่งของ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-post.jpg",
+    "big": "gallery/big/12-S12-confirm-post.jpg",
+    "cap": "กล่องยืนยันออกใบแจ้งหนี้: Odoo ให้เลขที่ตามลำดับ ลงบัญชี ออกใบกำกับภาษี ใบนี้จะไม่ถูกลบ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-cancel-draft.jpg",
+    "big": "gallery/big/12-S12-confirm-cancel-draft.jpg",
+    "cap": "กล่องยืนยันยกเลิกใบร่าง: ใบร่างจะเป็นสถานะยกเลิก ยังกลับมาเป็นร่างได้"
+   },
+   {
+    "src": "gallery/12-S12-confirm-copy.jpg",
+    "big": "gallery/big/12-S12-confirm-copy.jpg",
+    "cap": "กล่องยืนยันทำสำเนาเป็นใบร่างใหม่: รายการเหมือนเดิม วันที่และเลขที่ตั้งใหม่ตอนออกใบ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-void.jpg",
+    "big": "gallery/big/12-S12-confirm-void.jpg",
+    "cap": "กล่องยืนยันยกเลิกใบ INV/2027/00001 ด้วยใบลดหนี้: Odoo ออกใบลดหนี้เต็มจำนวน ใบเดิมยังอยู่ไม่ถูกลบ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-to-draft.jpg",
+    "big": "gallery/big/12-S12-confirm-to-draft.jpg",
+    "cap": "กล่องยืนยันกลับเป็นร่าง: ใบกลับไปแก้ไขได้ เลขที่เดิมยังอยู่กับใบนี้"
+   },
+   {
+    "src": "gallery/12-S12-confirm-trail.jpg",
+    "big": "gallery/big/12-S12-confirm-trail.jpg",
+    "cap": "กล่องยืนยันเพิ่มสถานะพัสดุ: ใบส่งของ สถานะ ที่ไหน และเวลา ก่อนบันทึกลงเส้นทาง"
+   },
+   {
+    "src": "gallery/12-S12-confirm-carrier.jpg",
+    "big": "gallery/big/12-S12-confirm-carrier.jpg",
+    "cap": "กล่องยืนยันบันทึกขนส่ง: ใบส่งของ ขนส่ง และเลขพัสดุ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-ship-out.jpg",
+    "big": "gallery/big/12-S12-confirm-ship-out.jpg",
+    "cap": "กล่องยืนยันส่งของออก: Odoo จะตัดสต็อกจริงและลงจุดแรกของเส้นทาง พร้อมลูกค้า ขนส่ง และเลขพัสดุ"
+   },
+   {
+    "src": "gallery/12-S12-confirm-pay.jpg",
+    "big": "gallery/big/12-S12-confirm-pay.jpg",
+    "cap": "กล่องยืนยันรับเงินใบ INV/2027/00001: ตัดหนี้ หัก ณ ที่จ่าย รับเข้าจริง วันที่ และบัญชีที่รับเข้า"
+   },
+   {
+    "src": "gallery/12-S12-confirm-logout.jpg",
+    "big": "gallery/big/12-S12-confirm-logout.jpg",
+    "cap": "กล่องยืนยันออกจากระบบ: แสดงชื่อบัญชีที่ใช้อยู่ ก่อนกดออก"
+   }
+  ]
+ },
+ {
+  "chapter": "13",
+  "title": "โค้ด pb_ledger ทีละบรรทัด",
+  "to": "/code-ledger",
+  "items": [
+   {
+    "src": "gallery/13-60-confirm-post.jpg",
+    "big": "gallery/big/13-60-confirm-post.jpg",
+    "cap": "ดูคอลัมน์ภาษี บรรทัดบริการมี 7% กับ 3% WH SERV ส่วนบรรทัดสินค้ามีแค่ 7%"
+   },
+   {
+    "src": "gallery/13-45-credit-note.jpg",
+    "big": "gallery/big/13-45-credit-note.jpg",
+    "cap": "ใบลดหนี้ RINV/2026/00002 อ้างกลับไปที่ใบเดิม ดูช่อง ลดหนี้ของ"
+   },
+   {
+    "src": "gallery/13-44-invoice-final-draft.jpg",
+    "big": "gallery/big/13-44-invoice-final-draft.jpg",
+    "cap": "ใบร่างลงวันที่ 5 ธันวาคม ช่องครบกำหนดขึ้น 15 มกราคม และมีปุ่มออกใบแจ้งหนี้ให้กด"
+   },
+   {
+    "src": "gallery/13-S13-odoo-invoice-14-taxinv.jpg",
+    "big": "gallery/big/13-S13-odoo-invoice-14-taxinv.jpg",
+    "cap": "Odoo ใบแจ้งหนี้ INV/2026/00006 แท็บใบกำกับภาษี: ช่องที่โมดูลของเราเพิ่มให้ใบแจ้งหนี้"
+   },
+   {
+    "src": "gallery/13-S13-odoo-invoice-14-other.jpg",
+    "big": "gallery/big/13-S13-odoo-invoice-14-other.jpg",
+    "cap": "Odoo ใบแจ้งหนี้ INV/2026/00006 แท็บข้อมูลอื่นๆ"
+   },
+   {
+    "src": "gallery/13-S13-odoo-partner.jpg",
+    "big": "gallery/big/13-S13-odoo-partner.jpg",
+    "cap": "Odoo ฟอร์มลูกค้า งานเลี้ยงบริษัทตัวอย่าง: เลขผู้เสียภาษีและข้อมูลติดต่อ"
+   },
+   {
+    "src": "gallery/13-S13-odoo-partner-1.jpg",
+    "big": "gallery/big/13-S13-odoo-partner-1.jpg",
+    "cap": "Odoo ฟอร์มลูกค้า งานเลี้ยงบริษัทตัวอย่าง แท็บ การขายและการซื้อ"
+   },
+   {
+    "src": "gallery/13-S13-odoo-partner-2.jpg",
+    "big": "gallery/big/13-S13-odoo-partner-2.jpg",
+    "cap": "Odoo ฟอร์มลูกค้า งานเลี้ยงบริษัทตัวอย่าง แท็บ ออกใบแจ้งหนี้"
+   },
+   {
+    "src": "gallery/13-S13-odoo-invoice-12-taxinv.jpg",
+    "big": "gallery/big/13-S13-odoo-invoice-12-taxinv.jpg",
+    "cap": "Odoo ใบแจ้งหนี้ INV/2027/00001 แท็บใบกำกับภาษี: เลขใบกำกับภาษี TINV/2026/00006 แยกจากเลขใบแจ้งหนี้"
+   }
+  ]
+ },
+ {
+  "chapter": "14",
+  "title": "โค้ด pb_ai_native และ pb_shipping ทีละบรรทัด",
+  "to": "/code-ai-ship",
+  "items": [
+   {
+    "src": "gallery/14-G14c-two-modules-size.jpg",
+    "big": "gallery/big/14-G14c-two-modules-size.jpg",
+    "cap": "สอง module วัดจากโค้ดจริง ดูเลข 541 กับ 96 เทียบกัน"
+   },
+   {
+    "src": "gallery/14-G14a-oauth-three-steps.jpg",
+    "big": "gallery/big/14-G14a-oauth-three-steps.jpg",
+    "cap": "OAuth สามขั้น ดูว่าขั้นไหนคนต้องกดเอง ขั้นไหนโปรแกรมแลกเอง"
+   }
+  ]
+ },
+ {
+  "chapter": "15",
+  "title": "โค้ดแอป: app.js, topbar.js และ nginx",
+  "to": "/code-app",
+  "items": [
+   {
+    "src": "gallery/15-40-invoices.jpg",
+    "big": "gallery/big/15-40-invoices.jpg",
+    "cap": "แถบเมนูบนสุดกับแถวแท็บของส่วนบัญชี สร้างจากโค้ดทั้งหมด ไม่ได้เขียนไว้ใน HTML"
+   },
+   {
+    "src": "gallery/15-60-confirm-post.jpg",
+    "big": "gallery/big/15-60-confirm-post.jpg",
+    "cap": "กล่องยืนยันก่อนออกใบแจ้งหนี้ หัวเรื่อง ข้อความ และตารางข้อเท็จจริงมาจากสามอาร์กิวเมนต์"
+   }
+  ]
+ },
+ {
+  "chapter": "16",
+  "title": "ข้อมูลสมมติ การติดตั้ง และการอัปเกรด",
+  "to": "/seed-install",
+  "items": [
+   {
+    "src": "gallery/16-S16-odoo-products.jpg",
+    "big": "gallery/big/16-S16-odoo-products.jpg",
+    "cap": "Odoo รายการสินค้า 9 รายการ: ค่าเช่าตู้ จัดบาร์ไซเดอร์ น้ำแอปเปิล ราคา รหัส PB- และจำนวนในมือ"
+   },
+   {
+    "src": "gallery/16-S16-odoo-users.jpg",
+    "big": "gallery/big/16-S16-odoo-users.jpg",
+    "cap": "Odoo รายการผู้ใช้ภายใน 4 คน: ARRA Oracle ผู้ดูแลระบบ บัญชีทดลอง และพนักงานหน้าร้าน (สาธิต)"
+   },
+   {
+    "src": "gallery/16-S16-odoo-customers.jpg",
+    "big": "gallery/big/16-S16-odoo-customers.jpg",
+    "cap": "Odoo รายชื่อลูกค้า 3 ราย: งานเลี้ยงบริษัทตัวอย่าง ร้านอาหารตัวอย่าง ลูกค้าหน้าร้าน"
+   }
+  ]
+ },
+ {
+  "chapter": "17",
+  "title": "กับดักของ Odoo 20 ที่เจอจริง",
+  "to": "/traps",
+  "items": [
+   {
+    "src": "gallery/17-S17-app-error-missing-invoice.jpg",
+    "big": "gallery/big/17-S17-app-error-missing-invoice.jpg",
+    "cap": "แอปเปิดใบแจ้งหนี้ที่ไม่มีอยู่: กล่องแดง Odoo ตอบกลับว่าทำไม่ได้ ไม่พบใบนี้"
+   },
+   {
+    "src": "gallery/17-S17-odoo-error-missing-record.jpg",
+    "big": "gallery/big/17-S17-odoo-error-missing-record.jpg",
+    "cap": "Odoo เปิดใบแจ้งหนี้ ID 99999: แจ้งว่าไม่พบบันทึก อาจถูกลบไปแล้ว แล้วกลับมาที่รายการใบแจ้งหนี้"
+   }
+  ]
+ },
+ {
+  "chapter": "18",
+  "title": "ไทม์ไลน์ของวันนั้น",
+  "to": "/timeline",
+  "items": [
+   {
+    "src": "gallery/18-02-t-logo.jpg",
+    "big": "gallery/big/18-02-t-logo.jpg",
+    "cap": "โลโก้แมววิเชียรมาศ หน้าครีมน้ำตาล ตาสีฟ้า ใช้เป็นไอคอนแอปตลอดทั้งวัน แม้สีของแอปจะเปลี่ยนไปอีกสองรอบ"
+   },
+   {
+    "src": "gallery/18-04-t-odoo-login.jpg",
+    "big": "gallery/big/18-04-t-odoo-login.jpg",
+    "cap": "ผลของ brand.sh ที่เห็นชัดที่สุด หน้า login มีโลโก้แมวแล้ว แต่ปุ่มกับลิงก์ยังเป็นสีม่วงของ Odoo"
+   },
+   {
+    "src": "gallery/18-06-t-app-sidebar.jpg",
+    "big": "gallery/big/18-06-t-app-sidebar.jpg",
+    "cap": "หน้าตาแอปหลัง commit นั้น เมนูอยู่ซ้าย เลข 3 บนเมนูอนุมัติคืองานที่รอคน"
+   },
+   {
+    "src": "gallery/18-07-t-confirm-first.jpg",
+    "big": "gallery/big/18-07-t-confirm-first.jpg",
+    "cap": "กล่องยืนยันกล่องแรก บอกเลขที่ ลูกค้า และยอด ด้านหลังเห็นป้าย ร่างโดย ARRA Oracle บนใบเสนอราคา"
+   }
+  ]
+ },
+ {
+  "chapter": "19",
+  "title": "ก้าวต่อไป และสิ่งที่ยังไม่ได้ตรวจ",
+  "to": "/next",
+  "items": [
+   {
+    "src": "gallery/19-G19a-oracle-per-person.jpg",
+    "big": "gallery/big/19-G19a-oracle-per-person.jpg",
+    "cap": "สรุปเป็นสามขั้นที่คนเห็น ให้ดูขั้นสุดท้าย คนยังเป็นผู้ยืนยันเสมอ ออกแบบแล้ว ยังไม่ได้ทำ"
+   },
+   {
+    "src": "gallery/19-G19b-tests.jpg",
+    "big": "gallery/big/19-G19b-tests.jpg",
+    "cap": "ช่องว่างเป็นตัวเลข sme_demo มี 10 ข้อทดสอบ ส่วน pb_* ทั้งสามตัวเป็นศูนย์"
+   }
+  ]
+ },
+ {
+  "chapter": "20",
+  "title": "คู่มือการเดินทางและแผนที่ร้าน Phone Booth Cider Bar",
+  "to": "/travel-guide",
+  "items": [
+   {
+    "src": "gallery/20-M20a-nangloeng-map.jpg",
+    "big": "gallery/big/20-M20a-nangloeng-map.jpg",
+    "cap": "แผนที่ย่านจากข้อมูล OSM ดาวแดงคือร้าน สี่เหลี่ยมน้ำเงินคือท่าเรือ วงเขียวคือจุดเดินเล่น ขนมเปียกปูนส้มคือสถานีที่ยังไม่เปิด"
+   },
+   {
+    "src": "gallery/20-M20b-boat-lines.jpg",
+    "big": "gallery/big/20-M20b-boat-lines.jpg",
+    "cap": "แผนผังเรือสองสายที่จัดใหม่ ไม่ตรงสัดส่วนจริง ให้ดูว่าแต่ละสายลงที่ท่าไหน"
+   }
+  ]
+ }
+]
