@@ -8,6 +8,8 @@ import {useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 import styles from './styles.module.css';
 // The PDF comes straight from the book directory (build/make-pdf.sh), so the site keeps no copy of it.
 import pdfUrl from '@site/../book.pdf';
+// The picture edition (build/make-visual.py): one real app screen per page.
+import visualUrl from '@site/../visual.pdf';
 
 // The chapter list is read from the live sidebar (sidebars.js): one source for both.
 // Categories become parts; a chapter's one-line note is its customProps.note (optional).
@@ -28,7 +30,7 @@ function useParts(home) {
 
 export default function HomeBanner() {
   const {siteConfig} = useDocusaurusContext();
-  const {proofLine, pdfName, readLabel, pdfLabel, tocLabel} = siteConfig.customFields;
+  const {proofLine, pdfName, readLabel, pdfLabel, visualLabel, tocLabel} = siteConfig.customFields;
   const parts = useParts(useBaseUrl('/'));
   const first = parts[0]?.chapters[0];
   const coverUrl = useBaseUrl('/img/cover.jpg');
@@ -58,6 +60,11 @@ export default function HomeBanner() {
             <a className={clsx('button button--lg', styles.ctaPdf || styles.ctaRead)} href={pdfUrl} download="Phone-Booth-บน-Odoo-2026-12-06.pdf">
               {pdfLabel}
             </a>
+            {visualLabel && (
+              <a className={clsx('button button--lg', styles.ctaPdf || styles.ctaRead)} href={visualUrl} download="Phone-Booth-บน-Odoo-ฉบับภาพ-2026-12-07.pdf">
+                {visualLabel}
+              </a>
+            )}
           </div>
           {proofLine && <p className={styles.proofLine}>{proofLine}</p>}
           </div>

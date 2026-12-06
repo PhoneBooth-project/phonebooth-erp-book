@@ -46,6 +46,7 @@ const config = {
     pdfName: BOOK.pdfName,
     readLabel: TH ? 'เริ่มอ่าน' : 'Start reading',
     pdfLabel: TH ? 'ดาวน์โหลด PDF' : 'Download PDF',
+    visualLabel: TH ? 'ฉบับภาพ PDF (221 หน้า)' : 'Picture edition PDF',
     tocLabel: TH ? 'สารบัญ' : 'Contents',
   },
 
