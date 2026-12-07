@@ -105,8 +105,14 @@
   gap: 0.75rem;
 }
 
-.figure img {
-  max-width: 100%;
+/* The viewer renders inside .markdown, whose rule shrinks every capture (zoom: var(--capture-zoom),
+   0.55): undo it here, or a 1249 px screen shows at ~480 px (Nat 2026-12-07). Size by the viewport,
+   never past the picture's own pixels (width/height auto). */
+.viewer .figure img {
+  zoom: 1;
+  width: auto;
+  height: auto;
+  max-width: min(100%, calc(100vw - 9rem));
   max-height: calc(100vh - 11rem);
   object-fit: contain;
   border-radius: 6px;

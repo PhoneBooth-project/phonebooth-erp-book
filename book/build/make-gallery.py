@@ -38,7 +38,7 @@ for f in sorted(glob.glob("visual/pages/[0-9][0-9].json")):
         im = Image.open(p["img"]).convert("RGB")
         big = im.copy()
         big.thumbnail((1600, 1600))
-        big.save(f"{OUT}/big/{name}", quality=82, optimize=True)
+        big.save(f"{OUT}/big/{name}", quality=92, subsampling=0, optimize=True)  # crisp Thai text in the pop-up (Nat 2026-12-07)
         im.thumbnail((640, 640))
         im.save(f"{OUT}/{name}", quality=78, optimize=True)
         items.append({"src": f"gallery/{name}", "big": f"gallery/big/{name}", "cap": p["cap"]})

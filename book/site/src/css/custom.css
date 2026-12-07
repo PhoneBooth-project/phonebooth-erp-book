@@ -239,3 +239,8 @@ button:disabled, select:disabled, input:disabled { cursor: not-allowed; }
 /* pictures in a chapter open the pop-up viewer (components/DocImages) */
 .markdown img.zoomable { cursor: zoom-in; }
 .markdown img.zoomable:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 4px; }
+
+/* The pop-up viewer lives inside .markdown: show its picture at full size, not the 0.55 capture zoom. */
+.markdown [role=dialog] figure img {
+  zoom: 1;
+}
