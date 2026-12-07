@@ -45,7 +45,7 @@ const config = {
     proofLine: BOOK.proofLine,
     pdfName: BOOK.pdfName,
     readLabel: TH ? 'เริ่มอ่าน' : 'Start reading',
-    pdfLabel: TH ? 'ดาวน์โหลด PDF' : 'Download PDF',
+    pdfLabel: TH ? 'PDF อยู่ในกลุ่ม Subscribers' : 'PDF in the Subscribers group',
     visualLabel: TH ? 'ฉบับภาพ PDF (159 หน้า)' : 'Picture edition PDF',
     tocLabel: TH ? 'สารบัญ' : 'Contents',
   },

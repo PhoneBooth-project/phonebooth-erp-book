@@ -6,10 +6,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 import styles from './styles.module.css';
-// The PDF comes straight from the book directory (build/make-pdf.sh), so the site keeps no copy of it.
-import pdfUrl from '@site/../book.pdf';
-// The picture edition (build/make-visual.py): one real app screen per page.
-import visualUrl from '@site/../visual.pdf';
+// The PDFs are not served here (Nat 2026-12-07): the book is free to read on this site for everyone,
+// and the PDF files live in the Nat Weerawan Subscribers group. The button opens the group post.
+const PDF_GROUP_URL = 'https://www.facebook.com/groups/1461988771737551/posts/1811842023418889/';
 
 // The chapter list is read from the live sidebar (sidebars.js): one source for both.
 // Categories become parts; a chapter's one-line note is its customProps.note (optional).
@@ -30,7 +29,7 @@ function useParts(home) {
 
 export default function HomeBanner() {
   const {siteConfig} = useDocusaurusContext();
-  const {proofLine, pdfName, readLabel, pdfLabel, visualLabel, tocLabel} = siteConfig.customFields;
+  const {proofLine, readLabel, pdfLabel, tocLabel} = siteConfig.customFields;
   const parts = useParts(useBaseUrl('/'));
   const first = parts[0]?.chapters[0];
   const coverUrl = useBaseUrl('/img/cover.jpg');
@@ -57,14 +56,9 @@ export default function HomeBanner() {
                 {readLabel}
               </Link>
             )}
-            <a className={clsx('button button--lg', styles.ctaPdf || styles.ctaRead)} href={pdfUrl} download="Phone-Booth-บน-Odoo-2026-12-06.pdf">
+            <a className={clsx('button button--lg', styles.ctaPdf || styles.ctaRead)} href={PDF_GROUP_URL} target="_blank" rel="noopener noreferrer">
               {pdfLabel}
             </a>
-            {visualLabel && (
-              <a className={clsx('button button--lg', styles.ctaPdf || styles.ctaRead)} href={visualUrl} download="Phone-Booth-บน-Odoo-ฉบับภาพ-2026-12-07.pdf">
-                {visualLabel}
-              </a>
-            )}
           </div>
           {proofLine && <p className={styles.proofLine}>{proofLine}</p>}
           </div>
