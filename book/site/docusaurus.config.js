@@ -61,6 +61,9 @@ const config = {
         result.frontMatter.slug = '/';
         // the share title of the home page (og:title): not the preface's heading
         result.frontMatter.title = 'อ่านฟรีทั้งเล่ม';
+        // the home page has no headings: without this Docusaurus still caps the column at 75%
+        // for an empty TOC, leaving the right quarter blank on tablets (Nat, iPad, 2026-12-07)
+        result.frontMatter.hide_table_of_contents = true;
       }
       return result;
     },
